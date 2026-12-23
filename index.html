@@ -94,7 +94,7 @@ nav button{flex:none;white-space:nowrap}
 .art{height:166px}
 .pitch{display:block;font-size:14px;line-height:1.65;color:#214d42;margin:10px 0 0}
 .pitch b{display:inline-block;font-size:12px;color:#07644e;background:#e5f5ed;padding:1px 6px;border-radius:4px;margin-right:7px;vertical-align:1px}
-.detail .context{margin-top:20px;color:var(--green);font-weight:600;font-size:14px}
+.detail .context{margin-top:6px;color:var(--green);font-weight:600;font-size:14px}
 .detail h1,.preview .headline{text-wrap:balance}
 .detail h1{margin-top:4px}
 .detail .proposal{border-top:none;border-left:3px solid #298368;background:#f1f8f4;padding:12px 16px}
@@ -107,12 +107,19 @@ nav button{flex:none;white-space:nowrap}
 .reply,.echo{font-size:13px;line-height:1.6;color:#515760;display:block;margin:8px 0 0}
 .reply b,.echo{color:var(--green);font-weight:600}
 .detail .art{height:204px}
-.detail .sources{margin:12px 0 0}
-.sources blockquote{padding:0 0 0 12px;color:#414951;border-left:2px solid #ccd7d4;font-size:14px;margin:8px 0;overflow-wrap:anywhere}
+.detail .evidence{padding:14px 0 0;margin-top:15px}
+.evidence h3{display:flex;align-items:center;gap:7px;color:#1b3530}
+.evidence h3 .ic{width:18px;color:var(--green)}
+.evidence h3 small{font-size:12px;font-weight:500;color:#53646a;border-left:1px solid #ced6d6;padding-left:8px}
+.detail .sources{margin-top:12px;overflow-wrap:anywhere}
 .sources .by,.snapshot{font-size:12px;color:#626d70}
-.sources .by{overflow-wrap:anywhere}
-.sources .link{overflow-wrap:anywhere}
-.sources+.sources{padding-top:12px;border-top:1px solid var(--line)}
+.sources .by{display:flex;align-items:baseline;gap:2px 9px;flex-wrap:wrap}
+.sources .by b{font-size:14px;color:#364d59}
+.sources .by time{font-variant-numeric:tabular-nums}
+.detail .sources p{line-height:1.75;margin:6px 0 0;color:#252d31}
+.sources .link{font-size:13px}
+.sources+.sources{margin-top:3px;padding-top:14px;border-top:1px dashed #d4dcde}
+.detail .evidence+.proposal{margin-top:6px}
 .snapshot{padding:24px 18px;text-align:center}
 #phone .compact{line-height:1.6}
 .flagged{color:#875824}
@@ -425,6 +432,40 @@ const examples = {
   'growingfruit:83952':'做个带单手快扣的剪套，固定在腰间也能轻松取放。'
 };
 
+// Chinese editorial paraphrases belong to one source ID. Never borrow a
+// neighbouring post's summary or substitute a scraped title, quote or product idea.
+const snapshotNotes=new Map([
+  ...stories.map(([id,,,,,text])=>[id,text]),
+  ...Object.entries(fieldNotes).map(([id,[,text]])=>[id,text]),
+  ['pets:39626','家人轮流照顾宠物，有时会漏掉一顿饭，也可能重复喂食。遛狗和清理猫砂也有同样的交接问题。发帖人想比较白板、共享应用和清单，看看哪种办法能让全家长期坚持记录。'],
+  ['growingfruit:84471','给无花果修根、换盆时，园友想用带轮子的不锈钢桌，正在比较 30 × 48 和 24 × 36 英寸两种尺寸。为了不让桌子一直露天放着，每次用完都要把它推进储物棚。'],
+  ['pixls:62119','发帖人积攒了很多黑白和彩色的 35 毫米底片，想先用基础扫描仪挑片，再把选中的交给专业机构精扫。预览时分辨率低一点没关系，更希望一次能放进一整条、最多 6 格底片。'],
+  ['diy:329872','旧浴室推拉门缺少配件，发帖人不知道原厂是谁，只能提供门框、底部胶条和塑料导向块的尺寸。导向块大约 4 英寸长，用一颗螺丝固定。对方希望据此认出厂家，找到替换件。'],
+  ['diy:329765','浴室玻璃门宽 36 英寸，断掉的横杆长 34 英寸，另一端的支座也丢了。屋主准备卖房，想先找配件修好；如果修不了，可能连门框和两扇玻璃门都要一起换。'],
+  ['travel:203746','一位旅客在机场安检区发现自己的登机箱被人拿走，现场留下了另一个颜色不同的箱子。旅客联系了安保人员，仍在求助。帖子不能确认这是误拿还是故意拿走。'],
+  ['forumshotcutorg:52357','发帖人说，软件更新后导出变慢，一段 12 分钟的全高清视频耗时约 12 小时，只能让笔记本开一整夜。发帖人想找到解决办法，但这条记录不足以确定变慢的原因。'],
+  ['forumspaddlingcom:139652','买家还没见到实物，就谈好了两艘旧款皮艇的价格。买前最担心的是：改款前的 14 英尺型号，能否让身材较矮的家人同时用好腿托和脚踏？'],
+  ['communityoctoprintorg:66597','用户原先从 Cura 直接发送打印任务，或手动上传导出的文件，都能看到模型缩略图。把 OctoPrint 从 1.x 升到 2.0.2 后，预览不再显示。用户想弄清原来的预览功能为什么失效。'],
+  ['wwwelektronautscom:260585','发帖人想用两台设备 Syntakt 和 Digitakt II 独立完成作曲、即兴和现场演出。除了如何连接，还想知道其他人为什么这样配置、能带来什么便利，以及有哪些技术限制。'],
+  ['woodworking:15576','发帖人想把一根 2.5 英寸的软管接到集尘器上，询问具体的连接方法。'],
+  ['woodworking:13053','用户想把得伟台锯的集尘口接到车间吸尘器上，发现连接没有预想中那么简单。'],
+  ['outdoors:29678','用户收到一顶约 4 米 × 3 米的五边形帐篷，帐篷还在，但缺少支撑杆。'],
+  ['outdoors:29615','发帖人为一顶型号为 WT101310 的六人帐篷寻找替换帐杆。'],
+  ['photo:113823','用户拿到一副没有快装板的三脚架，架子上也找不到品牌标识，不知道该配哪一块。'],
+  ['photo:110534','用户接手的 Sunpak 三脚架缺了快装板，想知道应该选哪种规格。'],
+  ['coffee:6221','用户用 DeLonghi ECP3420 萃取时偶尔喷水，注意到磨得较细时更容易出现，但不是每次都会发生。'],
+  ['coffee:6454','用户的 DeLonghi ECP3420 使用约一年后，开始在萃取时反复喷溅。'],
+  ['hungryonion:50433','用户说厨师机很重，收进橱柜后搬出来不方便，结果很少再用。'],
+  ['diy:332144','发帖人怀疑淋浴门漏出的水沿底盘与瓷砖的转角流到了墙面，想确认漏水路径和修复办法。'],
+  ['outdoors:29841','用户想给旧帐篷换杆，但据其描述，厂家已经不再供应替换杆。'],
+  ['homebrew:23074','用户发现翻盖瓶密封后仍有气泡逸出，正在排查漏气的原因。'],
+  ['cooking:129255','用户发现铸铁锅底的小坑比预想的深，想知道是否需要磨平。'],
+  ['homebrew:22217','发酵容器仍能使用，但旋盖已经开裂，用户想找到可以替换的盖子。']
+]);
+function snapshotText(row){
+  return snapshotNotes.get(row.id) || row.brief || '';
+}
+
 function buildItems(groups) {
   const byPost = new Map();
   for (const [issue,rows] of Object.entries(groups)) {
@@ -538,7 +579,7 @@ function readingOrder(list,mode,liked=[],now=new Date()){
   }
   return mode==='daily'?dailyPicks(result,day):result;
 }
-if(typeof module !== 'undefined') module.exports={buildItems,stories,channels,ideaHash,resolveIdea,entryPoint,photoSheets,interfaceStudies,fieldNotes,readingOrder};
+if(typeof module !== 'undefined') module.exports={buildItems,stories,channels,ideaHash,resolveIdea,entryPoint,photoSheets,interfaceStudies,fieldNotes,readingOrder,snapshotText};
 else initMobile();
 
 function initMobile(){
@@ -753,11 +794,17 @@ function connections(p){
 }
 const save=p=>btn('save','Bookmark',has(p.key)?'取消收藏':'收藏','save '+(has(p.key)?'on':''));
 function evidence(p){
- return p.rows.map(r=>`<div class="sources">
- <div class="by">${r.firstSeen?'<b class="echo">首次收录</b> · ':''}${esc(sources[r.site]||r.label)}${r.author?' · '+esc(r.author):''} · ${esc(r.date)}${flag(r)}</div>
- ${r.excerpt && !r.stale ? `<blockquote lang="en">${esc(r.excerpt)}</blockquote>`:''}
- ${openLink(r.url,r.title||'查看社区原帖')}
- <div class="by">${esc(r.license||'')}</div></div>`).join('');
+ return p.rows.map(r=>{
+   const text=snapshotText(r);
+   const name=sources[r.site]||r.label;
+   const forum=r.url.startsWith('https://'+r.site+'.stackexchange.com/') && !name.includes('Stack Exchange')
+     ? 'Stack Exchange · '+name : name;
+   return `<div class="sources">
+     <div class="by"><b>${esc(forum)}</b><time>${esc(r.date)}</time>${flag(r)?`<span class="flagged">${flag(r)}</span>`:''}</div>
+     <p>${text?esc(text):'暂未整理这篇原帖的中文转述。'}</p>
+     ${openLink(r.url,'查看社区原帖')}
+   </div>`;
+ }).join('');
 }
 function count(name){
  return name==='全部'?items.length:items.filter(p=>p.channel===name).length;
@@ -775,11 +822,11 @@ function draw(){
  if(current){
   const p=current;
   head.innerHTML=`<div class="bar">${btn('back','ChevronLeft','返回')}<span class="title">商机矿场</span><div class="row">${language()}${btn('copy','Copy','复制商机链接')}${save(p)}</div></div>`;
-  main.innerHTML=`<div class="detail">${source(p)}<div class="context">社区需求 · ${esc(p.topic)}</div><h1>${esc(p.title)}</h1><p>${esc(p.text)}</p>
+  main.innerHTML=`<div class="detail"><div class="context">社区需求 · ${esc(p.topic)}</div><h1>${esc(p.title)}</h1>
+  <section class="evidence"><h3>${ic('MessagesSquare')}原帖快照${p.rows.length>1?' · '+p.rows.length+' 篇':''}<small>中文转述</small></h3>${evidence(p)}</section>
   ${p.other ? `<span class="reply"><b>讨论补充</b>　${esc(p.other)}</span>`:''}
   ${p.idea?`<section class="proposal"><h3>产品构想 <small>待验证</small></h3><p>${esc(p.idea)}</p></section>`:''}
   ${art(p)}
-  <section><h3>原帖依据 · ${p.rows.length}</h3>${evidence(p)}</section>
   ${p.alt?`<section><h3>现有方案</h3><p>${esc(p.alt)}</p>${openLink(p.product,'对照现有方案')}</section>`:''}
   <section><h3>下一步怎么验证</h3><p>${esc(p.next)}</p></section>${connections(p)}${note(p)}<button data-action="feedback" class="link">${ic('MessageSquare')} 反馈这条线索</button></div>${privacyLink()}`;
   foot.className='detail-actions';
@@ -825,7 +872,7 @@ function draw(){
  ${p.idea?`<span class="pitch"><b>产品构想</b>${esc(p.idea)}</span>`:''}
  ${art(p)}${p.other?`<span class="reply"><b>讨论补充</b>　${esc(p.other)}</span>`:''}
  </button>${tab==='saved'?note(p):''}</div>
- <div class="tools"><button class="open" data-action="detail">看原帖与验证思路${ic('ChevronRight')}</button>
+ <div class="tools"><button class="open" data-action="detail">看原帖快照与验证思路${ic('ChevronRight')}</button>
  ${btn('note','NotebookPen','记下想法',saved[p.key]?'on':'')}${save(p)}</div></article>`).join('')+
  `${showAll}<div class="snapshot">${browsing&&mode==='daily'?'今日精选':'共'} ${list.length} 个方向 · 快照 ${esc(report.date)} · #${report.batch}</div>${privacyLink()}`;
  if(!list.length)main.innerHTML=`<div class="empty">${ic('FolderHeart')}<h3>${query?'没有匹配的商机':'还没有收藏'}</h3><button data-action="feed" class="solid">去发现</button></div>`;

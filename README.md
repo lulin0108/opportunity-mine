@@ -61,10 +61,6 @@
 
 这个仓库用于发布静态网站和配套复核表。想推荐一个小众社区，或发现某条解读与原帖不符？欢迎[提交反馈](https://github.com/lulin0108/opportunity-mine/issues/new)，附上公开链接和你的观察。反馈内容公开可见，请勿附上个人资料或商业机密。
 
-### 方法与致谢
-
-感谢 Dongquan Zheng 在[原项目 PR #1](https://github.com/lulin0108/ai-assisted-community-signal-pipeline/pull/1) 中构建的证据存储、分组与复核工具。本表复用了其中的[复核导出模块](https://github.com/lulin0108/ai-assisted-community-signal-pipeline/blob/5151cb1/src/export_cluster_review.py)，把每一组还原到具体原帖。当前公开版按场景和具体问题归组，未把文本相似度或帖子数量当作需求强度。
-
 ---
 
 **Opportunity Mine** helps independent sellers and makers discover product ideas in niche communities. Each lead links back to a public discussion and suggests a small test before you invest time in building. [Explore the Chinese-language beta](https://lulin0108.github.io/opportunity-mine/).

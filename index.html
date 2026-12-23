@@ -193,6 +193,8 @@ header:has(.title) .bar{max-width:760px;margin:auto}
 .modes button{font-size:13px;font-weight:550;color:var(--muted);position:relative}
 .modes .coverage{margin-left:auto;font-size:12px;font-weight:400;gap:0}
 .coverage .ic{width:14px;height:14px}
+.more-leads{display:flex;margin:18px auto 0;color:var(--green);font-weight:600}
+.more-leads .ic{width:17px;height:17px}
 .modes button[aria-pressed=true]{color:var(--green);font-weight:700}
 .modes button[aria-pressed=true]:after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--green)}
 .idea-study strong{display:block;padding:5px 0 8px;color:#142a27;font-size:16px;overflow-wrap:anywhere}
@@ -481,8 +483,34 @@ function entryPoint(entry,search){
   const tag=new URLSearchParams(search).get('utm_source');
   return ['threads','xiaohongshu','wechat','github'].includes(tag)?tag:'direct';
 }
-if(typeof module !== 'undefined') module.exports={buildItems,stories,channels,ideaHash,resolveIdea,entryPoint,photoSheets,interfaceStudies,fieldNotes};
-else initMobile();
+
+// Editorial selections tied to reviewed threads, not popularity or sales.
+const everydayProducts=[
+  'pets:39626','growingfruit:84471','pixls:62119','hungryonion:50433','blf:237103',
+  'knittinghelp:173589','diy:332144','growingfruit:83952','carbide:109876','growingfruit:83566'
+];
+const otherProducts=new Set([
+  'travel:203746','lifehacks:28236','lifehacks:28297','forumgofastcamperscom:38498',
+  'unicyclistcom:295316','unicyclistcom:295622','kritaartistsorg:196120'
+]);
+
+function dailyPicks(mixed,day){
+  const fresh=mixed.filter(p=>!p.row?.archived&&!p.row?.stale&&!p.row?.old);
+  const byId=new Map(fresh.map(p=>[p.row?.id,p]));
+  const illustrated=everydayProducts.map(id=>byId.get(id)).filter(Boolean);
+  const others=fresh.filter(p=>!everydayProducts.includes(p.row?.id) &&
+    (Number.isInteger(p.tile)||otherProducts.has(p.row?.id)));
+  function rotate(pool){
+    if(!pool.length)return [];
+    // Advance a row per day unless that would skip some possible starting points.
+    const offset=day*(pool.length%3===0?1:3)%pool.length;
+    return pool.slice(offset).concat(pool.slice(0,offset));
+  }
+  const front=rotate(illustrated);
+  const physical=[...front.slice(0,3),...rotate(others),...front.slice(3)].slice(0,6);
+  // Fill from the interleaved feed, even in software-only or small categories.
+  return [...new Set([...physical,...fresh,...mixed])].slice(0,10);
+}
 
 // Interleave niches within a view; a daily pick is not a newly observed post.
 function readingOrder(list,mode,liked=[],now=new Date()){
@@ -508,9 +536,10 @@ function readingOrder(list,mode,liked=[],now=new Date()){
   while(queues.some(q=>q.length)){
     for(const q of queues)if(q.length)result.push(q.shift());
   }
-  return mode==='daily'?result.slice(0,10):result;
+  return mode==='daily'?dailyPicks(result,day):result;
 }
-if(typeof module!=='undefined')module.exports.readingOrder=readingOrder;
+if(typeof module !== 'undefined') module.exports={buildItems,stories,channels,ideaHash,resolveIdea,entryPoint,photoSheets,interfaceStudies,fieldNotes,readingOrder};
+else initMobile();
 
 function initMobile(){
 const report = JSON.parse(document.querySelector('#data').textContent);
@@ -521,7 +550,7 @@ const ic=n=>'<svg class="ic" aria-hidden="true"><use href="#'+n+'"/></svg>';
 const btn=(a,n,t,c='')=>'<button data-action="'+a+'" class="'+c+'" title="'+t+'" aria-label="'+t+'">'+ic(n)+'</button>';
 const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 let tab='feed',cat='全部',subtopic='',current=null,query='',saved={},pos=0,timer;
-let mode='all';
+let mode='daily';
 try{saved=JSON.parse(localStorage.getItem('mine-mock-v1')||'{}')||{}}catch{}
 const has=k=>Object.hasOwn(saved,k);
 const readerTitle=document.title;
@@ -762,7 +791,7 @@ function draw(){
     .filter(p=>query.toLowerCase()==='ai' ? p.topic==='AI 应用' : p.search.includes(query.toLowerCase()) || trad(p.search).includes(trad(query.toLowerCase())));
  const liked=items.filter(p=>has(p.key));
  const picks=readingOrder(matched,'personal',liked);
- const views=[['all','全部线索'],['daily','今日精选'],['recent','最近发帖']];
+ const views=[['daily','今日精选'],['all','全部线索'],['recent','最近发帖']];
  if(picks.length)views.push(['personal','猜你喜欢']);
  if(!views.some(([id])=>id===mode))mode='all';
  const list=tab==='saved'||query?matched:mode==='personal'?picks:readingOrder(matched,mode);
@@ -787,7 +816,9 @@ function draw(){
  const intro=tab==='saved'?'<h1 class="saved-title">我的收藏 <small>仅保存在此浏览器</small></h1>':!browsing?'':`<div class="welcome"><div><h1>下一款产品，<em>做什么？</em></h1><p>从 ${communities} 个社区的真实求助中，为卖家和独立开发者提炼产品点子和验证思路。</p></div>
  <div class="shortcuts">${explore}<button class="random" data-action="surprise">${ic('Compass')}随机看一条</button></div></div>`;
  const modes=browsing?`<div class="modes" role="group" aria-label="浏览方式">${views.map(([k,label])=>`<button data-action="mode" data-mode="${k}" aria-pressed="${mode===k}">${label}</button>`).join('')}
- <button class="coverage" data-action="coverage" data-added="${added}" aria-label="查看覆盖范围与更新时间">${list.length} 个方向${ic('ChevronRight')}</button></div>`:'';
+ <button class="coverage" data-action="coverage" data-added="${added}" aria-label="查看覆盖范围与更新时间">${mode==='daily'?list.length+' / '+matched.length:list.length+' 个方向'}${ic('ChevronRight')}</button></div>`:'';
+ const showAll=browsing && mode==='daily' && matched.length>list.length ?
+   `<button class="more-leads" data-action="all">查看全部 ${matched.length} 个方向${ic('ChevronRight')}</button>`:'';
  main.innerHTML=intro+modes+list.map(p=>`<article data-key="${esc(p.key)}">${source(p)}
  <div class="post"><button class="preview" data-action="detail">
  <span class="headline">${esc(p.title)}</span><span class="copy">${esc(p.text)}</span>
@@ -796,7 +827,7 @@ function draw(){
  </button>${tab==='saved'?note(p):''}</div>
  <div class="tools"><button class="open" data-action="detail">看原帖与验证思路${ic('ChevronRight')}</button>
  ${btn('note','NotebookPen','记下想法',saved[p.key]?'on':'')}${save(p)}</div></article>`).join('')+
- `<div class="snapshot">共 ${list.length} 个方向 · 快照 ${esc(report.date)} · #${report.batch}</div>${privacyLink()}`;
+ `${showAll}<div class="snapshot">${browsing&&mode==='daily'?'今日精选':'共'} ${list.length} 个方向 · 快照 ${esc(report.date)} · #${report.batch}</div>${privacyLink()}`;
  if(!list.length)main.innerHTML=`<div class="empty">${ic('FolderHeart')}<h3>${query?'没有匹配的商机':'还没有收藏'}</h3><button data-action="feed" class="solid">去发现</button></div>`;
  foot.className='';
  foot.innerHTML=['feed','saved','feedback'].map((k,i)=>`<button data-action="${k}" class="${tab===k?'active':''}">${ic(['Compass','Bookmark','MessageSquare'][i])}${['发现','收藏','反馈'][i]}</button>`).join('');
@@ -818,11 +849,12 @@ if(a==='close')return dlg.close();
 if(a==='coverage'){
  const missing=report.failed?`<p class="flagged">${Number(report.failed)} 个来源未更新，保留此前的线索。</p>`:'';
  modal('数据来源与范围',`<p>全站收录 ${items.length} 个产品方向，来自 ${byThread.size} 篇公开原帖。</p>
+ <p>今日精选每天轮换，优先展示有具体使用场景的实体产品，不代表销量或人气排名。</p>
  <p>收录日期：${esc(report.date)}。当前列表中有 ${Number(b.dataset.added)} 篇原帖在这批首次收录，不代表当天发布。</p>${missing}
  <p>一个具体困扰就能启发一个点子。产品构想和示意图用于探索，不代表已经有人愿意付费。</p>`);
  return
 }
-if(a==='mode'){mode=b.dataset.mode;render();main.scrollTop=0;return}
+if(a==='mode'||a==='all'){mode=a==='all'?'all':b.dataset.mode;render();main.scrollTop=0;return}
 if(a==='explore'){
  const shown=items.filter(x=>(cat==='全部'||x.channel===cat)&&(!subtopic||x.topic===subtopic));
  const seen=new Set(), links=[];
@@ -890,7 +922,7 @@ if(a==='note'){
    dlg.close();render();main.scrollTop=y
  };return
 }
-if(a==='feed'||a==='saved'){tab=a;query='';cat='全部';subtopic='';mode='all'}
+if(a==='feed'||a==='saved'){tab=a;query='';cat='全部';subtopic='';mode='daily'}
 if(a==='category'){tab='feed';cat=b.dataset.cat;subtopic='';query='';dlg.close()}
 if(a==='subtopic')subtopic=b.dataset.topic;
 if(a==='clear')query='';

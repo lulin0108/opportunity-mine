@@ -1171,7 +1171,8 @@ document.addEventListener('visibilitychange',sendView);
 
 function route(entry,refresh=false){
  const next=resolveIdea(items,location.hash);
- if(!next&&!current){
+ const enteringAtlas=location.hash==='#atlas'&&(tab!=='feed'||mode==='daily'||query);
+ if(!next&&(!current||enteringAtlas)){
    tab='feed';mode=location.hash==='#atlas'?'all':'daily';cat='全部';subtopic='';query='';pos=0;
  }
  if(dlg.open)dlg.close();

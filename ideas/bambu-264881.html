@@ -14,10 +14,12 @@ p,ol{margin:6px 0}li{padding:4px}.gap{background:#f0f7f2;padding:14px 20px}
 small{color:#596761}footer{margin-top:28px;border-top:1px solid #dde5df;padding-top:20px}
 </style></head><body>
 <header><a href="../index.html">商机矿场 · Opportunity Mine</a></header>
-<main><article><h1>换了模型，怎么又停在第 73 次换料？</h1><small>社区求助 · 中文转述</small><p>同一台 H3C 打印两种不同模型，均在第 73 次换料时停住。用户想知道别人是否也遇到这种情况。</p>
-<a href="https://forum.bambulab.com/t/h3c-stuck-on-changing-filament-at-swap-73-on-two-different-prints-no-hms-code/264881" rel="noreferrer">多色打印 · 查看原帖</a> <small>发帖日期：2026-12-21</small>
+<main><article><h1>换了模型，怎么又停在第 73 次换料？</h1><h2>英文原帖标题 · 多色打印</h2>
+<p lang="en">H3C stuck on “<mark style="background:#d7eaff">Changing filament</mark>” at swap 73 on two different prints, no HMS code</p>
+<small><a href="https://forum.bambulab.com/t/h3c-stuck-on-changing-filament-at-swap-73-on-two-different-prints-no-hms-code/264881" rel="noreferrer">查看原帖</a> · 2026-12-21</small>
+<p><b>中文检索词</b>　多色打印换料日志分析工具、耗材料卷切换顺序表、打印任务故障复现记录表</p>
 <h2>可能的需求缺口</h2><p class="gap">重复出现的序号是排查线索，还不能当成设备上限。要确认两次的第 73 步是否恰好切换了同一对料卷，或停在同一段动作。</p>
-<h2>中文检索建议</h2><p>多色打印换料日志分析工具、耗材料卷切换顺序表、打印任务故障复现记录表</p>
+
 <h2>三个待验证的产品方向</h2><ol><li>做一个换料序列对照表，把两份任务第 73 次前后的出料卷、入料卷和停顿阶段并排显示。</li><li>按料卷组合汇总成功与失败记录，检查同一组合在更早的步骤是否也出现异常。</li><li>设计跨机器复现表，统一换料起算方式，既收集停住的任务，也记录顺利越过该序号的任务和软件版本。</li></ol>
 <h2>下一步怎么验证</h2><p>换料失败是否总在同一卷料或同一步发生？先区分耗材、走线和软件问题。</p>
 <small>一条求助可以启发产品构想，不能证明市场规模或付费意愿。</small>

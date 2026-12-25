@@ -14,10 +14,12 @@ p,ol{margin:6px 0}li{padding:4px}.gap{background:#f0f7f2;padding:14px 20px}
 small{color:#596761}footer{margin-top:28px;border-top:1px solid #dde5df;padding-top:20px}
 </style></head><body>
 <header><a href="../index.html">商机矿场 · Opportunity Mine</a></header>
-<main><article><h1>插了一列，透视表刷新后汇总的还是原字段吗？</h1><small>社区求助 · 中文转述</small><p>用户在源数据中间插入新列，刷新透视表后发现它仍从原来的列位置取值，把无关数据算了进去。</p>
-<a href="https://ask.libreoffice.org/t/adding-columns-before-pivot-tables-messes-up-data/139921" rel="noreferrer">Ask LibreOffice · 查看原帖</a> <small>发帖日期：2026-12-20</small>
+<main><article><h1>插了一列，透视表刷新后汇总的还是原字段吗？</h1><h2>英文原帖标题 · Ask LibreOffice</h2>
+<p lang="en">Adding columns before <mark style="background:#d7eaff">pivot tables</mark> messes up data</p>
+<small><a href="https://ask.libreoffice.org/t/adding-columns-before-pivot-tables-messes-up-data/139921" rel="noreferrer">查看原帖</a> · 2026-12-20</small>
+<p><b>中文检索词</b>　透视表源字段核对模板、电子表格插列回归测试样表、分组汇总差异检查工具</p>
 <h2>可能的需求缺口</h2><p class="gap">刷新出了数字，不等于取对了字段。若新旧两列恰好都是数值，单看总计很难定位从哪一列开始错位。</p>
-<h2>中文检索建议</h2><p>透视表源字段核对模板、电子表格插列回归测试样表、分组汇总差异检查工具</p>
+
 <h2>三个待验证的产品方向</h2><ol><li>给透视表留一份字段快照，列出每个汇总项对应的表头、列号和取数范围，插列后突出显示变化。</li><li>做三张可重复试验的样表，给相邻列放入容易区分的数列，分别测试列首插入、列间插入和不插列。</li><li>增加独立抽查页，按表头选取一个分组重算小计，发现差异时列出参与计算的源行。</li></ol>
 <h2>下一步怎么验证</h2><p>对三张样表分别在列首和列间插列，逐项比对字段名、引用范围和汇总值，看能否提前发现错位。</p>
 <small>一条求助可以启发产品构想，不能证明市场规模或付费意愿。</small>

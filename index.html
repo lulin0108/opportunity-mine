@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://lulin0108.github.io/opportunity-mine/social.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="商机矿场 · 从社区讨论发现产品机会">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary_large_image"><link rel="alternate" hreflang="en" href="en/index.html">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eff1f3;color:#17191b;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei UI",sans-serif;-webkit-font-smoothing:antialiased;--green:#066c52;--muted:#686d73;--line:#e5e7e8}
 button,a,input,textarea{color:inherit;font:inherit}a{text-decoration:none}button,a{cursor:pointer;touch-action:manipulation}button{border:0;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px}button:focus-visible,a:focus-visible{outline:2px solid var(--green)}.ic{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
@@ -305,6 +305,8 @@ footer .unread{position:absolute;top:0;left:calc(50% + 8px)}
 .mast nav button[aria-pressed=true],.mast nav button:hover{color:var(--pine);font-weight:700}
 .mast nav button[aria-pressed=true]:after{inset-inline:25%;height:3px;background:var(--pine);bottom:0}
 .mast .actions{gap:6px;font-size:14px}
+.edition-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:36px;font-size:14px;font-weight:650;color:var(--pine)}
+@media(max-width:360px){.mast .actions>*{min-width:36px}.mast .actions{margin-right:0}}
 .mast .unread{margin-left:-6px}
 .magazine{color:var(--ink);overflow-x:hidden}
 .magazine :is(h1,h2,h3,p),.detail-scene{margin:0}
@@ -607,30 +609,16 @@ footer .unread{position:absolute;top:0;left:calc(50% + 8px)}
 .pin-tools{display:flex;justify-content:space-between;align-items:center}
 .pin-tools button{min-height:36px;gap:5px;font-size:13px;color:var(--pine);font-weight:600}
 .pin-tools button:last-child{min-width:34px}
-.work-bar,.work-actions,.work-link{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.work-bar,.work-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pin-stage{display:block;width:100%;margin-top:10px;font-size:13px;color:var(--pine);font-weight:600}
 .work-bar{margin:0 0 12px}
-.work-bar select,.cost-grid select,.cost-grid input{min-width:0;background:white;color:#173a32;border:1px solid #d2ded7;border-radius:6px;padding:9px;font:inherit;min-height:44px}
+.work-bar select,.pin-stage{min-width:0;background:white;color:#173a32;border:1px solid #d2ded7;border-radius:6px;padding:9px;font:inherit;min-height:44px}
 .work-bar select{flex:0 1 170px;font-size:14px}
 .work-bar button{flex-shrink:0;font-size:14px;padding:0 14px}
-.work-link{width:100%;margin-top:10px;padding:8px 10px;background:#eef6f0;border-radius:6px;color:#135342;font-size:13px;font-weight:600;gap:4px}
-.work-link b{margin-left:auto;font-weight:600;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-.work-link span{flex-shrink:0}
-.work-link:hover{background:#e2f0e7}
-.work-link .ic,.work-table .ic{width:15px;height:15px}
-.work-link .loss,.work-table .loss,.cost-editor [role=alert]{color:#a03925}
-dialog:has(.cost-editor){width:min(95%,500px);max-height:94dvh}
+.work-table .ic{width:15px;height:15px}
 dialog:has(.work-scroll){width:min(96%,1040px);max-height:94dvh}
-dialog:has(.work-scroll,.cost-editor,.choose-work) h3{margin:0;font-size:19px}
-.cost-editor>b,.choose-work small,.work-actions small,.cost-editor small{color:#536b62;font-size:13px;font-weight:400;display:block}
-.cost-editor>b{margin-bottom:16px;overflow-wrap:anywhere}
-.cost-grid,.estimate{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
-.cost-grid label{color:#354d44;font-size:13px;font-weight:550}
-.cost-grid input,.cost-grid select{width:100%;margin:4px 0 0;font-size:16px;font-weight:400}
-.cost-grid label:has(.rate-code){grid-column:1/-1}
-.estimate{padding:14px 12px;margin:16px 0 8px;background:#e9f6ef;color:#07503c;border-radius:6px;font-size:13px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.estimate.loss{background:#fff0e9;color:#983920}
-.estimate strong{display:block;font-size:21px}
-.estimate span:only-child{grid-column:1/-1}
+dialog:has(.work-scroll,.choose-work) h3{margin:0;font-size:19px}
+.choose-work small,.work-actions small{color:#536b62;font-size:13px;font-weight:400;display:block}
 .work-actions{margin-top:14px;font-size:14px}
 .work-actions .solid{flex-shrink:0}
 .work-actions button:disabled{opacity:.45;cursor:default}
@@ -644,13 +632,12 @@ dialog:has(.work-scroll,.cost-editor,.choose-work) h3{margin:0;font-size:19px}
 .work-table thead th{top:0;left:auto;z-index:1;background:#e5f2eb;color:#093d30;font-size:15px}
 .work-table thead th:first-child{left:0;z-index:2}
 .work-table b,.work-table a,.work-table button{color:#006049}
-.work-table .edit-cost{min-height:34px;font-weight:600;font-size:14px}
 .pick-heading{display:flex;align-items:center;gap:10px}
 .pick-heading .swatch{width:54px;height:54px;flex:none;border-radius:6px}
 .pick-heading .study .sk-window{transform:scale(.3)}
 .work-table tbody tr:nth-child(2) td{background:#f4faf6;font-size:16px}
 @media(max-width:640px){
- dialog:has(.work-scroll,.cost-editor,.choose-work){padding:10px 12px 16px;max-width:96%}
+ dialog:has(.work-scroll,.choose-work){padding:10px 12px 16px;max-width:96%}
  .work-table{min-width:calc(63px + var(--cols)*min(132px,calc(48vw - 46px)));font-size:13px}
  .pick-heading{display:block}
  .pick-heading .swatch{width:44px;height:44px;margin-bottom:4px}
@@ -658,10 +645,6 @@ dialog:has(.work-scroll,.cost-editor,.choose-work) h3{margin:0;font-size:19px}
  .work-table th:first-child{width:63px}
  .work-table :is(td,th){padding:9px 5px}
  .work-table thead th{font-size:13px}
- .work-link{padding:6px 4px;font-size:12px;gap:2px}
- .work-link .ic{width:13px}
- .cost-grid{gap:8px 10px}
- .estimate strong{font-size:18px}
  .work-actions{background:white;padding-top:6px}
 }
 .tile .plan{border-top:1px solid #dfe6df;font-size:13px;color:#446357;line-height:1.7;overflow-wrap:anywhere}
@@ -1336,29 +1319,22 @@ function restoreWatch(items,saved,seen){
   }
   return changed;
 }
-// Only public filters belong in a link. Never serialize the board or its search.
-// Private board records. A missing price is different from a quoted zero.
+// Retain validated legacy quotes in local backups without rendering them.
 const stages=['待调研','市场调研','联系工厂','打样中','测试销售','继续推进','已暂停'];
 const currencies=['CNY','USD','EUR','GBP','CAD','AUD','SGD','HKD','TWD','JPY'];
-const costFields={price:'售价',rate:'汇率',purchase:'采购价',freight:'物流费',fee:'平台费率',ads:'广告费',other:'其他成本'};
+const legacyFields=['price','rate','purchase','freight','fee','ads','other'];
 function validPlan(plan){
-  if(!plan||!stages.includes(plan.stage)||!currencies.includes(plan.currency))return false;
-  if(Object.keys(plan).some(k=>!['stage','currency',...Object.keys(costFields)].includes(k)))return false;
-  return Object.keys(costFields).every(k=>{
+  if(!plan||!stages.includes(plan.stage))return false;
+  if(Object.keys(plan).length===1)return true;
+  if(!currencies.includes(plan.currency))return false;
+  if(Object.keys(plan).some(k=>!['stage','currency',...legacyFields].includes(k)))return false;
+  return legacyFields.every(k=>{
     const n=plan[k];
     if(n===null)return k!=='rate'||plan.currency!=='CNY';
     if(!Number.isFinite(n)||n<0||n>99999999)return false;
     if(k==='rate')return plan.currency==='CNY'?n===1:n>0&&n<=10000;
     return (k!=='price'||n>0)&&(k!=='fee'||n<100);
   });
-}
-function unitEconomics(plan){
-  if(!validPlan(plan)||[plan.price,plan.rate,plan.purchase].includes(null))return null;
-  const revenue=plan.price*plan.rate;
-  const cost=plan.purchase+(plan.freight||0)+(plan.ads||0)+(plan.other||0);
-  const retained=1-(plan.fee||0)/100;
-  const profit=revenue*retained-cost;
-  return {profit,margin:100*profit/revenue,breakEven:cost/(retained*plan.rate),cost:revenue-profit};
 }
 function listHash({tab,mode,kind,cat,subtopic,query}){
   if(tab==='saved')return '#saved';
@@ -1385,7 +1361,7 @@ function listState(hash,items){
   const mode=!query&&(isIntent(value)||['study','recent','sourcing','personal','validation'].includes(value))?value:'all';
   return {...base,kind,mode,cat:query?'全部':cat,subtopic:query?'':subtopic,query};
 }
-if(typeof module !== 'undefined') module.exports={validPlan,unitEconomics,listHash,listState,buildItems,searchCatalog,productKind,stories,channels,ideaHash,resolveIdea,entryPoint,photoSheets,interfaceStudies,fieldNotes,readingOrder,snapshotText,newThreads,rememberThreads,restoreWatch,watchRows};
+if(typeof module !== 'undefined') module.exports={validPlan,listHash,listState,buildItems,searchCatalog,productKind,stories,channels,ideaHash,resolveIdea,entryPoint,photoSheets,interfaceStudies,fieldNotes,readingOrder,snapshotText,newThreads,rememberThreads,restoreWatch,watchRows};
 else initMobile();
 
 function initMobile(){
@@ -1853,6 +1829,8 @@ function studyPath(p){
  return 'ideas/'+p.row.id.replace(':','-')+'.html';
 }
 const hasPages=!!document.querySelector('link[rel=canonical]');
+const englishEdition=document.querySelector('link[hreflang="en"]')
+ ? '<a class="edition-link" lang="en" href="en/index.html" aria-label="English selection" title="英文精选">EN</a>':'';
 function cover(){
  const example=byThread.get('pets:39626');
  return `<section class="cover">
@@ -2098,7 +2076,7 @@ async function restoreBackup(data){
  selected=-1;mode='all';query='';dlg.close();render();main.scrollTop=0;toast('选品板已恢复');
 }
 function backupDialog(){
- modal('备份与恢复',`<div class="backup"><p>备份包含收藏、选品板、笔记、进度、报价、已读记录和私人素材（压缩图）。文件未加密，请自行保管。</p>
+modal('备份与恢复',`<div class="backup"><p>备份包含收藏、选品板、笔记、进度、旧版报价（如有）、已读记录和私人素材（压缩图）。文件未加密，请自行保管。</p>
   <button class="solid" id="export-board">下载备份</button>
   <label>从备份恢复<input type="file" accept=".json,application/json"></label>
   <p role="status"></p><button hidden class="solid" id="restore-board">确认替换并恢复</button></div>`);
@@ -2122,7 +2100,7 @@ function backupDialog(){
        const photo=new Image();photo.src=row.image;await photo.decode();
        if(photo.width>1200||photo.height>1200)throw Error('Image dimensions');
      }
-     status.textContent=`将恢复 ${data.boards.length} 块板、${Object.keys(data.saved).length} 条商机、${Object.keys(data.plans).length} 份进度与报价、${data.clips.length} 份私人素材。将覆盖现有记录，旧备份未包含的报价也会清除。建议先下载当前备份。`;
+     status.textContent=`将恢复 ${data.boards.length} 块板、${Object.keys(data.saved).length} 条商机、${Object.keys(data.plans).length} 份跟进记录、${data.clips.length} 份私人素材。将覆盖现有记录，旧备份未包含的报价也会清除。建议先下载当前备份。`;
      restore.hidden=false;
      restore.onclick=async()=>{
        input.disabled=restore.disabled=true;
@@ -2286,74 +2264,22 @@ function organize(p){
 }
 const stageOf=p=>plans[p.key]?.stage||stages[0];
 const headingOf=p=>p.study?.heading||p.title;
-const fixed=n=>Math.abs(n)<0.005?'0.00':n.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
-const yuan=n=>'¥'+fixed(n);
-const breakPrice=(plan,result)=>plan.currency+' '+fixed(Math.ceil(result.breakEven*100-1e-8)/100);
-function workButton(p){
- const result=unitEconomics(plans[p.key]);
- return `<button class="work-link" data-action="edit-plan" aria-label="进度与利润试算：${esc(headingOf(p))}">
-  <span>${esc(stageOf(p))}</span><b class="${result?.profit<0?'loss':''}">${result?yuan(result.profit)+'/件':'利润试算'}</b>${ic('ChevronRight')}</button>`;
+function stageControl(p){
+ return `<select class="pin-stage" aria-label="跟进进度：${esc(headingOf(p))}">${stages.map(s=>`<option value="${s}" ${stageOf(p)===s?'selected':''}>${s}</option>`).join('')}</select>`;
 }
-function planEditor(p,back){
- const old=plans[p.key]||{stage:stages[0],currency:'CNY',rate:1};
- const options=(list,value)=>list.map(s=>`<option value="${s}" ${value===s?'selected':''}>${s}</option>`).join('');
- const field=(key,unit)=>`<label>${costFields[key]} ${unit}<input name="${key}" type="number" inputmode="decimal"
-   step="${key==='rate'?'0.000001':'0.01'}" min="${key==='rate'?'0.000001':key==='price'?'0.01':'0'}"
-   max="${key==='rate'?'10000':key==='fee'?'99.99':'99999999'}" value="${old[key]??''}"
-   placeholder="${['price','purchase','rate'].includes(key)?'待填写':'0'}"></label>`;
- modal('选品进度与利润',`<form class="cost-editor" autocomplete="off">
-   <b>${esc(headingOf(p))}</b>
-   <div class="cost-grid"><label>当前进度<select name="stage">${options(stages,old.stage)}</select></label>
-   <label>售价币种<select name="currency">${options(currencies,old.currency)}</select></label>
-   ${field('price','<span class="price-code"></span>')}${field('purchase','¥')}
-   ${field('rate','<span class="rate-code"></span>')}${field('freight','¥')}${field('fee','%')}
-   ${field('ads','¥')}${field('other','¥')}</div>
-   <section class="estimate" aria-live="polite"></section>
-   <small>按单件估算，成本均为人民币。平台费按售价扣除，未填的附加费用按 0 计算。未计税费、退货和固定开销。</small>
-   <div role="alert"></div><div class="work-actions">
-   <button type="button" class="clear-cost">清空报价</button><button type="submit" class="solid">保存记录</button></div>
- </form>`);
- const form=dlg.querySelector('.cost-editor'), f=form.elements;
- function values(){
-   const row={stage:f.stage.value,currency:f.currency.value};
-   for(const k of Object.keys(costFields))row[k]=f[k].value===''?null:f[k].valueAsNumber;
-   return row;
+main.addEventListener('change',event=>{
+ const input=event.target;
+ if(!input.matches('.pin-stage'))return;
+ const key=input.closest('article').dataset.key;
+ if(!has(key)||!stages.includes(input.value))return;
+ if(!storePlans({...plans,[key]:{...plans[key],stage:input.value}})){
+   input.value=plans[key]?.stage||stages[0];toast('保存失败，请检查浏览器存储空间');return;
  }
- function update(){
-   const code=f.currency.value;
-   f.rate.parentElement.hidden=code==='CNY';
-   form.querySelector('.price-code').textContent=code;
-   form.querySelector('.rate-code').textContent='· 1 '+code+' 折合人民币';
-   const row=values(), result=unitEconomics(row);
-   const out=form.querySelector('.estimate');
-   out.classList.toggle('loss',result?.profit<0);
-   out.innerHTML=result&&form.matches(':valid')?
-     `<div>预估单件利润<strong>${yuan(result.profit)}</strong></div><div>利润率<strong>${fixed(result.margin)}%</strong></div>
-      <span>单件总成本 ${yuan(result.cost)}</span><span>保本售价 ${breakPrice(row,result)}</span>`:
-     '<span>待试算 · 售价、采购价和外币汇率需填完整</span>';
-   translate(out);
- }
- form.oninput=e=>{
-   if(e.target===f.currency)f.rate.value=f.currency.value==='CNY'?'1':'';
-   update();
- };
- form.querySelector('.clear-cost').onclick=()=>{
-   for(const key of Object.keys(costFields))f[key].value='';
-   f.currency.value='CNY';f.rate.value='1';update();
- };
- form.onsubmit=e=>{
-   e.preventDefault();
-   const plan=values(),alert=form.querySelector('[role=alert]');
-   if(!validPlan(plan)){alert.textContent='请检查报价、费率和汇率。';return}
-   if(!storePlans({...plans,[p.key]:plan})){alert.textContent='保存失败，请检查浏览器存储空间。';return}
-   const y=main.scrollTop;
-   dlg.close();
-   if(mode.startsWith('stage-')&&stageOf(p)!==stages[Number(mode.slice(6))])mode='all';
-   render();main.scrollTop=y;
-   if(back)back();else toast('进度与报价已保存');
- };
- update();
-}
+ const y=main.scrollTop;
+ if(mode.startsWith('stage-'))mode='all';
+ render();main.scrollTop=y;
+ toast('进度已更新');
+});
 function pickCompare(previous=[]){
  const pool=items.filter(p=>has(p.key)&&(selected<0||boards[selected].keys.includes(p.key)));
  const chosen=new Set(previous);
@@ -2386,39 +2312,26 @@ function pickCompare(previous=[]){
 }
 function comparePicks(keys){
  const picks=keys.map(k=>items.find(p=>p.key===k));
- const columns=picks.map(p=>{
-   const plan=plans[p.key],calc=unitEconomics(plan);
-   return {p,plan,calc};
- });
- const row=(title,cell)=>`<tr><th scope="row">${title}</th>${columns.map(v=>`<td>${cell(v)}</td>`).join('')}</tr>`;
+ const row=(title,cell)=>`<tr><th scope="row">${title}</th>${picks.map(p=>`<td>${cell(p)}</td>`).join('')}</tr>`;
  modal('选品对比',`<div class="work-scroll" tabindex="0">
   <table class="work-table" style="--cols:${keys.length}">
    <thead><tr><th scope="col">方向</th>${picks.map(p=>`<th scope="col"><div class="pick-heading">
     <span class="swatch" aria-hidden="true">${scene(p)||ic('Image')}</span>${esc(headingOf(p))}</div></th>`).join('')}</tr></thead>
    <tbody>
-    ${row('进度',({p})=>`<button class="edit-cost" title="修改进度与报价" data-plan="${esc(p.key)}">${esc(stageOf(p))} ${ic('NotebookPen')}</button>`)}
-    ${row('单件利润',({calc})=>calc?`<b class="${calc.profit<0?'loss':''}">${yuan(calc.profit)}</b>`:'待试算')}
-    ${row('利润率',({calc})=>calc?fixed(calc.margin)+'%':'暂无')}
-    ${row('售价',({plan})=>plan?.price?plan.currency+' '+fixed(plan.price):'待定')}
-    ${row('采购价',({plan})=>plan?.purchase!=null?yuan(plan.purchase):'待询价')}
-    ${row('总成本',({calc})=>calc?yuan(calc.cost):'待试算')}
-    ${row('保本售价',({calc,plan})=>calc?breakPrice(plan,calc):'待试算')}
-    ${row('原帖',({p})=>`<a href="${esc(p.url)}" target="_blank" rel="noreferrer">${p.rows.length} 篇 · 看主帖 ${ic('ArrowUpRight')}</a>`)}
-    ${row('用户需求',({p})=>esc(p.study?.seller?.signal||p.issue))}
-    ${row('替代方案',({p})=>esc(p.study?.alternative||p.alt||'待核对'))}
-    ${row('购买顾虑',({p})=>esc(p.study?.risk||'待核对'))}
-    ${row('先验证',({p})=>esc(p.study?.experiment||p.next||'待补充'))}
-    ${row('我的想法',({p})=>`<span class="private-text">${esc(saved[p.key]||'未记录')}</span>`)}
+    ${row('进度',p=>esc(stageOf(p)))}
+    ${row('原帖',p=>`<a href="${esc(p.url)}" target="_blank" rel="noreferrer">${p.rows.length} 篇 · 看主帖 ${ic('ArrowUpRight')}</a>`)}
+    ${row('用户需求',p=>esc(p.study?.seller?.signal||p.issue))}
+    ${row('替代方案',p=>esc(p.study?.alternative||p.alt||'待核对'))}
+    ${row('购买顾虑',p=>esc(p.study?.risk||'待核对'))}
+    ${row('先验证',p=>esc(p.study?.experiment||p.next||'待补充'))}
+    ${row('我的想法',p=>`<span class="private-text">${esc(saved[p.key]||'未记录')}</span>`)}
    </tbody>
   </table></div>
-  <div class="work-actions"><small>利润为单件估算，非实际收益。</small><button class="solid" id="repick">重新选择</button></div>`);
+  <div class="work-actions"><small>原帖是线索，购买意愿仍待验证。</small><button class="solid" id="repick">重新选择</button></div>`);
  dlg.querySelector('#repick').onclick=()=>pickCompare(keys);
- for(const edit of dlg.querySelectorAll('.edit-cost')){
-   edit.onclick=()=>planEditor(picks.find(p=>p.key===edit.dataset.plan),()=>comparePicks(keys));
- }
 }
 function pinTools(p){
- return `${note(p)}${workButton(p)}
+ return `${note(p)}${stageControl(p)}
   <div class="pin-tools"><button data-action="organize">${ic('FolderOpen')}整理到板</button>
   ${btn('note','NotebookPen',saved[p.key]?'编辑想法':'记下想法')}</div>
   <details class="plan"><summary>先验证什么</summary><p>${esc(p.study?.experiment||p.next)}</p>
@@ -2501,7 +2414,7 @@ function drawReader(){
    <button aria-pressed="${chosen==='all'}" data-action="view" data-mode="all">灵感广场</button>
    <button aria-pressed="${mine}" data-action="saved">我的选品${badge}</button>
   </nav>
-  <div class="actions">${language()}${btn('search','Search',mine?'搜索我的选品':'搜索商机')}${btn('feedback','MessageSquare','反馈建议')}</div></div>`;
+  <div class="actions">${englishEdition}${language()}${btn('search','Search',mine?'搜索我的选品':'搜索商机')}${btn('feedback','MessageSquare','反馈建议')}</div></div>`;
  foot.className='shelf';
  foot.innerHTML='';
  let list=matched;
@@ -2593,7 +2506,7 @@ function draw(){
   head.innerHTML=`<div class="bar">${btn('back','ChevronLeft','返回')}<span class="title">商机矿场</span><div class="row">${language()}${posterCodes[p.row.id]?'<button data-action="poster" class="poster-btn">海报</button>':''}${btn('copy','Copy','复制商机链接')}${save(p)}</div></div>`;
   main.innerHTML=`<div class="detail"><div class="context">社区需求 · ${esc(p.topic)}</div><h1>${esc(p.study?.heading||p.title)}</h1>
   ${p.study?.scene!==undefined||p.study?.plate!==undefined?`<figure class="detail-scene">${scene(p)}</figure>`:''}
-  ${has(p.key)?workButton(p):''}${watchPanel(p)}
+  ${watchPanel(p)}
   <section class="evidence"><h3>${ic('MessagesSquare')}原帖快照${p.rows.length>1?' · '+p.rows.length+' 篇':''}</h3>
   ${evidenceStatus(p)}${evidence(p)}</section>
   ${p.other ? `<span class="reply"><b>讨论补充</b>　${esc(p.other)}</span>`:''}
@@ -2631,7 +2544,6 @@ const a=b.dataset.action,p=current||items.find(t=>t.key===key)||clips.find(t=>t.
 if(a==='new-clip'||a==='edit-clip')return clipEditor(p);
 if(a==='close')return dlg.close();
 if(a==='backup')return backupDialog();
-if(a==='edit-plan'&&p&&has(p.key))return planEditor(p);
 if(a==='pick-compare')return pickCompare();
 if(a==='poster'){
  b.disabled=true;

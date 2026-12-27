@@ -94,12 +94,13 @@ footer{padding-block:0 36px;font-size:15px}
 
 </div></article></main>
 <footer><a href="../index.html">商机矿场</a><a href="../index.html#idea/glowforge:144693">收藏这条灵感，记下想法 →</a></footer>
-<script data-site="opportunity-mine" data-edition="zh" data-article="glowforge:144693">// Shared by the two public readers and the standalone articles. No remote script.
+<script data-site="opportunity-mine" data-edition="zh" data-article="glowforge:144693" data-primary="https://lulin0108.github.io/opportunity-mine/" data-mirror="">// Shared by the two public readers and the standalone articles. No remote script.
 (() => {
   'use strict';
-  const {site, edition, article} = document.currentScript.dataset;
-  if (location.origin !== 'https://lulin0108.github.io' ||
-      !location.pathname.startsWith('/opportunity-mine/')) return;
+  const {site, edition, article, primary, mirror} = document.currentScript.dataset;
+  const here = location.origin + location.pathname;
+  const secondary = !!mirror && here.startsWith(mirror);
+  if (!secondary && !(primary && here.startsWith(primary))) return;
 
   const key = 'mine-analytics-v4:' + site;
   let choice = '', current = null, landing = true;
@@ -123,8 +124,8 @@ footer{padding-block:0 36px;font-size:15px}
   policy.id = 'mine-policy';
   const privacy = '<a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noreferrer">GoatCounter</a>';
   const text = english ?
-    `Allow ${privacy} to count visits, returns, sources and interactions with public ideas? Search terms, boards and notes stay private.` :
-    `允许 ${privacy} 统计访问来源、回访、商机浏览、点击与收藏操作吗？不发送搜索词、选品板或笔记。`;
+    `Allow ${privacy} to count visits, returns, sources and interactions on this domain? Search terms, boards and notes stay private.` :
+    `允许 ${privacy} 统计访问来源、回访、商机浏览、点击与收藏操作吗？仅此域名有效，不发送搜索词、选品板或笔记。`;
   policy.innerHTML = `<span>${text}</span><div><button type="button" value="deny">${english?'Decline':'不用'}</button><button type="button" value="allow">${english?'Allow':'允许'}</button></div>`;
   const copy = policy.innerHTML;
   const style = document.createElement('style');
@@ -160,6 +161,8 @@ footer{padding-block:0 36px;font-size:15px}
   }
   function send(path, title, event) {
     if (choice !== 'allow' || document.visibilityState !== 'visible') return;
+    // Keep the existing main-site time series intact. No cross-domain identity.
+    if (secondary) path = event ? 'mirror/' + path : '/mirror' + path;
     const params = new URLSearchParams({p:path,t:title,rnd:String(Date.now())});
     if (event) params.set('e','1');
     else if (landing) {
@@ -194,6 +197,12 @@ footer{padding-block:0 36px;font-size:15px}
     current = path ? {path, title} : null;
     flush();
   }
+  function resumeList() {
+    // Collapsing an inline detail isn't another page view. A visitor who
+    // opts in here should still count on the currently visible list.
+    current = landing ? {path:'explore',title:document.title} : null;
+    flush();
+  }
   function choose(value) {
     choice = value;
     policy.hidden = !!choice;
@@ -213,7 +222,7 @@ footer{padding-block:0 36px;font-size:15px}
   });
   document.addEventListener('visibilitychange', flush);
   window.mineStats = {
-    page, show,
+    page, show, resumeList,
     translate(fn) { policy.innerHTML = copy; fn(policy); },
     event(path, title) { send(path + '/' + edition, title, true); }
   };

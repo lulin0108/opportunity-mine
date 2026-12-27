@@ -426,7 +426,8 @@ footer .unread{position:absolute;top:0;left:calc(50% + 8px)}
 .atlas.compact-map{display:flex;align-items:center;justify-content:space-between;min-height:50px;gap:12px;font-size:15px}
 .compact-map .fold-map{position:static;flex:none}
 .magazine .search-summary .query{margin:0;min-width:0;overflow-wrap:anywhere;text-align:left;white-space:normal;flex-shrink:1}
-.search-summary button:last-child,.intro .line button{min-width:40px;min-height:40px}
+.search-terms{display:flex;min-width:0;flex-wrap:wrap;gap:6px 12px}
+.search-summary>button:last-child,.intro .line button{min-width:40px;min-height:40px}
 .search-summary .query .ic{flex:none}
 @media(max-width:760px){
  .quick-browse{padding:3px 0}
@@ -1076,7 +1077,7 @@ const stories = [
   ["pixls:60937","摄影","机身保护角","相机只丢了一个小角，配件该搜什么？","Canon 600D 背面少了一块塑料件。用户找不到同款，甚至说不准是缺货，还是叫错了名字。"],
   ["carbide:109876","工坊","可调脚轮底座","机器不用时，想把它挪到一边","一台带支架的数控设备占着工坊空间。用户在找能和现有架子搭配的移动底座。"],
   ["growingfruit:83566","园艺","金属植物插牌","一季过去，植物还在，名字没了","硬塑料会变脆，黑色记号笔会褪色。园友试了不同的标签和笔，发现这是两件事。","楼主也试出了更耐用的搭配：软质乙烯基标签和银色笔。未必需要换成金属。"],
-  ["snapmaker:43991","工坊","可揭取打印面板","新打印板第一次用，表层就撕了","用 PETG 打印后，板材表面破损。发帖人还在排查：是粘得太牢，还是板子本身有问题？"],
+  ["snapmaker:43991","3D 打印","可揭取打印面板","新打印板第一次用，表层就撕了","用 PETG 打印后，板材表面破损。发帖人还在排查：是粘得太牢，还是板子本身有问题？"],
   ["diy:329872","居家","替换导向块","一小块塑料件，卡住了旧淋浴门维修","找不到原厂，发帖人把门框和导向块都量了一遍。能不能只靠尺寸配到合适的零件？"],
   ["homeassistant:1040104","工坊","模块外壳","有了智能开关，外壳去哪找？","准备换掉旧定时器的用户，想给 Ogemray SW40 模块配一个合适的外壳。"],
   ["diy:329765","居家","横杆与端座","淋浴门横杆断了，还少了半套支架","门宽 36 英寸，横杆 34 英寸。一端的支架也找不到了，只买到同样长度的杆子还不够。"],
@@ -1296,24 +1297,25 @@ const searchFamilies=[
   ['小狗','狗狗','养狗','狗','dog'],
   ['抢食','猫咪抢食','猫抢食','多猫抢食','防抢食','多猫分食','分开喂养','分开喂食','偷吃猫粮','抢猫粮','food stealing'],
   ['猫砂带出','猫砂满地','猫砂外溅','猫砂飞溅','litter tracking'],
-  ['猫咪饮水机','猫饮水机','宠物饮水机','饮水机盖','cat fountain'],
+  ['猫咪饮水机','猫饮水机','宠物饮水机','饮水机盖','cat fountain','cat water fountain','pet water fountain'],
+  ['3d打印','3d 打印','3d打印机','3d 打印机','3d printing','3d printer','3d printers'],
   ['快装板','快拆板','快装底板','quick release plate'],
   ['底片扫描','胶片扫描','扫描底片','底片预览','film scanner','35mm scanner'],
   ['行李辨认','行李识别','认错行李','行李牌','箱子被拿错','行李箱标记'],
-  ['帐篷杆','帐杆','帐篷撑杆','帐篷支架','tent pole'],
+  ['帐篷杆','帐杆','帐篷撑杆','tent pole','tent poles'],
   ['咖啡压粉器','压粉锤','压粉器','coffee tamper'],
   ['行李箱','拉杆箱','旅行箱','登机箱','suitcase','luggage','carry-on'],
   ['旅行','旅游','旅游用品','旅行用品','差旅','travel'],
   ['宠物出行','带猫出门','宠物旅行','宠物外出','猫包','宠物航空包','cat carrier'],
-  ['露营','野营','camping'],['摄影','拍照','photography'],
+  ['露营','露营装备','露营用品','野营','camping','camping gear'],['摄影','拍照','photography'],
   ['咖啡','coffee'],['手作','手工','手工制作'],['园艺','种花','gardening'],
   ['厨房','厨具','厨房用品','kitchen'],['居家','家居','家居用品'],
   ['淋浴门','淋浴房','浴室门','玻璃浴门','shower door'],
   ['漏水','渗水','渗漏','漏出来'],['胶片','底片','胶卷','菲林','负片','negatives'],
-  ['脚架','三脚架','tripod'],['帐篷','帐棚','tent'],['相机','单反','camera'],
+  ['脚架','三脚架','tripod'],['帐篷','帐棚','tent','tents'],['相机','单反','camera'],
   ['收纳','整理箱','收纳盒','收纳袋'],['单车','自行车','骑行','骑车','cycling','bike'],['浇水','灌溉'],
   ['宠物','萌宠','宠物用品','养宠','pets','pet'],['打样','样品','试样'],['自动化','automation'],
-  ['人工智能','大模型','ai 应用','ai应用','ai']
+  ['人工智能','大模型','ai 应用','ai应用','ai','ai app','ai apps']
 ];
 // Broad intents expand in one direction: a tent is camping gear, but a
 // search for a tent should never match every camping product.
@@ -1359,7 +1361,7 @@ function searchCatalog(pool,query,convert=s=>s){
     const match=w=>w==='ai'?p.topic==='AI 应用':/^[a-z]+$/.test(w)
       ? new RegExp('\\b'+w+'s?\\b').test(text):text.includes(w);
     const amount=tokens.filter(group=>group.some(match)).length;
-    if(q==='ai' && p.topic!=='AI 应用')continue;
+    if(tokens.length===1&&tokens[0].includes('ai')&&p.topic!=='AI 应用'&&!p.personal)continue;
     const exact=match(q);
     // A short partial hit does not turn a specific request into an exact result.
     if(exact || (amount===tokens.length && (words.length>1 || family(q).length>1))){
@@ -1526,7 +1528,7 @@ function listState(hash,items){
   const query=(params.get('q')||'').trim().slice(0,100);
   const value=params.get('mode');
   const mode=!query&&(isIntent(value)||['study','recent','sourcing','personal','validation'].includes(value))?value:'all';
-  return {...base,kind,mode,cat:query?'全部':cat,subtopic:query?'':subtopic,query};
+  return {...base,kind,mode,cat,subtopic,query};
 }
 if(typeof module !== 'undefined') module.exports={validPlan,listHash,listState,buildItems,searchCatalog,productFormats,matchesKind,stories,channels,ideaHash,resolveIdea,entryPoint,photoSheets,interfaceStudies,fieldNotes,readingOrder,snapshotText,newThreads,rememberThreads,restoreWatch,watchRows};
 else initMobile();
@@ -1648,7 +1650,7 @@ function route(entry,refresh=false){
  pending=current && !refresh ? {item:current,entry:entryPoint(entry,location.search)} : null;
  document.title=current?current.title+' · 商机矿场':readerTitle;
  render();
- main.scrollTop=current?0:pos;
+ main.scrollTop=current?(history.state?.scroll||0):pos;
  if(!current && !pos && (mode==='validation'||isIntent(mode))){
    main.querySelector('.gallery-modes')?.scrollIntoView({block:'start'});
  }
@@ -2547,7 +2549,10 @@ function drawReader(){
  const filter=(key,label,active=mode===key)=>`<button data-action="mode" data-mode="${key}" aria-pressed="${active}">${label}</button>`;
  let top='';
  const share=btn('copy-gallery','Copy','复制筛选链接');
- if(query)top=`<div class="line search-summary"><button data-action="clear" class="query">${esc(query)} · ${list.length} 条${ic('X')}</button>${mine?'':share}</div>`+(mine?'':kindSelector());
+ if(query){
+   const scope=!mine&&cat!=='全部'?`<button class="query" data-action="unfilter-topic">${esc(subtopic||cat)}${ic('X')}</button>`:'';
+   top=`<div class="line search-summary"><div class="search-terms">${scope}<button data-action="clear" class="query">${esc(query)} · ${list.length} 条${ic('X')}</button></div>${mine?'':share}</div>`+(mine?'':kindSelector());
+ }
  else if(mine){
    const title=selected<0?'全部收藏':boards[selected].name;
    const candidates=group.filter(p=>!p.personal);
@@ -2576,18 +2581,20 @@ function drawReader(){
  let content=list.length?wall(list):`<div class="empty">${ic('FolderHeart')}<h3>${empty}</h3>
   ${mine&&!query&&mode==='clips'?'<button data-action="new-clip" class="solid">添加素材</button>':mine&&selected>=0&&!query?'<button data-action="edit-board" class="solid">添加灵感</button>':'<button data-action="view" data-mode="all" class="solid">去灵感广场</button>'}</div>`;
  if(query&&!mine&&!list.length){
-   const wider=kind!=='全部'&&searchCatalog(items,query,trad).hits.length;
-   content=`<section class="no-match"><h2>${wider?'当前类型没有匹配项':'暂未收录这个需求'}</h2>
-     <div>${wider?'<button data-action="kind" data-kind="全部">查看全部类型的 '+wider+' 条结果</button>':
+   const wider=kind!=='全部'||cat!=='全部'?searchCatalog(items,query,trad).hits:[];
+   const sameType=wider.filter(byKind).length;
+   const expand=sameType?'查看其他主题的 '+sameType+' 条结果':'查看全站的 '+wider.length+' 条结果';
+   content=`<section class="no-match"><h2>${wider.length?'当前筛选范围内没有匹配项':'没找到匹配的方向'}</h2>
+     <div>${wider.length?`<button data-action="widen-search" data-keep-kind="${sameType>0}">${expand}</button>`:
        '<button data-action="request">建议收录这个方向</button>'}
      <button data-action="clear">返回灵感广场</button></div></section>
-     ${suggestions.length?'<h2 class="related-heading">相关灵感 · 非精确匹配</h2>'+wall(suggestions):''}`;
+     ${!wider.length&&suggestions.length?'<h2 class="related-heading">相关灵感 · 非精确匹配</h2>'+wall(suggestions):''}`;
  }
  if(mine&&!query&&selected===-1&&!liked.length&&mode==='all'){
    top=boardShelf(liked);
    content=`<div class="starter"><h2>从今日精选挑选第一条灵感</h2><div class="tiles">${readingOrder(items,'daily').map(p=>tile(p)).join('')}</div></div>`;
  }
- if(query&&!mine&&list.length<4&&shortcuts.length){
+ if(query&&!mine&&kind!=='数字产品'&&list.length<4&&shortcuts.length){
    content+='<h2 class="related-heading">看看其他实体品类</h2>'+quickBrowse();
  }
  main.innerHTML='<div class="wrap">'+top+content+end+'</div>';
@@ -2694,6 +2701,11 @@ if(a==='kind'){
  main.querySelector('.kind-tabs [aria-pressed=true]')?.focus({preventScroll:true});
  return
 }
+if(a==='widen-search'||a==='unfilter-topic'){
+ cat='全部';subtopic='';
+ if(a==='widen-search'&&b.dataset.keepKind!=='true')kind='全部';
+ rememberList();render();main.scrollTop=0;return
+}
 if(a==='atlas-channel'||a==='atlas-topic'){
  if(a==='atlas-channel'){cat=b.dataset.name;subtopic=''}
  else subtopic=b.dataset.name;
@@ -2719,6 +2731,7 @@ if(a==='explore'){
  modal('关联探索','<p>从一条求助出发，在详情的「相似线索」里对照另一种使用场景。</p><div class="compare-list">'+links.join('')+'</div>');return
 }
 if(a==='compare'&&byThread.has(b.dataset.id)){
+ history.replaceState({...history.state,scroll:main.scrollTop},'');
  history.pushState({fromList:true},'','#idea/'+b.dataset.id);
  return route('feed')
 }
@@ -2758,7 +2771,7 @@ if(a==='search'){
    (tab==='saved'?'':'<small>搜索词会出现在结果页链接中，请勿输入私人信息。</small>'));
  dlg.querySelector('input').value=query;dlg.querySelector('input').focus();
  dlg.querySelector('form').onsubmit=ev=>{
-   ev.preventDefault();query=dlg.querySelector('input').value.trim();cat='全部';subtopic='';mode='all';
+   ev.preventDefault();query=dlg.querySelector('input').value.trim();mode='all';
    dlg.close();rememberList();render();main.scrollTop=0;
    if(tab==='feed'&&query)emit('browse/search/'+(main.querySelector('.no-match')?'empty':'hit'),'站内搜索');
  };return
@@ -2784,6 +2797,7 @@ if(a==='subtopic'){subtopic=b.dataset.topic;mode='all'}
 if(a==='clear'){query='';mode='all'}
 if(['view','feed','saved','category','subtopic','clear'].includes(a))rememberList();
 if(a==='detail'){
+ history.replaceState({...history.state,scroll:main.scrollTop},'');
  history.pushState({fromList:true},'',ideaHash(p));
  return route('feed')
 }

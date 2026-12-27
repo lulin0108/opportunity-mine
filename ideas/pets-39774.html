@@ -88,15 +88,146 @@ footer{padding-block:0 36px;font-size:15px}
 <div class="body"><div class="source"><h2>英文原文节选 · Pets</h2>
 <p lang="en">So the bowl should <mark style="background:#c8f4e2">always remain open</mark> for the <mark style="background:#d7eaff">old cat</mark> and <mark style="background:#c8f4e2">close</mark> when one of the <mark style="background:#d7eaff">microchipped young cats</mark> approaches.</p>
 <small>节选并高亮 · <a href="https://pets.stackexchange.com/users/53420" rel="noreferrer">user53420</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>
- · <a href="https://pets.stackexchange.com/q/39774" rel="noreferrer">查看原帖</a> · 2026-11-21</small>
+ · <a data-original href="https://pets.stackexchange.com/q/39774" rel="noreferrer">查看原帖</a> · 2026-11-21</small>
 <p><b>中文找货词</b>　芯片识别喂食器、多猫分食碗、宠物碗防抢食挡板</p><h2>英文原文节选 · Pets</h2>
 <p lang="en">So I&#x27;d really want to be able to <mark style="background:#c8f4e2">leave the feeder open</mark> and just have it <mark style="background:#c8f4e2">close itself</mark> when the <mark style="background:#d7eaff">fat cat</mark> shows up.</p>
 <small>节选并高亮 · <a href="https://pets.stackexchange.com/users/16726" rel="noreferrer">Anju Maaka</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>
- · <a href="https://pets.stackexchange.com/q/39594" rel="noreferrer">查看原帖</a> · 2025-11-23</small>
+ · <a data-original href="https://pets.stackexchange.com/q/39594" rel="noreferrer">查看原帖</a> · 2025-11-23</small>
 <p><b>中文找货词</b>　自动开合宠物碗、芯片感应猫碗、多猫隔离喂食器</p><h2>社区怎么说 · 回复摘要</h2><p><b>亲历</b> · 有人同时开了训练和防抢食模式。自家猫习惯伸爪掏粮，机器却把爪子当成了来抢食的猫，盖子合上了。</p><small><a href="https://pets.stackexchange.com/a/39606" rel="noreferrer">查看回复</a> · 2026-01-05 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a></small></div>
 <div class="idea"><h2>一种产品构想</h2><p>常开式识别食碗</p>
 <small>产品构想和示意图只提供灵感，原帖不代表市场规模或付费意愿。</small></div>
 <aside><h2>从这个问题想到</h2><a href="../ideas/pets-18932.html"><span><div class="photo" aria-hidden="true"><div style="background:url(../assets/validation-grid.webp) 99.55% 0.65%/406% auto no-repeat"></div></div></span><div><small>谁能打开，谁该被挡住？</small><b>猫会自己掀盖，饮水机怎么还方便拆洗？</b></div><i aria-hidden="true">↗</i></a><a href="../ideas/pets-35610.html"><span><div class="photo" aria-hidden="true"><div style="background:url(../assets/validation-grid.webp) 33.48% 0.65%/406% auto no-repeat"></div></div></span><div><small>开合动作会不会吓到猫？</small><b>猫肯进包，一拉拉链就跑？</b></div><i aria-hidden="true">↗</i></a><a href="../ideas/pets-39626.html"><span><div class="photo" aria-hidden="true"><div style="background:url(../assets/cover-feeding.webp) 91% center/auto 100% no-repeat"></div></div></span><div><small>一家人怎么管好每只猫的饭？</small><b>今天这顿，到底喂过没？</b></div><i aria-hidden="true">↗</i></a></aside>
 </div></article></main>
 <footer><a href="../index.html">商机矿场</a><a href="../index.html#idea/pets:39774">收藏这条灵感，记下想法 →</a></footer>
-</body></html>
+<script data-site="opportunity-mine" data-edition="zh" data-article="pets:39774">// Shared by the two public readers and the standalone articles. No remote script.
+(() => {
+  'use strict';
+  const {site, edition, article} = document.currentScript.dataset;
+  if (location.origin !== 'https://lulin0108.github.io' ||
+      !location.pathname.startsWith('/opportunity-mine/')) return;
+
+  const key = 'mine-analytics-v4:' + site;
+  let choice = '', current = null, landing = true;
+  try { choice = localStorage.getItem(key) || ''; } catch {}
+  if (!['allow', 'deny'].includes(choice)) choice = '';
+
+  // Only known channels, never the incoming URL, fragment, query or referral path.
+  const tag = (new URLSearchParams(location.search).get('utm_source') || '').toLowerCase();
+  const campaign = ['threads','xiaohongshu','wechat','github'].includes(tag) ? tag : '';
+  let referrer = '';
+  if (document.referrer) {
+    try {
+      const host = new URL(document.referrer).hostname;
+      referrer = ['threads.com','threads.net','instagram.com','github.com','xiaohongshu.com']
+        .find(domain => host === domain || host.endsWith('.' + domain)) || '';
+    } catch {}
+  }
+  const channel = campaign || (referrer.startsWith('threads.') ? 'threads' : referrer.split('.')[0]);
+  const english = edition === 'en';
+  const policy = document.createElement('aside');
+  policy.id = 'mine-policy';
+  const privacy = '<a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noreferrer">GoatCounter</a>';
+  const text = english ?
+    `Allow ${privacy} to count visits, returns, sources and interactions with public ideas? Search terms, boards and notes stay private.` :
+    `允许 ${privacy} 统计访问来源、回访、商机浏览、点击与收藏操作吗？不发送搜索词、选品板或笔记。`;
+  policy.innerHTML = `<span>${text}</span><div><button type="button" value="deny">${english?'Decline':'不用'}</button><button type="button" value="allow">${english?'Allow':'允许'}</button></div>`;
+  const copy = policy.innerHTML;
+  const style = document.createElement('style');
+  style.textContent = `
+    #mine-policy{box-sizing:border-box;flex:none;position:sticky;bottom:0;z-index:10;display:flex;gap:8px 20px;
+      flex-wrap:wrap;align-items:center;justify-content:center;border-top:1px solid #c9dfd6;
+      background:#f1f8f4;color:#21463b;font:14px/1.5 system-ui,sans-serif;padding:10px 16px;
+      padding-bottom:max(10px,env(safe-area-inset-bottom));max-height:45dvh;overflow:auto}
+    #mine-policy[hidden]{display:none}
+    #mine-policy span{flex:1 1 470px;max-width:760px}
+    #mine-policy a{color:inherit;text-decoration:underline}
+    #mine-policy div{display:flex;gap:10px;margin-left:auto}
+    #mine-policy button{display:inline-block;padding:7px 15px;min-height:38px;background:white;color:#064c3b;
+      border:1px solid #98bcae;font:600 14px/1.4 system-ui,sans-serif;border-radius:6px;cursor:pointer}
+    #mine-policy button[value=allow]{background:#054f3e;color:white;border-color:#054f3e}
+    #mine-settings{display:block;margin:0 auto 18px;padding:8px;background:none;color:#38594d;
+      border:0;text-decoration:underline;font:14px/1.5 system-ui,sans-serif;cursor:pointer}
+    @media(min-width:880px){#mine-policy div{margin-left:0}}`;
+  document.head.append(style);
+  const phone = document.getElementById('phone');
+  if (phone) phone.querySelector('footer').before(policy);
+  else {
+    const settings = document.createElement('button');
+    settings.id = 'mine-settings';
+    settings.textContent = english ? 'Analytics preferences' : '浏览统计偏好';
+    settings.onclick = show;
+    document.body.append(settings, policy);
+  }
+  policy.hidden = !!choice;
+  function show() {
+    policy.hidden = false;
+    policy.querySelector('button').focus({preventScroll:true});
+  }
+  function send(path, title, event) {
+    if (choice !== 'allow' || document.visibilityState !== 'visible') return;
+    const params = new URLSearchParams({p:path,t:title,rnd:String(Date.now())});
+    if (event) params.set('e','1');
+    else if (landing) {
+      if (campaign) params.set('q','utm_campaign=community&utm_source=' + campaign);
+      if (referrer) params.set('r','https://' + referrer + '/');
+    }
+    const pixel = new Image();
+    pixel.referrerPolicy = 'no-referrer';
+    pixel.src = 'https://' + site + '.goatcounter.com/count?' + params;
+  }
+  const dayKey = key + ':day';
+  function countDay() {
+    // The previous day stays on this device. No visitor ID or date goes into the event.
+    try {
+      const today = new Date().toISOString().slice(0,10);
+      const previous = localStorage.getItem(dayKey);
+      if (previous === today) return;
+      localStorage.setItem(dayKey,today);
+      send(previous ? 'visit/return' : 'visit/first',previous ? 'Returning browser' : 'First visit',true);
+    } catch {}
+  }
+  function flush() {
+    if (!current || current.sent || choice !== 'allow' || document.visibilityState !== 'visible') return;
+    current.sent = true;
+    send('/' + edition + '/' + current.path, current.title, false);
+    countDay();
+    if (landing && channel) send('entry/' + channel + '/' + edition, channel, true);
+    landing = false;
+  }
+  function page(path, title) {
+    // Keep just the visible page while undecided. Never replay browsing history.
+    current = path ? {path, title} : null;
+    flush();
+  }
+  function choose(value) {
+    choice = value;
+    policy.hidden = !!choice;
+    flush();
+  }
+  policy.onclick = e => {
+    if (!e.target.matches('button')) return;
+    const value = e.target.value;
+    try {
+      localStorage.setItem(key, value);
+      if (value === 'deny') localStorage.removeItem(dayKey);
+    } catch {}
+    choose(value);
+  };
+  window.addEventListener('storage', e => {
+    if (e.key === key || e.key === null) choose(e.newValue || '');
+  });
+  document.addEventListener('visibilitychange', flush);
+  window.mineStats = {
+    page, show,
+    translate(fn) { policy.innerHTML = copy; fn(policy); },
+    event(path, title) { send(path + '/' + edition, title, true); }
+  };
+  if (article) {
+    const title = document.querySelector('h1').textContent;
+    page('article/' + article, title);
+    document.addEventListener('click', e => {
+      if (e.target.closest('.source a[data-original]')) send('action/source/' + article + '/zh', title, true);
+    });
+  }
+})();
+</script></body></html>

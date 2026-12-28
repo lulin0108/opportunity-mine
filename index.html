@@ -367,9 +367,6 @@ footer .unread{position:absolute;top:0;left:calc(50% + 8px)}
 .scene.cat-scene:before{background:91% center/auto 100% no-repeat}
 
 .cover-image,.scene.cat-scene:before{background-image:url(assets/cover-feeding.webp)}
-.atlas-link{display:inline-flex;align-items:center;gap:5px;font-size:15px;color:var(--pine);font-weight:650;min-height:44px;margin-left:10px;text-decoration:none}
-.atlas-link:hover{text-decoration:underline}
-.atlas-link .ic{width:17px}
 .atlas{margin-bottom:22px;box-shadow:0 0 0 100vmax #eef4e9;clip-path:inset(0 -100vmax);background:#eef4e9;color:var(--ink);border-bottom:1px solid #1149371a}
 .atlas-spread{display:grid;grid-template-columns:44% 56%;grid-template-rows:1fr auto;align-items:center;padding-block:24px}
 .atlas-title{align-self:end}
@@ -501,9 +498,9 @@ footer .unread{position:absolute;top:0;left:calc(50% + 8px)}
  .mast .unread{position:absolute;top:0;right:0}
  .mast nav{order:3;position:static;transform:none;height:46px;justify-content:space-around;width:100%;gap:0}
  .mast nav button{padding:0 8px}
- .cover-image{inset:auto 0 0;height:clamp(215px,55vw,310px);background-position:100% bottom;mask-image:linear-gradient(to top,#000 86%,transparent)}
+ .cover-image,.cover .cover-guide{inset:auto 0 0;height:clamp(186px,55vw,310px)}
+ .cover-image{background-position:100% bottom;mask-image:linear-gradient(to top,#000 86%,transparent)}
  .mast nav button{font-size:14px;padding-inline:4px}
- .atlas-link{font-size:14px;margin-left:0;gap:3px}
  .atlas-spread{display:block;padding-block:24px}
  .magazine .atlas h2{font-size:38px;margin:10px 0}
  .atlas-title p{font-size:14px;line-height:1.65}
@@ -517,7 +514,7 @@ footer .unread{position:absolute;top:0;left:calc(50% + 8px)}
  .atlas-filters button{font-size:14px}
 
 
- .cover-body{padding:26px 0 clamp(211px,54vw,303px)}
+ .cover-body{padding:26px 0 clamp(190px,56vw,315px)}
  .magazine .cover h1{font-size:36px;margin:14px 0}.cover h1 span{font-size:26px}
  .cover p{font-size:15px;line-height:1.7;max-width:410px;text-wrap:balance}
  .eyebrow{font-size:12px}.eyebrow i{font-size:14px}.eyebrow:before{width:18px;height:2px}
@@ -548,7 +545,7 @@ footer .unread{position:absolute;top:0;left:calc(50% + 8px)}
  .tile .photo i{width:116%}
 }
 @media(max-width:380px){.magazine .cover h1{font-size:32px}.cover h1 span{font-size:24px}.mast nav button{font-size:13px}.astrolabe button:not(.atlas-total):before{display:none}}
-@media(max-width:350px){.astrolabe button:not(.atlas-total){gap:2px;padding-inline:3px}.atlas-link{font-size:13px}}
+@media(max-width:350px){.astrolabe button:not(.atlas-total){gap:2px;padding-inline:3px}}
 @media(max-width:365px){.lead-btn{font-size:14px;padding:0 15px;gap:10px}.case h3,.wall h3{font-size:14px}.mast .actions button{min-width:40px}.radar-tabs button{font-size:12px;padding-inline:7px}}
 @media(max-width:352px){.magazine .cover h1{font-size:29px}.cover h1 span{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.case .scene:before{transition:none}}
@@ -771,6 +768,218 @@ dialog:has(.work-scroll,.choose-work) h3{margin:0;font-size:19px}
  .astrolabe .atlas-total{gap:2px}
  .atlas-total span{font-size:10px}
  .intro .line h1{font-size:23px}
+}
+
+/* The two editions share the same cover photograph, frame and gesture cues. */
+:root{--page-ease:cubic-bezier(.2,.75,.28,1);--forest:#004936;--folio-paper:#fffef8}
+header a.brand{display:flex;align-items:center;gap:10px}
+header a.brand .icon{width:36px;height:36px;background:var(--forest);color:#dfff86;border-radius:9px;padding:5px}
+.hero .kicker{display:flex;gap:10px;align-items:center}
+.hero .kicker:before{content:"";background:#d65c24;width:24px;height:3px}
+.hero .wrap{padding-block:50px}
+.hero{display:flex;align-items:center;min-height:min(37vw,700px)}
+.hero h1{max-width:49%}
+.hero .lead-btn,.deck .lead-btn{min-height:48px;box-shadow:0 4px 10px #12392612}
+.cover-image,.hero-picture{transform-origin:80% 68%}
+.cover-guide{position:absolute;inset:0;pointer-events:none;container-type:size}
+/* Anchor the callout to the slider, not to the viewport. The image is
+   right-aligned and height-fitted, except on wide, short mobile covers. */
+.cover-story{
+ position:absolute;bottom:13%;right:44%;right:calc(106cqh + 54px);pointer-events:auto;
+ display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 18px;
+ color:#133f31;background:var(--folio-paper);border-radius:30px;text-decoration:none;
+ font-size:14px;font-weight:650;white-space:nowrap;box-shadow:0 4px 16px #193b2724;
+}
+.cover-story svg{width:17px;height:17px}
+.cover-story:before,.cover-story:after{content:"";position:absolute}
+.cover-story:before{
+ top:50%;left:100%;width:60px;height:1px;background:var(--folio-paper);
+ transform:rotate(-26deg);transform-origin:left;box-shadow:0 1px 2px #12392640;
+}
+.cover-story:after{
+ top:calc(50% - 32px);left:calc(100% + 48px);width:8px;height:8px;border:2px solid white;
+ background:#ee712a;border-radius:50%;box-shadow:0 0 0 6px #ffffff54;
+}
+.cover-story strong{
+ position:absolute;bottom:calc(100% + 8px);right:0;pointer-events:none;
+ background:#103f32;color:white;font-size:15px;line-height:1.5;padding:9px 14px;
+ font-weight:550;border-radius:6px;opacity:0;visibility:hidden;
+}
+.cover-story:focus-visible strong{visibility:visible;opacity:1}
+@media(min-width:701px) and (max-width:1200px){
+ .hero .wrap{padding-block:32px 40px}
+ .hero h1{font-size:51px;margin:14px 0}
+ .hero p{font-size:16px;max-width:46%}
+}
+@media(min-width:701px) and (max-width:900px){
+ .hero .wrap{padding-block:22px 26px}
+ .hero h1{font-size:38px;margin:12px 0}
+ .hero p{font-size:15px;line-height:1.45}
+ .hero .lead-btn{min-height:44px;padding:10px 16px;font-size:14px;gap:10px}
+ .hero .cover-story{right:calc(93cqh + 30px);font-size:13px;min-height:42px;padding-inline:12px}
+}
+@media(min-width:761px) and (max-width:1380px){
+ .cover-story strong{left:82%;right:auto}
+}
+@media(min-width:1381px) and (max-width:1599px){
+ .hero .cover-story strong{left:10%;right:auto}
+}
+@media(max-width:1050px) and (min-width:701px){
+ .cover-story{bottom:5%;right:calc(105cqh + 30px)}
+}
+@media(max-width:760px){
+ header a.brand .icon{width:30px;height:30px}
+ header a.brand{font-size:20px;gap:7px}
+ .cover-story{min-height:42px;gap:4px;padding:0 10px 0 13px;font-size:13px}
+ .cover-story svg{width:15px;height:15px}
+ .cover-story strong{font-size:13px;right:auto;left:0}
+}
+@media(min-width:701px) and (max-width:760px){
+ .hero .cover-story strong{left:82%}
+}
+@media(max-width:700px){
+ .hero{display:block;min-height:0}
+ .hero .wrap{padding-block:24px clamp(190px,56vw,315px)}
+ .hero h1{max-width:410px}
+ .hero .lead-btn,.deck .lead-btn{min-height:44px}
+}
+@media(max-width:1050px){
+ .cover-story:before{width:35px;transform:rotate(-32deg)}
+ .cover-story:after{left:calc(100% + 24px);top:calc(50% - 25px)}
+}
+@media(max-width:760px){
+ .cover .cover-story{bottom:17%;right:min(calc(100% - 110px),max(46cqw,105cqh) + 30px)}
+}
+@media(max-width:700px){
+ .hero .cover-story{bottom:17%;right:min(calc(100% - 130px),max(46cqw,105cqh) + 30px)}
+}
+
+/* A numbered contents page under the cover. */
+.issue-head time{color:#48685d;font:italic 18px Georgia,serif;white-space:nowrap}
+.issue-head:after{content:"";flex:1;height:1px;background:#c9dbd0}
+.issue-head :is(button,a){order:1}
+.tiles{counter-reset:folio}
+.tiles :is(.pick,.tile){counter-increment:folio}
+.magazine .tiles .case :is(.art,.photo){aspect-ratio:1.62}
+.magazine .tiles .case .photo i{width:105%}
+.tiles .pick .kicker:before,.tiles .tile .credit-line:before{
+ content:counter(folio,decimal-leading-zero) " / ";font:italic 17px/1 Georgia,serif;color:#995124;margin-right:4px;
+}
+.magazine .quick-browse+.line h2{font-family:var(--serif);font-size:30px;font-weight:800}
+.quick-browse button{position:relative}
+.quick-browse button:after{
+ content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:#c85824;transform:scaleX(0);
+}
+.quick-browse button:hover{box-shadow:none}
+.quick-browse button:is(:hover,:focus-visible):after{transform:scaleX(1)}
+.tile>.save,.pick .pin{box-shadow:0 2px 9px #0b2c211c}
+.tile>.save.on,.pick .pin[aria-pressed=true]{background:var(--forest);color:#e2ff98;border-color:transparent}
+.tile>.save.on .ic{fill:currentColor}
+.tile .case:focus-visible,.pick a:focus-visible,.cover-story:focus-visible,.lead-btn:focus-visible{
+ outline:3px solid #b74514;outline-offset:4px
+}
+.pick>a{display:block}
+@media(max-width:760px){
+ .magazine .tiles .case :is(.art,.photo){aspect-ratio:1.08}
+ .magazine .tiles .case .photo i{width:140%}
+ .issue-head time{font-size:15px}
+ #daily .issue-head{flex-direction:row;align-items:center;gap:10px}
+ #daily .issue-head h2{font-size:24px}
+ #daily .issue-head a{font-size:13px}
+ .magazine .quick-browse+.line h2{font-size:23px}
+ .tiles .pick .kicker:before,.tiles .tile .credit-line:before{font-size:14px}
+}
+@media(max-width:375px){
+ #daily .issue-head time{display:none}
+}
+
+.atlas-lens{
+ position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);display:grid;
+ justify-items:center;align-content:center;width:31%;aspect-ratio:1;border-radius:50%;visibility:hidden;
+ text-align:center;pointer-events:none;background:var(--folio-paper);color:#09392c;border:1px solid #66937d;
+ font-size:14px;box-shadow:0 7px 22px #34514314;gap:5px;
+}
+.astrolabe.inspecting .atlas-lens{visibility:visible}
+.astrolabe.inspecting .atlas-total{opacity:0}
+.astrolabe.inspecting g[data-sector]{opacity:.19}
+.astrolabe.inspecting g.lit{opacity:1}
+.astrolabe .atlas-lens b{font:normal 52px/1 Georgia,serif}
+.atlas-lens strong{
+ display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;
+ width:79%;font-size:16px;line-height:1.38;text-wrap:balance;overflow-wrap:anywhere;
+}
+.atlas-lens small{font-size:12px;color:#496056;font-weight:600}
+.atlas-lens:has(strong){align-content:center;border:2px solid var(--sector-color)}
+.astrolabe{container-type:inline-size}
+@container (max-width:510px){
+ .atlas-lens small{display:none}
+ .astrolabe .atlas-lens b{font-size:32px}
+ .atlas-lens strong{font-size:13px;-webkit-line-clamp:3}
+ .atlas-lens{font-size:12px;gap:3px}
+}
+@container (max-width:350px){
+ .astrolabe .atlas-lens b{font-size:26px}
+ .atlas-lens{font-size:10px}
+ .atlas-lens strong{font-size:11px;-webkit-line-clamp:3}
+}
+
+@media(hover:hover) and (pointer:fine){
+ .cover-story:hover strong{visibility:visible;opacity:1}
+ .cover-story:hover,.cover-story:focus-visible{background:#e2ff98}
+ .lead-btn:hover{background:#07604a;box-shadow:0 6px 15px #143b3229}
+ .tile:has(.case:hover) h3,.tiles a:hover strong{color:#03684d;text-decoration:none}
+ .tile:has(.case:hover) :is(.scene,.photo,.art),.tiles a:hover :is(.snapshot,.photo){
+  box-shadow:0 10px 18px -9px #12342a55
+ }
+}
+@keyframes sheet-in{from{opacity:.48;translate:0 14px}to{opacity:1;translate:0 0}}
+@keyframes finder{from{box-shadow:0 0 0 1px #ffffffe0}to{box-shadow:0 0 0 14px #fff0}}
+@keyframes dial{from{stroke-dashoffset:42}to{stroke-dashoffset:0}}
+@keyframes tab-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:no-preference){
+ .cover-story:after{animation:finder 1.65s ease-out 3}
+ .cover-story strong{translate:0 5px;transition:opacity .2s,translate .26s var(--page-ease),visibility .2s}
+ .cover-story:is(:hover,:focus-visible) strong{translate:0 0}
+ .cover-guide:has(.cover-story:focus-visible) .cover-story:after{animation:none}
+ :is(.lead-btn,.cover-story,.line>button) svg,.brand svg,.mosaic,.quick-browse button:after,
+ .astrolabe button:before{transition:transform .34s var(--page-ease)}
+ .lead-btn,.cover-story,.save,.pin,.filters button,.formats button,.kind-tabs button{
+  transition:scale .18s var(--page-ease),box-shadow .28s,background-color .24s,color .24s;
+ }
+ :is(.lead-btn,.cover-story,.pin,.save,.quick-browse button,.tile .case,.pick>a,.board,.solid):active{scale:.965}
+ .mast nav button[aria-pressed=true]:hover:after{animation:tab-line .34s var(--page-ease)}
+ .astrolabe g[data-sector]{transition:opacity .24s}
+ .astrolabe .atlas-lens b{animation:sheet-in .23s var(--page-ease)}
+ .astrolabe ellipse[stroke-dasharray]{animation:dial 4.5s linear 1}
+ .astrolabe button:is(:hover,:focus-visible):before{transform:rotate(90deg)}
+ dialog[open],#toast:not([hidden]),details[open]>.evidence{animation:sheet-in .26s var(--page-ease)}
+ .tile .case,.pick>a,.tiles a,.tile .case :is(.scene,.photo,.art),.tiles :is(.snapshot,.photo){
+  transition:translate .33s var(--page-ease),scale .24s var(--page-ease),box-shadow .33s;
+ }
+ @media(hover:hover) and (pointer:fine){
+  .lead-btn:is(:hover,:focus-visible) svg,.line button:hover svg{transform:translateX(4px)}
+  .cover-story:is(:hover,:focus-visible) svg{transform:translate(2px,-2px)}
+  .brand:hover svg{transform:rotate(-7deg)}
+  .cover-image,.hero-picture{transition:transform .9s var(--page-ease)}
+  :is(.hero,.magazine .cover):has(.cover-story:is(:hover,:focus-visible)) :is(.cover-image,.hero-picture){transform:scale(1.025)}
+  .tiles a:hover,.wall .case:hover{translate:0 -4px}
+  .board:hover .mosaic,.pick .pin:hover,.tile .save:hover{transform:scale(1.03)}
+ }
+ @supports (animation-timeline:view()){
+  #phone{timeline-scope:--reading}
+  main.reading{scroll-timeline:--reading block}
+  header:has(.bar){position:relative}
+  header:has(.bar):after{
+   content:"";position:absolute;inset:auto 0 -1px;height:2px;background:var(--forest);
+   transform-origin:left;animation:tab-line linear both;animation-timeline:--reading;
+  }
+  .tiles>.tile,.tiles>.pick,#ideas .tiles>a{
+   animation:sheet-in linear both;animation-timeline:view();animation-range:entry 0% entry 32%;
+  }
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .case:hover .scene:before{transform:translate(-50%,-50%)}
 }
 
 </style>
@@ -1058,11 +1267,11 @@ function atlasChart({names,count,items,cat,esc,topics=names,all="",caption,label
    const dots=pool.map((p,k)=>{
      const a=angle+((k+.5)/pool.length-.5)*5.87/names.length;
      const r=117+((k*37)%89);
-     return `<circle data-key="${esc(p.key)}" data-action="detail" cx="${(300+r*1.18*Math.cos(a)).toFixed(1)}" cy="${(220+r*.84*Math.sin(a)).toFixed(1)}" r="${active?3.4:2.35}"><title>${esc(p.title)}</title></circle>`;
+     return `<circle data-key="${esc(p.key)}" data-action="detail" cx="${(300+r*1.18*Math.cos(a)).toFixed(1)}" cy="${(220+r*.84*Math.sin(a)).toFixed(1)}" r="${active?3.4:2.35}" aria-label="${esc(p.title)}"></circle>`;
    }).join('');
    const x=50+36*Math.cos(angle), y=50+41*Math.sin(angle);
-   return {dots:`<g fill="${color}" opacity="${active||cat===all?.95:.32}">${dots}</g>`,
-    label:`<button type="button" data-action="atlas-channel" data-name="${esc(name)}" aria-pressed="${active}"
+   return {dots:`<g data-sector="${i}" fill="${color}" opacity="${active||cat===all?.95:.32}">${dots}</g>`,
+    label:`<button type="button" data-sector="${i}" data-action="atlas-channel" data-name="${esc(name)}" aria-pressed="${active}"
       style="left:${x}%;top:${y}%;--star:${color}">${esc(labels[name]||name)}<b>${pool.length}</b></button>`};
  });
  return `<div class="astrolabe" role="group" aria-label="${aria}">
@@ -1074,6 +1283,7 @@ function atlasChart({names,count,items,cat,esc,topics=names,all="",caption,label
     <ellipse cx="300" cy="220" rx="292" ry="87" transform="rotate(-23 300 220)"/>
    </g>${rings.map(n=>n.dots).join('')}
   </svg><button class="atlas-total" data-action="atlas-channel" data-name="${esc(all)}" aria-label="${reset}"><b>${count}</b><span>${esc(caption)}</span></button>${rings.map(n=>n.label).join('')}
+  <div class="atlas-lens" aria-hidden="true"></div>
  </div>`;
 }
 
@@ -1412,6 +1622,92 @@ return {atlasChart,dailyPicks,photoSheets,stages,covers,validPlan,clipTypes,safe
  bookmarkKey,checkBackup,withoutClips,mergeBackups,backupSnapshot,writeBackup,backupControls,linkComparisons,watchRows};
 })();
 if(typeof module!=='undefined')module.exports=mineCore;
+
+// Both editions replace parts of the reader in place. Only turn the page on
+// navigation, never on a bookmark, filter update or history scroll restore.
+const mineMotion=(()=>{
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const canMove=()=>!reduced.matches && typeof Element.prototype.animate==='function';
+  let previous;
+  function enter(view,root,restore=false){
+    const repeat=view===previous;
+    previous=view;
+    if(!root||repeat||restore||!canMove())return;
+    const ease='cubic-bezier(.22,.75,.23,1)';
+    const cover=root.querySelector('.cover-body,.hero .wrap');
+    if(cover){
+      [...cover.children].forEach((el,i)=>el.animate(
+        [{opacity:.1,transform:'translateY(13px)'},{opacity:1,transform:'none'}],
+        {duration:440,delay:i*55,easing:ease,fill:'backwards'}));
+      root.querySelector('.cover-image,.hero-picture')?.animate(
+        [{scale:'1.036'},{scale:'1'}],{duration:1150,easing:ease});
+    }else{
+      root.animate([{opacity:.55,transform:'translateY(9px)'},{opacity:1,transform:'none'}],
+        {duration:310,easing:ease});
+    }
+  }
+
+  function saved(button){
+    if(!canMove())return;
+    button?.querySelector('svg')?.animate([
+      {transform:'scale(.75)'},{transform:'scale(1.26) rotate(-9deg)'},
+      {transform:'scale(.96)'},{transform:'none'}
+    ],{duration:380,easing:'ease-out'});
+  }
+
+  // The centre is a temporary readout. Previewing a dot never modifies
+  // selection, the results below, or the accessible reset button.
+  function atlas(chart){
+    if(!chart)return;
+    const lens=chart.querySelector('.atlas-lens');
+    const sectors=chart.querySelectorAll('g[data-sector]');
+    const labels=chart.querySelectorAll('button[data-sector]');
+    let last,clearTimer;
+    function preview(target){
+      clearTimeout(clearTimer);
+      const sector=target?.closest('[data-sector]');
+      const dot=target?.closest('circle');
+      const next=dot||sector;
+      if(last===next)return;
+      last=next;
+      chart.classList.toggle('inspecting',!!sector);
+      for(const group of sectors)group.classList.toggle('lit',group.dataset.sector===sector?.dataset.sector);
+      lens.replaceChildren();
+      if(!sector)return;
+      if(dot){
+        const category=document.createElement('small');
+        category.textContent=labels[sector.dataset.sector].firstChild.textContent;
+        const title=document.createElement('strong');
+        title.textContent=dot.getAttribute('aria-label');
+        lens.style.setProperty('--sector-color',sector.getAttribute('fill'));
+        lens.append(category,title);
+      }else{
+        const count=document.createElement('b');
+        count.textContent=sector.querySelector('b').textContent;
+        lens.append(count,sector.firstChild.textContent);
+      }
+    }
+    chart.addEventListener('pointerover',e=>{
+      if(e.pointerType!=='mouse')return;
+      // Bridge small gaps between points, but reset immediately on leaving
+      // the chart or moving onto its centre button.
+      if(last && e.target.closest('svg') && !e.target.closest('circle')){
+        clearTimeout(clearTimer);
+        clearTimer=setTimeout(()=>preview(null),140);
+      }else preview(e.target);
+    });
+    chart.addEventListener('pointerdown',e=>{
+      if(e.pointerType!=='mouse')preview(e.target);
+    });
+    chart.addEventListener('pointercancel',()=>preview(null));
+    chart.addEventListener('pointerleave',()=>preview(null));
+    chart.addEventListener('focusin',e=>{
+      if(e.target.matches(':focus-visible'))preview(e.target);
+    });
+    chart.addEventListener('focusout',()=>preview(null));
+  }
+  return {enter,saved,atlas};
+})();
 
 "use strict";
 const {dailyPicks,photoSheets,stages,covers,atlasChart,validPlan,clipTypes,safeLink,localPhoto,downloadBlob,
@@ -1982,7 +2278,7 @@ function route(entry,refresh=false){
  pending=current && (!refresh||hosted) ? {item:current,entry:entryPoint(entry,location.search)} : null;
  if(!current)hosted?.page(tab==='saved'?null:mode==='daily'?'home':'explore',readerTitle);
  document.title=current?current.title+' · 商机矿场':readerTitle;
- render();
+ render(current?!!history.state?.scroll:!!pos);
  main.scrollTop=current?(history.state?.scroll||0):pos;
  if(!current && !pos && (mode==='validation'||isIntent(mode))){
    main.querySelector('.gallery-modes')?.scrollIntoView({block:'start'});
@@ -2027,6 +2323,7 @@ function persist(p,message,action){
  catch{toast('当前浏览器仅在本页暂存');return}
  toast(action&&!storeWatch()?'追踪记录仅在本页暂存':message);
  if(action)track(p,action);
+ return true;
 }
 // Illustrative software previews only. No user notes, live counts or clickable controls.
 function interfacePreview([kind,icon,title,tone]){
@@ -2306,7 +2603,7 @@ const artworkObserver=typeof IntersectionObserver==='undefined'?null:new Interse
    artworkObserver.unobserve(target);
  }
 },{root:main,rootMargin:'96px'});
-function render(){
+function render(restore=false){
  document.documentElement.lang=traditional?'zh-Hant':'zh-CN';
  document.title=(current?(current.study?.heading||current.title)+' · 商机矿场':tab==='saved'?'我的选品 · 商机矿场':mode!=='daily'?'灵感广场 · 商机矿场':readerTitle);
  if(traditional)document.title=trad(document.title);
@@ -2318,6 +2615,9 @@ function render(){
    artworkObserver.observe(card);
  }
  [head,main,foot].forEach(translate);
+ mineMotion.atlas(main.querySelector('.astrolabe'));
+ const view=current?current.key:tab==='saved'?'saved':main.querySelector('.cover-body')?'daily':'explore';
+ mineMotion.enter(view,main.querySelector('.detail,section.cover,.atlas,.board-shelf,.starter'),restore);
 }
 const language=()=>'<button class="language" title="切换简繁中文" aria-label="切换简繁中文" data-action="lang">'+(traditional?'简':'繁')+'</button>';
 function scene(p){
@@ -2354,7 +2654,8 @@ function cover(){
   <div class="cover-image" role="img" aria-label="食盆旁的双滑块喂食记录器和一只橘猫"></div>
   <div class="wrap cover-body"><div class="eyebrow">商机矿场 · <i lang="en">Opportunity Mine</i></div>
   <h1>还不知道卖什么？<br><span>看看海外消费者在烦恼什么。</span></h1><p>从海外社区的真实讨论中，帮你发现<span>被忽略的消费需求</span>，寻找新的选品方向。</p>
-  <div class="deck"><a class="lead-btn" href="#atlas">发现选品灵感${ic('ArrowRight')}</a>${example?`<a class="atlas-link" data-key="${esc(example.key)}" data-action="detail" href="${esc(ideaHash(example))}">看喂食案例${ic('ArrowUpRight')}</a>`:''}</div></div></section>`;
+  <div class="deck"><a class="lead-btn" href="#atlas">发现选品灵感${ic('ArrowRight')}</a></div></div>
+  ${example?`<div class="cover-guide"><a class="cover-story" data-key="${esc(example.key)}" data-action="detail" href="${esc(ideaHash(example))}"><span>封面故事</span>${ic('ArrowUpRight')}<strong>${esc(example.study?.heading||example.title)}</strong></a></div>`:''}</section>`;
 }
 function tile(p,flow=false){
  if(p.personal)return clipTile(p);
@@ -2850,7 +3151,8 @@ function drawReader(){
  const coverage=`<button data-action="coverage" data-added="${added}">${communities} 个社区 · ${items.length} 个方向 · 快照 ${esc(report.date)}${ic('ChevronRight')}</button>`;
  const end=`<div class="end">${coverage}<span>社区求助是线索，AI 配图与产品方案仅为构想。</span>${privacyLink()}</div>`;
  if(home){
-   main.innerHTML=cover()+`<div class="wrap">${quickBrowse()}<div class="line"><h2>今日精选</h2>
+   main.innerHTML=cover()+`<div class="wrap">${quickBrowse()}<div class="line issue-head"><h2>今日精选</h2>
+   <time lang="en">${new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'})}</time>
    <button data-action="view" data-mode="all">探索全部${ic('ArrowRight')}</button></div>
    <div class="tiles">${list.map(p=>tile(p)).join('')}</div>${end}</div>`;
    return;
@@ -3128,7 +3430,14 @@ if(a==='save'){
    delete saved[p.key];
    if(filed){for(const board of boards)board.keys=board.keys.filter(k=>k!==p.key);storeBoards()}
  }else saved[p.key]='';
- persist(p,exists?'已移出收藏':'已收藏',exists?'remove':'save')
+ const bar=b.closest('footer')?foot:head;
+ const stored=persist(p,exists?'已移出收藏':'已收藏',exists?'remove':'save');
+ render();main.scrollTop=scroll;
+ const next=current?bar.querySelector('[data-action="save"]'):
+   main.querySelector(`.tile[data-key="${CSS.escape(p.key)}"] .save`);
+ next?.focus({preventScroll:true});
+ if(stored&&!exists)mineMotion.saved(next);
+ return
 }
 render();main.scrollTop=scroll;
 });

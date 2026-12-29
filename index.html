@@ -367,16 +367,15 @@ footer .unread{position:absolute;top:0;left:calc(50% + 8px)}
 .scene.cat-scene:before{background:91% center/auto 100% no-repeat}
 
 .cover-image,.scene.cat-scene:before{background-image:url(assets/cover-feeding.webp)}
-.atlas{margin-bottom:22px;box-shadow:0 0 0 100vmax #eef4e9;clip-path:inset(0 -100vmax);background:#eef4e9;color:var(--ink);border-bottom:1px solid #1149371a}
-.atlas-spread{display:grid;grid-template-columns:44% 56%;grid-template-rows:1fr auto;align-items:center;padding-block:24px}
-.atlas-title{align-self:end}
-.magazine .atlas h2{font:800 52px/1.25 var(--serif);margin:15px 0 12px;color:#082e24}
+.atlas{box-shadow:0 0 0 100vmax #eef4e9;clip-path:inset(0 -100vmax);background:#eef4e9;color:var(--ink);border-bottom:1px solid #1149371a}
+.atlas-spread{display:grid;grid-template-columns:50% 50%;align-items:center;padding-block:10px}
+.atlas-title .kind-tabs{margin:20px 0 0;background:#ffffffa6;width:min(305px,100%)}
+.magazine .atlas h2{font:800 40px/1.25 var(--serif);margin:10px 0 8px;color:#082e24}
 .atlas-title p{font-size:16px;line-height:1.8;color:#3e594d;margin:0}
-.atlas-index{align-self:start;padding-block:25px 38px}
 
 
-.atlas-filters{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 18px}
-.atlas-filters button{font-size:15px;color:#465f53;min-height:40px;position:relative}
+.atlas-filters{display:flex;gap:18px;margin:0 0 10px;overflow:auto;scrollbar-width:thin}
+.atlas-filters button{flex:none;font-size:15px;color:#465f53;min-height:40px;position:relative}
 .atlas-filters button[aria-pressed=true],.atlas-filters button:hover{font-weight:700;color:var(--pine);box-shadow:inset 0 -2px var(--pine)}
 
 
@@ -387,20 +386,22 @@ footer .unread{position:absolute;top:0;left:calc(50% + 8px)}
 
 .astrolabe circle{cursor:pointer;stroke:transparent;stroke-width:4}
 .astrolabe circle:hover{stroke:#143a30;fill:white}
-.astrolabe{grid-column:2;grid-row:1/3;position:relative;aspect-ratio:600/440;width:100%;isolation:isolate}
+.astrolabe{justify-self:center;position:relative;aspect-ratio:600/440;width:100%;max-width:420px;isolation:isolate}
 .astrolabe svg{display:block;width:100%;height:100%}
 .astrolabe g{animation:chart-in .38s ease-out}
 @keyframes chart-in{from{opacity:0}}
 
-.astrolabe button:not(.atlas-total){position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:7px;font-size:15px;font-weight:650;white-space:nowrap;background:#eef4e9;min-height:42px;padding:0 10px;border-radius:30px;color:#153d30}
+.astrolabe button:not(.atlas-total){position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:4px;font-size:14px;font-weight:650;white-space:nowrap;background:#eef4e9;min-height:42px;padding:0 6px;border-radius:30px;color:#153d30}
 .astrolabe b{font:italic 17px Georgia,serif}
-.astrolabe button:not(.atlas-total):before{content:"";width:17px;height:17px;background:var(--star);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.astrolabe button:not(.atlas-total):before{content:"";width:12px;height:12px;background:var(--star);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 .astrolabe button:not(.atlas-total):hover{box-shadow:0 0 0 1px currentColor}
 .astrolabe button:not(.atlas-total)[aria-pressed=true]{background:var(--pine);color:white}
 .astrolabe button:not(.atlas-total)[aria-pressed=true]:before{background:#e2ff8c}
 @media(prefers-reduced-motion:reduce){.astrolabe g{animation:none}}
-@media(max-width:1120px){.magazine .atlas h2{font-size:50px}.astrolabe button:not(.atlas-total){font-size:14px;gap:4px;padding:0 6px}.atlas-title p{font-size:15px}}
-@media(min-width:761px) and (max-width:940px){.magazine .atlas h2{font-size:40px}.atlas-index{padding-bottom:6px}.astrolabe button:not(.atlas-total){font-size:13px}.astrolabe button:not(.atlas-total):before{width:12px;height:12px}}
+@media(min-width:761px) and (max-width:980px){
+ .magazine .atlas h2{font-size:34px}.astrolabe button:not(.atlas-total){font-size:12px}
+ .atlas-title p{font-size:14px;max-width:90%}.atlas-spread{padding-top:25px}
+}
 .feature .cat-scene:before,.detail-scene .cat-scene:before{height:100%;width:100%}
 .tile>.save{position:absolute;top:12px;right:12px;width:38px;height:38px;min-width:0;min-height:0;background:#fffffff0;border-radius:50%}
 .tile>.save .ic{width:18px}
@@ -431,7 +432,7 @@ footer .unread{position:absolute;top:0;left:calc(50% + 8px)}
  .quick-browse{padding:3px 0}
  .quick-browse button{font-size:14px;padding:0;flex:1}
  .quick-browse+.line{margin-top:16px}
- .atlas .fold-map{top:2px}
+ .atlas .fold-map{top:8px}
  .atlas.compact-map{font-size:14px}
  .magazine .atlas-title .eyebrow{max-width:calc(100% - 90px)}
 }
@@ -501,14 +502,15 @@ footer .unread{position:absolute;top:0;left:calc(50% + 8px)}
  .cover-image,.cover .cover-guide{inset:auto 0 0;height:clamp(186px,55vw,310px)}
  .cover-image{background-position:100% bottom;mask-image:linear-gradient(to top,#000 86%,transparent)}
  .mast nav button{font-size:14px;padding-inline:4px}
- .atlas-spread{display:block;padding-block:24px}
- .magazine .atlas h2{font-size:38px;margin:10px 0}
- .atlas-title p{font-size:14px;line-height:1.65}
- .astrolabe{margin:8px auto 0;max-width:470px}
+ .atlas-spread{display:block;padding:12px 0 10px}
+ .atlas-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding-right:75px}
+ .atlas-title .eyebrow{display:none}
+ .magazine .atlas h2{font-size:21px;line-height:32px;margin:0}
+ .atlas-title p{font-size:12px;line-height:1.65}
+ .astrolabe{margin:5px auto 0;max-width:345px}
  .astrolabe button:not(.atlas-total){font-size:12px;gap:3px;min-height:36px;padding:0 5px}
  .astrolabe b{font-size:14px}
  .astrolabe button:not(.atlas-total):before{width:11px;height:11px}
- .atlas-index{padding:12px 0 0}
 
  .atlas-filters{gap:0 14px;margin:3px 0 12px}
  .atlas-filters button{font-size:14px}
@@ -553,7 +555,7 @@ footer .unread{position:absolute;top:0;left:calc(50% + 8px)}
 
 .astrolabe .atlas-total{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;align-content:center;justify-items:center;gap:5px;width:29%;aspect-ratio:1;border:1px solid #17574260;border-radius:50%;background:#eef4e9;color:var(--pine);outline-offset:4px}
 .astrolabe .atlas-total:hover{border-color:var(--pine)}
-.astrolabe .atlas-total b{font:normal 63px/1 Georgia,serif;font-variant-numeric:lining-nums}
+.astrolabe .atlas-total b{font:normal 46px/1 Georgia,serif;font-variant-numeric:lining-nums}
 .atlas-total span{font-size:14px;font-weight:550}
 .intro .line .map-toggle{display:inline-flex;gap:6px;align-items:center;border:1px solid #b2c8bd;border-radius:24px;min-height:38px;padding:0 15px}
 .intro .line .map-toggle[aria-expanded=true]{background:var(--pine);color:white}
@@ -735,8 +737,6 @@ dialog:has(.work-scroll,.choose-work) h3{margin:0;font-size:19px}
 @media(min-width:761px){
  .cover{display:flex;align-items:center;min-height:min(37vw,700px);background:#cedcbc}
  .cover-image{background-position:right center;background-size:auto 100%;mask-image:linear-gradient(to right,transparent 5%,black 48%)}
- .atlas-spread{grid-template-rows:1fr 1fr}
- .atlas-index{padding-top:12px}
 }
 @media(min-width:761px) and (max-width:1180px){
  .cover-body{padding-block:30px}
@@ -753,14 +753,11 @@ dialog:has(.work-scroll,.choose-work) h3{margin:0;font-size:19px}
  .cover p{max-width:510px}
  .cover-body{padding-block:42px}
 }
-@media(max-width:1100px){.astrolabe .atlas-total b{font-size:48px}.atlas-total span{font-size:13px}}
+@media(max-width:1100px){.astrolabe .atlas-total b{font-size:40px}.atlas-total span{font-size:13px}}
 @media(max-width:760px){
  .astrolabe .atlas-total b{font-size:36px}.atlas-total span{font-size:11px}
  .intro .line .map-toggle{font-size:13px;min-height:34px;padding:0 10px}
- .atlas{margin-bottom:12px}
- .atlas-index{padding:0}
  .atlas-filters{gap:0 13px}
- .magazine .atlas h2{font-size:32px}
 }
 @media(max-width:380px){
  .intro .line .map-toggle .ic{display:none}
@@ -768,6 +765,63 @@ dialog:has(.work-scroll,.choose-work) h3{margin:0;font-size:19px}
  .astrolabe .atlas-total{gap:2px}
  .atlas-total span{font-size:10px}
  .intro .line h1{font-size:23px}
+}
+
+/* Keep the map and first row of questions in the same view. */
+.gallery-heading{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.browse-tools{display:flex;align-items:center;gap:14px;margin:14px 0 19px}
+.browse-tools .kind-tabs{margin:0;width:min(280px,42%)}
+.browse-actions{display:flex;margin-left:auto}
+.browse-actions button{width:40px;min-height:40px;color:var(--pine)}
+.browse-tools .gallery-modes{margin:0;padding:0;gap:24px;min-width:0}
+.browse-tools .gallery-modes button{font-size:15px;padding:0;min-height:42px}
+.browse-page .wall .case h3{margin:12px 0 0;font-size:19px;line-height:1.5;min-height:3em;text-wrap:balance}
+.browse-page .wall h3 span,.study-heading h1 span{display:inline-block;max-width:100%}
+.browse-page .wall .credit-line{margin:5px 0 0;font-size:13px;color:#566761}
+.browse-page .tile>.save{width:44px;height:44px;top:5px;right:5px;border:5px solid transparent;background-clip:padding-box}
+.study-heading{display:flex;justify-content:space-between;gap:10px;align-items:center;padding-block:6px 17px}
+.study-heading>div{min-width:0;overflow-wrap:anywhere}
+.study-heading .context{margin:0;font-size:13px;font-weight:600;color:#286554}
+.study-heading .detail-scene{flex:0 0 96px;margin:0}
+.study-heading .detail-scene .scene{aspect-ratio:1}
+.detail .study-heading+.evidence{margin:0}
+.detail .evidence:not(:has(.source-status)){padding-top:0}
+.detail .sources:first-child{margin-top:0}
+.detail .sources .by{align-items:center;flex-wrap:nowrap;justify-content:space-between}
+.sources .by>div{display:flex;align-items:baseline;gap:2px 8px;flex-wrap:wrap}
+.sources .by .link{flex:none}
+.sources .vocab{margin-top:4px}
+.sources .vocab blockquote{font:18px/1.55 Georgia,serif;color:#162d26;padding:0;background:none;border:none}
+.vocab .supply{margin-top:16px;padding-top:16px}
+.vocab .supply h3{font-size:18px;line-height:1.5;color:#123a2e;margin:0 0 8px}
+.vocab .supply-route{grid-template-columns:52px minmax(0,1fr) auto;gap:0 8px;padding:3px 0 10px;align-items:center}
+.vocab .supply-type{grid-column:1;justify-self:start;margin:0;background:none;color:#546960;padding:0}
+.vocab .supply-route small{grid-column:2/-1;font-size:12px}
+.vocab .supply-route button{font-size:14px;gap:5px;white-space:normal}
+.vocab .supply-route .link{font-size:13px;gap:2px}
+@media(max-width:760px){
+ .browse-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;margin-bottom:14px}
+ .browse-tools .kind-tabs{width:100%;padding:3px;grid-template-columns:.7fr 1fr 1fr}
+ .browse-tools .kind-tabs button{min-width:0;min-height:0;height:36px;font-size:13px;padding:0;white-space:nowrap}
+ .browse-tools .gallery-modes{grid-column:1/-1;grid-row:2;gap:12px;justify-content:space-between}
+ .browse-tools .gallery-modes button{font-size:14px}
+ .browse-page .wall .scene{aspect-ratio:1.2}
+ .browse-page .wall .case h3{margin-top:9px;font-size:16px;min-height:0}
+ .browse-page .wall .credit-line{font-size:12px}
+ .browse-page .tile>.save{top:1px;right:1px}
+ .study-heading .detail-scene{flex-basis:76px}
+ .study-heading h1{font-size:24px;line-height:1.45}
+ .sources .vocab blockquote{font-size:17px}
+}
+@media(max-width:360px){
+ .magazine .atlas h2{font-size:18px}
+ .atlas-title{gap:4px}
+ .browse-actions button{width:36px}
+ .browse-tools .kind-tabs{grid-template-columns:34px 1fr 1fr}
+ .browse-tools{column-gap:4px}
+ .browse-tools .kind-tabs button,.browse-tools .gallery-modes button{font-size:12px}
+ .vocab .supply-route{grid-template-columns:1fr auto}
+ .vocab .supply-type,.vocab .supply-route small{grid-column:1/-1}
 }
 
 /* The two editions share the same cover photograph, frame and gesture cues. */
@@ -2476,7 +2530,8 @@ const sellerWords={
  'communityshopifycom:743949':['整箱起订','面积换算','建材报价插件']
 };
 function procurement(r,study){
- const terms=study?.sourcing?.routes.map(row=>row[0])||study?.factory||sellerWords[r.id];
+ if(study?.sourcing)return sourcing(study.sourcing,true);
+ const terms=study?.factory||sellerWords[r.id];
  if(!terms)return '';
  const digital=!byThread.get(r.id)?.formats.includes('实体产品');
  return `<div class="factory"><h4>${digital?'中文检索词':'中文找货词'}<small>检索建议</small></h4>
@@ -2540,13 +2595,12 @@ function directions(p){
  if(p.choices){
    const gap=p.study?`<h3>可能的需求缺口</h3><p>${esc(p.study.gap)}</p>`:'';
    const ideas=p.choices.map((name,i)=>`<b>${p.formats[i]}</b> · ${esc(name)}`).join('<br>');
-   return `<section class="proposal">${gap}<h3>两种产品构想</h3><p>${ideas}</p></section>${sourcing(p.study?.sourcing)}`;
+   return `<section class="proposal">${gap}<h3>两种产品构想</h3><p>${ideas}</p></section>`;
  }
  if(!p.study)return p.idea?`<section class="proposal"><h3>一种产品构想</h3><p>${esc(p.idea)}</p></section>`:'';
- return `<section class="proposal"><h3>可能的需求缺口</h3><p>${esc(p.study.gap)}</p></section>
-   ${sourcing(p.study.sourcing)}`;
+ return `<section class="proposal"><h3>可能的需求缺口</h3><p>${esc(p.study.gap)}</p></section>`;
 }
-function sourcing(plan){
+function sourcing(plan,inline=false){
  if(!plan)return '';
  const routes=plan.routes.map(([word,purpose,encoded],i)=>{
    const url='https://s.1688.com/selloffer/offer_search.htm?keywords='+encoded;
@@ -2556,9 +2610,9 @@ function sourcing(plan){
      ${openLink(url,'去 1688 搜')}<small>${esc(purpose)}</small></div>`;
  }).join('');
  const inquiry='您好！'+plan.question+'请分别报样品费、起订量、批量单价、打样周期和运费计算方式。';
- return `<section class="supply"><h3>供应链灵感</h3>
-   <small>仅提供搜索建议，未核实商家、适配性或价格。访问 1688 可能需要登录。</small>
+ return `<section class="supply"><h3>${inline?'中文找货词':'供应链灵感'}</h3>
    ${routes}
+   <small>仅提供搜索建议，未核实商家、适配性或价格。访问 1688 可能需要登录。</small>
    <div class="inquiry"><div class="row"><b>询厂参考</b>
    <button class="link" data-action="term" data-copy="询厂话术" data-term="${esc(inquiry)}">${ic('Copy')}复制询厂话术</button></div>
    <p>${esc(inquiry)}</p></div></section>`;
@@ -2586,9 +2640,8 @@ function evidence(p){
    const forum=r.url.startsWith('https://'+r.site+'.stackexchange.com/') && !name.includes('Stack Exchange')
      ? 'Stack Exchange · '+name : name;
    return `<div class="sources">
-     <div class="by">${fresh.has(r.id)?'<strong class="fresh">新收录</strong>':''}<b>${esc(forum)}</b><time>${esc(r.date)}</time>${flag(r)?`<span class="flagged">${flag(r)}</span>`:''}</div>
+     <div class="by"><div>${fresh.has(r.id)?'<strong class="fresh">新收录</strong>':''}<b>${esc(forum)}</b><time>${esc(r.date)}</time>${flag(r)?`<span class="flagged">${flag(r)}</span>`:''}</div>${openLink(r.url,'看原帖')}</div>
      ${originalWords(r,sourceStudy||{terms:[]})}
-     ${openLink(r.url,'查看社区原帖')}
      ${replies(r,sourceStudy)}
    </div>`;
  }).join('');
@@ -2657,18 +2710,26 @@ function cover(){
   <div class="deck"><a class="lead-btn" href="#atlas">发现选品灵感${ic('ArrowRight')}</a></div></div>
   ${example?`<div class="cover-guide"><a class="cover-story" data-key="${esc(example.key)}" data-action="detail" href="${esc(ideaHash(example))}"><span>封面故事</span>${ic('ArrowUpRight')}<strong>${esc(example.study?.heading||example.title)}</strong></a></div>`:''}</section>`;
 }
+function questionTitle(heading){
+ const parts=heading.match(/^([^，]{1,8}，)([^，]{1,9})$/);
+ return parts?`<span>${esc(parts[1])}</span><span>${esc(parts[2])}</span>`:esc(heading);
+}
 function tile(p,flow=false){
  if(p.personal)return clipTile(p);
+ const gallery=flow&&tab==='feed';
  const concept=tab==='feed'&&p.choices?.[p.formats.indexOf(kind)];
  const fresh=updates(p);
- const shape=flow?(p.study?.plate!==undefined?1:[1.02,.80,1.18,.84,.94,1.07,.89,1.16,.86,1.1][p.study?.scene]):1.62;
+ const shape=gallery?1.33:flow?(p.study?.plate!==undefined?1:[1.02,.80,1.18,.84,.94,1.07,.89,1.16,.86,1.1][p.study?.scene]):1.62;
+ const heading=p.study?.heading||p.title;
+ const title=`<h3>${gallery?questionTitle(heading):esc(heading)}</h3>`;
  const url=p.study&&hasPages?studyPath(p):ideaHash(p);
  return `<article class="tile" data-key="${esc(p.key)}" style="--ratio:${shape||1};--size:${100/(shape||1)}%">
    <a class="case preview" href="${esc(url)}" data-action="detail">${scene(p)}
-    <span class="credit-line"><b>${esc(p.topic)}</b> · ${esc(p.source)}${mode==='recent'?' · '+esc(p.date):''}${flag(p.row)}</span>
+    ${gallery?title:''}
+    <span class="credit-line"><b>${esc(p.topic)}</b> · ${esc(p.source)}${mode==='recent'?' · '+esc(p.date):''}${flag(p.row)}${gallery?` · ${p.rows.length} 篇原帖`:''}</span>
     ${fresh.size?`<strong class="fresh">${updateLabel(fresh)}</strong>`:''}
-    <h3>${esc(p.study?.heading||p.title)}</h3>
-    ${concept?`<span class="signal-meta">构想 · ${esc(concept)}</span>`:p.study?.seller?`<span class="signal-meta">${esc(p.study.seller.behavior)}<span>${p.rows.length} 篇原帖</span></span>`:''}
+    ${gallery?'':title}
+    ${concept?`<span class="signal-meta">构想 · ${esc(concept)}</span>`:!gallery&&p.study?.seller?`<span class="signal-meta">${esc(p.study.seller.behavior)}<span>${p.rows.length} 篇原帖</span></span>`:''}
    </a>${save(p)}${tab==='saved'&&has(p.key)?pinTools(p):''}
  </article>`;
 }
@@ -3086,23 +3147,20 @@ function kindSelector(){
  return `<div class="kind-tabs" role="group" aria-label="产品类型">${productKinds.map(k=>
   `<button data-action="kind" data-kind="${k}" aria-pressed="${kind===k}">${k}</button>`).join('')}</div>`;
 }
-function atlasPanel(matched,children){
- const closed=folded();
+function atlasPanel(matched,children,narrow,closed){
  const toggle=`<button class="fold-map" data-action="fold-map" aria-expanded="${!closed}">${closed?'展开星图':'收起星图'}${ic('ChevronRight')}</button>`;
  if(closed)return `<section class="atlas compact-map"><strong>${esc(subtopic|| (cat==='全部'?'消费需求星图':cat))} · ${matched.length}</strong>${toggle}</section>`;
  const postCount=matched.reduce((n,p)=>n+p.rows.length,0);
  const sectors=topics.slice(1).filter(name=>count(name));
- const choices=cat==='全部'?sectors:['',...children];
+ const choices=cat==='全部'?[]:['',...children];
  return `<section class="atlas">${toggle}<div class="atlas-spread">
   <div class="atlas-title"><div class="eyebrow"><i lang="en">Consumer Needs Atlas</i></div>
    <h2>消费需求星图</h2>
-   <p>${postCount} 篇社区原帖 · ${matched.length} 个选品方向</p></div>
+   <p>${narrow?`${postCount} 篇社区原帖`:`从 ${postCount} 篇社区原帖里，找下一件值得做的产品。`}</p>
+   ${narrow?'':kindSelector()}</div>
   ${atlasChart({names:sectors,count:matched.length,items:items.filter(byKind),cat,esc,topics:topics.slice(1),
-    all:'全部',caption:subtopic||(cat==='全部'?'全部方向':cat),aria:'按领域查看选品方向',reset:'查看全部领域'})}
-  <div class="atlas-index">
-   <div class="atlas-filters">${choices.map(t=>`<button data-action="${cat==='全部'?'atlas-channel':'atlas-topic'}" data-name="${esc(t)}" aria-pressed="${t===subtopic}">${esc(t||'全部')}</button>`).join('')}</div>
-   <button class="lead-btn" data-action="atlas-list">查看${esc(subtopic||cat)}灵感${ic('ArrowRight')}</button>
-  </div></div></section>`;
+    all:'全部',caption:subtopic||(cat==='全部'?'选品方向':cat),aria:'按领域查看选品方向',reset:'查看全部领域'})}
+  </div>${choices.length?`<div class="atlas-filters">${choices.map(t=>`<button data-action="atlas-topic" data-name="${esc(t)}" aria-pressed="${t===subtopic}">${esc(t||'全部')}</button>`).join('')}</div>`:''}</section>`;
 }
 const physicalItems=items.filter(p=>matchesKind(p,'实体产品'));
 const shortcuts=['宠物','露营','旅行','咖啡','厨房','摄影','骑行','手作']
@@ -3180,13 +3238,16 @@ function drawReader(){
    const children=[...new Set(group.map(p=>p.topic))];
    const studies=matched.filter(p=>p.study).length,plans=matched.filter(p=>p.study?.sourcing).length;
    const actions=(mode==='personal'?'':share)+btn('surprise','Compass','随机看一条')+btn('filter','SlidersHorizontal','筛选主题');
-   top=`<div class="intro"><div class="line"><h1>灵感广场</h1><div>${actions}</div></div></div>
-     ${kindSelector()}${atlasPanel(matched,children)}
-     <div class="chips gallery-modes">${filter('all','全部方向 '+matched.length)}
-     ${studies?filter('study','深度解读 '+studies):''}${plans?filter('sourcing','可找货 '+plans):''}
-     ${filter('recent','最近发帖')}${picks.length?filter('personal','猜你喜欢'):''}
-     ${matched.some(p=>p.related.some(r=>byKind(byThread.get(r.id))))?'<button data-action="explore">关联探索</button>':''}</div>
-     `;
+   const narrow=window.matchMedia('(max-width:760px)').matches,closed=folded();
+   top=`<h1 class="gallery-heading">灵感广场</h1>${atlasPanel(matched,children,narrow,closed)}
+     <div class="browse-tools">
+      ${narrow||closed?kindSelector():''}
+      <div class="chips gallery-modes">${filter('all','全部灵感')}
+       ${studies?filter('study',narrow?'深度解读':'深度解读 '+studies):''}${plans?filter('sourcing',narrow?'可找货':'可找货 '+plans):''}
+       ${filter('recent',narrow?'最新':'最近发帖')}${picks.length?filter('personal','猜你喜欢'):''}
+       ${matched.some(p=>p.related.some(r=>byKind(byThread.get(r.id))))?'<button data-action="explore">关联探索</button>':''}</div>
+      <div class="browse-actions">${actions}</div>
+     </div>`;
  }
  const empty=query?'没有匹配的商机':mode==='clips'?'这里还没有私人素材':mode==='notes'?'还没有记录想法':mode==='updates'?'收藏的方向暂时没有更新':'这块选品板还没有灵感';
  let content=list.length?wall(list):`<div class="empty">${ic('FolderHeart')}<h3>${empty}</h3>
@@ -3208,7 +3269,7 @@ function drawReader(){
  if(query&&!mine&&kind!=='数字产品'&&list.length<4&&shortcuts.length){
    content+='<h2 class="related-heading">看看其他实体品类</h2>'+quickBrowse();
  }
- main.innerHTML='<div class="wrap">'+top+content+end+'</div>';
+ main.innerHTML='<div class="wrap'+(mine?'':' browse-page')+'">'+top+content+end+'</div>';
  const stageFilter=main.querySelector('#stage-filter');
  if(stageFilter)stageFilter.onchange=()=>{
    mode=stageFilter.value;render();main.querySelector('#stage-filter')?.focus({preventScroll:true});
@@ -3220,11 +3281,12 @@ function draw(){
  if(current){
   const p=current;
   head.innerHTML=`<div class="bar">${btn('back','ChevronLeft','返回')}<span class="title">商机矿场</span><div class="row">${englishEdition()}${language()}${posterCodes[p.row.id]?'<button data-action="poster" class="poster-btn">海报</button>':''}${btn('copy','Copy','复制商机链接')}${save(p)}</div></div>`;
-  main.innerHTML=`<div class="detail"><div class="context">社区需求 · ${esc(p.topic)}</div><h1>${esc(p.study?.heading||p.title)}</h1>
-  ${p.study?.scene!==undefined||p.study?.plate!==undefined?`<figure class="detail-scene">${scene(p)}</figure>`:''}
+  const single=p.rows.length===1;
+  main.innerHTML=`<div class="detail"><div class="study-heading"><div><div class="context">${esc(p.topic)}${single?' / 单帖线索':''}</div><h1>${questionTitle(p.study?.heading||p.title)}</h1></div>
+  ${p.study?.scene!==undefined||p.study?.plate!==undefined?`<figure class="detail-scene">${scene(p)}</figure>`:''}</div>
   ${watchPanel(p)}
-  <section class="evidence"><h3>${ic('MessagesSquare')}原帖快照${p.rows.length>1?' · '+p.rows.length+' 篇':''}</h3>
-  ${evidenceStatus(p)}${evidence(p)}</section>
+  <section class="evidence" aria-label="原帖快照">${single?'':`<h3>${ic('MessagesSquare')}原帖快照 · ${p.rows.length} 篇</h3>${evidenceStatus(p)}`}
+  ${evidence(p)}</section>
   ${directions(p)}
   ${p.study&&p.study.plate===undefined?'<div class="visual-label">一种设计示意 · '+esc(p.model)+'</div>':''}${art(p)}
   ${p.alt?`<section><h3>现有方案</h3><p>${esc(p.alt)}</p>${openLink(p.product,'对照现有方案')}</section>`:''}
@@ -3243,7 +3305,7 @@ function privacyLink(){
 function modal(title,content){dlg.innerHTML='<div class="row"><h3>'+title+'</h3>'+btn('close','X','关闭')+'</div>'+content;translate(dlg);dlg.showModal();dlg.scrollTop=0}
 document.addEventListener('click',async e=>{
 if(current&&e.target.closest('.supply-route a')&&hosted)track(current,'sourcing');
-const original=e.target.closest('.meta a,.sources > a');
+const original=e.target.closest('.meta a,.sources .by a');
 if(original){
  const item=current||items.find(t=>t.key===original.closest('article')?.dataset.key);
  if(item)track(item,'source');
@@ -3283,9 +3345,6 @@ if(a==='coverage'){
  <p>收录日期：${esc(report.date)}。当前列表中有 ${Number(b.dataset.added)} 篇原帖在这批首次收录，不代表当天发布。</p>${missing}
  <p>一个具体困扰就能启发一个点子。产品构想和示意图用于探索，不代表已经有人愿意付费。</p>`);
  return
-}
-if(a==='atlas-list'){
- main.querySelector('.gallery-modes').scrollIntoView({block:'start'});return
 }
 if(a==='new-board'||a==='edit-board')return editBoard(a==='new-board'?-1:selected);
 if(a==='organize')return organize(p);

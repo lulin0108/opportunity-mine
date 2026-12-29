@@ -144,28 +144,61 @@ button.primary{background:#004936;color:white;border-color:#004936}
 .pick .pin span{display:none}
 .story .pin,.evidence .pin{margin-top:14px}
 .supplier{margin-top:16px;border-top:1px solid #d4e0da}
-.evidence .snapshot{margin-bottom:16px}
-.formats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;max-width:360px;background:#eff3f1;padding:4px;border-radius:8px;margin-bottom:18px}
+.formats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;max-width:310px;background:#ffffffa6;padding:4px;border-radius:8px;margin-top:18px;align-self:start}
 .formats button{height:38px;padding:0 4px;border:none;background:transparent;color:#435c52;border-radius:5px}
 .formats button:hover{background:#ddeae4}
 .formats button[aria-pressed=true]{background:#004936;color:white}
 .concept-line{display:block;margin-top:6px;color:#006850;font-size:14px;line-height:1.5}
 details[open] .concept-line{display:none}
-.atlas{display:grid;grid-template-columns:36% 64%;align-items:center;background:#eef4ea;margin-bottom:34px;padding:12px 4%;border-radius:6px}
-.intro h2{font-size:48px}
-.intro a{display:inline-block;margin-top:22px;font-weight:600}
-.astrolabe{position:relative;aspect-ratio:600/440;max-width:580px;margin:auto}
+#explore{padding-top:0;border-top:0}
+.atlas{position:relative;display:grid;grid-template-columns:50% 50%;grid-template-rows:1fr 1fr;background:#eef4ea;box-shadow:0 0 0 100vmax #eef4ea;clip-path:inset(0 -100vmax);padding-block:10px}
+.intro{align-self:end}
+.intro h2{font-size:40px;margin:0 0 10px}
+#chart{grid-column:2;grid-row:1/3}
+#fold-atlas{position:absolute;top:8px;right:0;background:transparent;border:0;padding:8px 0;color:#075e4b;font-size:13px;z-index:1;min-height:40px}
+#fold-atlas::after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(-45deg);margin:0 4px 0 8px}
+#fold-atlas[aria-expanded=false]::after{transform:rotate(135deg);margin-bottom:3px}
+.atlas:has(#chart[hidden]){display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.atlas:has(#chart[hidden]) .intro{align-self:center;padding-right:90px}
+.atlas:has(#chart[hidden]) h2{font-size:21px;margin:0}
+.atlas:has(#chart[hidden]) .formats{margin:0;flex:1}
+.astrolabe{position:relative;aspect-ratio:600/440;max-width:420px;margin:auto}
 .astrolabe svg{width:100%;display:block}
 .astrolabe circle{cursor:pointer;stroke:transparent;stroke-width:5}
 .astrolabe circle:hover{fill:#fff;stroke:#143a30}
-.astrolabe button{position:absolute;transform:translate(-50%,-50%);background:#eef4ea;border:none;display:flex;gap:5px;align-items:center;padding:8px;font-size:16px;white-space:nowrap}
+.astrolabe button{position:absolute;transform:translate(-50%,-50%);background:#eef4ea;border:none;display:flex;gap:4px;align-items:center;padding:6px;font-size:14px;white-space:nowrap;min-height:40px}
 .astrolabe button:hover{outline:1px solid #155848}
 .astrolabe button[aria-pressed=true]{background:#004936}
 .astrolabe button:not(.atlas-total)::before{content:"";background:var(--star);width:16px;height:16px;clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%)}
 .astrolabe button[aria-pressed=true]::before{background:#dbff85}
 .astrolabe b{font:italic 18px Georgia,serif}
 .astrolabe .atlas-total{left:50%;top:50%;border:1px solid #b3d0bd;border-radius:50%;width:31%;aspect-ratio:1;flex-direction:column;justify-content:center;font-size:14px}
-.atlas-total b{font:normal 54px/1 Georgia,serif}
+.atlas-total b{font:normal 46px/1 Georgia,serif}
+#results .section-head{margin:16px 0;flex-direction:row;align-items:center}
+#results #total{margin:0;min-width:0}
+#results .filters{margin:0 0 16px}
+#query{width:min(50%,340px);padding:8px 12px;min-height:42px}
+.library{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 22px}
+.library details{border:none}
+.library summary{padding:0}
+.library summary::after{display:none}
+.library summary strong{margin:10px 0 5px;font:700 19px/1.35 system-ui,sans-serif;text-wrap:pretty}
+.library summary .kicker{font:500 13px/1.5 system-ui,sans-serif;color:#516961}
+.library summary :is(.snapshot,.letter){aspect-ratio:1.33}
+.library .pin{position:absolute;right:6px;top:6px;justify-content:center;width:44px;height:44px;padding:0;border:5px solid transparent;background-clip:padding-box}
+.library .pin[aria-pressed=true]{background-color:#004936;color:#e2ff98}
+.library .pin span{display:none}
+.library details[open]{grid-column:1/-1;width:min(100%,690px);justify-self:center}
+.library details[open] summary{padding:12px 88px 12px 0;min-height:100px;border-bottom:1px solid #d4e0da;margin-bottom:15px}
+.library details[open] summary strong{margin:0 0 6px;font:700 27px/1.2 Georgia,serif}
+.library details[open] summary :is(.snapshot,.letter){position:absolute;right:0;top:12px;width:76px;aspect-ratio:1}
+.library details[open] .pin{top:8px;right:0}
+.post blockquote,.post .original,.story blockquote{margin:8px 0 10px;border:none;background:none;padding:0;font:18px/1.55 Georgia,serif;color:#162d26}
+.supplier-row,.copy-term{display:flex;align-items:center;gap:8px}
+.supplier-row{justify-content:space-between;margin:5px 0;flex-wrap:wrap}
+.supplier-row a{font-size:14px;font-weight:600}
+.copy-term{min-height:44px;padding:0;border:none;text-align:left}
+.copy-term .icon{color:#00674d;flex:none;width:16px}
 #saved{min-height:75vh}
 .tools,#pin-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 #pin-actions{justify-content:space-between;margin:0 0 20px}
@@ -193,7 +226,11 @@ dialog:has(.comparison){width:min(94%,940px)}
 .saved-item strong{display:block;margin:12px 0;font:700 23px/1.16 Georgia,serif}
 .saved-item img{width:100%;max-height:380px;object-fit:contain}
 .letter{font:italic 54px Georgia,serif}
-.letter[data-hue=O]{background:#f9e2d7}.letter[data-hue=A]{background:#e7edc6}.letter[data-hue=C]{background:#e2eff6}.letter[data-hue=M]{background:#f5e5ef}
+[data-hue=O]{background:#f9e2d7}[data-hue=A]{background:#e7edc6}[data-hue=C]{background:#e2eff6}[data-hue=M]{background:#f5e5ef}
+.library details:not([open]) strong[data-hue]{display:grid;align-content:end;margin:0 0 10px;aspect-ratio:1.33;padding:48px 15px 15px;border-radius:6px;font:700 21px/1.22 Georgia,serif}
+.library strong[data-hue=H]{background:#e7f1e5}
+.library details[open] strong[data-hue]{background:none}
+.library details[open] summary:has([data-hue]){padding-right:54px;min-height:0}
 .memo{white-space:pre-wrap;font-size:15px}
 .buttons{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:15px;flex-wrap:wrap}
 dialog{width:min(92%,460px);max-height:90dvh;border:none;border-radius:8px;color:inherit;padding:24px;overflow-wrap:anywhere}
@@ -211,23 +248,38 @@ dialog .check{display:flex;align-items:center;font-size:14px;font-weight:400;gap
 .remove{color:#9c3020;border:0}
 .choices{max-height:30dvh;overflow-y:auto;margin-top:10px}
 @media(max-width:980px){
- .intro h2{font-size:36px}.atlas-total b{font-size:36px}.astrolabe button{font-size:13px}
+ .intro h2{font-size:32px}.atlas-total b{font-size:36px}.astrolabe button{font-size:13px}
+ .library{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .atlas{padding-top:26px}
  #pins{columns:2}
 }
 @media(max-width:750px){
  header .wrap{display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px 0 16px}
  header nav{grid-row:2;grid-column:1/-1;justify-content:space-between}
  header nav a:first-child{display:block}
- html{scroll-padding-top:110px}
- .atlas{display:block;padding:18px 0 10px;text-align:center}
- .intro br{display:none}.intro br+span{margin-left:7px}
- .intro h2{font-size:26px;margin:4px 0}
- .intro .kicker,.intro a{display:none}
- .intro p{font-size:14px}
- .astrolabe{width:96%;max-width:440px;margin-top:8px}
+ html{scroll-padding-top:94px}
+ .atlas,.atlas:has(#chart[hidden]){display:flex;flex-direction:column;align-items:stretch;padding:14px 0 10px;gap:6px}
+ .atlas .intro,.atlas:has(#chart[hidden]) .intro{align-self:stretch;padding-right:80px}
+ #explore .intro h2{font-size:21px;margin:0}
+ .intro p{font-size:13px}
+ .atlas .formats{order:3;align-self:stretch;max-width:none;margin:0}
+ .astrolabe{max-width:345px}
  .astrolabe button,.astrolabe .atlas-total{font-size:11px;padding:4px 3px;gap:2px;min-height:32px}
  .astrolabe button:not(.atlas-total)::before{width:10px;height:10px}
  .astrolabe b{font-size:13px}.atlas-total b{font-size:30px}
+ .library{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 13px}
+ .library summary :is(.snapshot,.letter){aspect-ratio:1.2}
+ .library summary strong{font-size:16px}
+ .library details:not([open]) strong[data-hue]{aspect-ratio:1.2;padding:44px 10px 12px;font-size:17px}
+ .library summary .kicker{font-size:12px}
+ .library .pin{top:1px;right:1px}
+ .library details[open] summary strong{font-size:23px}
+ .post blockquote,.post .original,.story blockquote{font-size:17px}
+ #results .section-head{margin:12px 0;gap:8px}
+ #results #total{font-size:13px}
+ #query{font-size:16px;width:51%;padding-inline:8px}
+ article:target .photo{float:right;width:76px;aspect-ratio:1;margin:0 0 8px 10px}
+ article:target .story h2{font-size:25px;line-height:1.15}
  .pick .snapshot{aspect-ratio:1.2}
  .pick .pin{top:5px;right:5px;width:32px;height:32px}
  #saved .section-head,dialog .section-head{flex-direction:row;align-items:center}
@@ -463,7 +515,7 @@ header a.brand .icon{width:36px;height:36px;background:var(--forest);color:#dfff
 </style>
 </head>
 <body id="top">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="FolderOpen" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol><symbol id=Gem viewBox='0 0 24 24'><path d='M10.5 3 8 9l4 13 4-13-2.5-6'/><path d='M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z'/><path d='M2 9h20'/></symbol><symbol id=ChevronRight viewBox='0 0 24 24'><path d='m9 18 6-6-6-6'/></symbol><symbol id=ArrowUpRight viewBox='0 0 24 24'><path d='M7 7h10v10'/><path d='M7 17 17 7'/></symbol><symbol id=Bookmark viewBox='0 0 24 24'><path d='M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z'/></symbol><symbol id=NotebookPen viewBox='0 0 24 24'><path d='M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4'/><path d='M2 6h4'/><path d='M2 10h4'/><path d='M2 14h4'/><path d='M2 18h4'/><path d='M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z'/></symbol><symbol id=X viewBox='0 0 24 24'><path d='M18 6 6 18'/><path d='m6 6 12 12'/></symbol><symbol id=Check viewBox='0 0 24 24'><path d='M20 6 9 17l-5-5'/></symbol><symbol id="ArrowRight" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="FolderOpen" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol><symbol id="Copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol><symbol id=Gem viewBox='0 0 24 24'><path d='M10.5 3 8 9l4 13 4-13-2.5-6'/><path d='M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z'/><path d='M2 9h20'/></symbol><symbol id=ChevronRight viewBox='0 0 24 24'><path d='m9 18 6-6-6-6'/></symbol><symbol id=ArrowUpRight viewBox='0 0 24 24'><path d='M7 7h10v10'/><path d='M7 17 17 7'/></symbol><symbol id=Bookmark viewBox='0 0 24 24'><path d='M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z'/></symbol><symbol id=NotebookPen viewBox='0 0 24 24'><path d='M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4'/><path d='M2 6h4'/><path d='M2 10h4'/><path d='M2 14h4'/><path d='M2 18h4'/><path d='M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z'/></symbol><symbol id=X viewBox='0 0 24 24'><path d='M18 6 6 18'/><path d='m6 6 12 12'/></symbol><symbol id=Check viewBox='0 0 24 24'><path d='M20 6 9 17l-5-5'/></symbol><symbol id="ArrowRight" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol></svg>
 <header><div class="wrap"><a class="brand" href="#top"><svg class="icon" aria-hidden="true"><use href="#Gem"/></svg>Opportunity Mine</a>
 <nav><a href="#daily">Daily Picks</a><a href="#explore">Explore</a><a href="#saved">My Boards</a></nav>
 <a id="chinese" href="../index.html" lang="zh-CN">中文站</a></div></header>
@@ -557,24 +609,23 @@ header a.brand .icon{width:36px;height:36px;background:var(--forest);color:#dfff
 <h3>One product idea</h3><p>A handle base with an open drainage path that makes trapped residue visible.</p>
 <div class="return"><a href="#ideas">All cases</a><a href="#explore">Explore all needs &darr;</a></div></div></article>
 <section class="wrap" id="explore">
+<div class="atlas" hidden>
+<button id="fold-atlas" type="button" aria-controls="chart" aria-expanded="true">Hide map</button>
+<div class="intro"><h2>Consumer Needs Atlas</h2>
+<p id="atlas-count"></p></div>
 <div class="formats" role="group" aria-label="Product type" hidden>
 <button type="button" data-format="" aria-pressed="true">All</button>
 <button type="button" data-format="physical" aria-pressed="false">Physical</button>
 <button type="button" data-format="digital" aria-pressed="false">Digital</button>
 </div>
-<div class="atlas" hidden>
-<div class="intro"><span class="kicker">Opportunity Mine</span>
-<h2>Consumer <br>Needs Atlas</h2>
-<p id="atlas-count"></p><a href="#results">Browse needs &darr;</a></div>
 <div id="chart"></div>
 </div>
 <div id="results">
-<div class="section-head"><h2>Explore customer needs</h2>
-<input id="query" type="search" aria-label="Search needs and communities" placeholder="Search coffee, luggage, Shopify…" hidden></div>
+<div class="section-head"><p id="total" role="status">405 needs</p>
+<input id="query" type="search" aria-label="Search needs and communities" placeholder="Search needs" hidden></div>
 <div class="filters" role="group" aria-label="Topic" hidden>
 <button type="button" data-filter="" aria-pressed="true">All topics</button><button type="button" data-filter="H" aria-pressed="false">Home &amp; pets</button><button type="button" data-filter="O" aria-pressed="false">Travel &amp; outdoors</button><button type="button" data-filter="M" aria-pressed="false">Making &amp; repair</button><button type="button" data-filter="C" aria-pressed="false">Hobbies &amp; gear</button><button type="button" data-filter="A" aria-pressed="false">AI &amp; automation</button>
 </div>
-<p id="total" role="status">405 needs</p>
 <div class="library"><details id="need-pets-39626" data-topic="H" data-formats="physical digital" data-item="{&quot;id&quot;: &quot;pets:39626&quot;, &quot;site&quot;: &quot;pets&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;scene&quot;: 0, &quot;quote&quot;: true, &quot;sourcing&quot;: true, &quot;hasReplies&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;pets:39626&quot;, &quot;related&quot;: []}], &quot;choices&quot;: [&quot;A breakfast and dinner slider by the bowl&quot;, &quot;A shared feeding log for the household&quot;]}">
 <summary><span class="kicker">Home &amp; pets</span><strong>Has anyone fed the pets yet?</strong></summary>
 <div class="evidence"><div class="post"><small>pets.stackexchange.com</small><blockquote cite="https://pets.stackexchange.com/q/39626">In households where <mark style="background:#d7eaff">several people</mark> share pet responsibilities, it can be difficult to know whether a task was already completed (for example, feeding, walking, or cleaning a litter box), which sometimes leads to <mark style="background:#ffe4cb">missed or duplicated actions</mark>.
@@ -582,23 +633,26 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <small><a data-original href="https://pets.stackexchange.com/q/39626" rel="noreferrer">Original post</a> &middot; <a href="https://pets.stackexchange.com/users/51695" rel="noreferrer">Mourad karoudi</a> &middot;
 <time>2026-02-16</time> &middot;
 <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>
-&middot; Excerpt with highlights added</small><h3>Community replies · summarized</h3><p><b>Suggestion</b> · Put a checklist on the fridge, with dates across the top and one row for each task.</p><small><a href="https://pets.stackexchange.com/a/39628" rel="noreferrer">Read reply</a> · 2026-02-16 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a></small><p><b>Experience</b> · In another household, one person usually handled care and the dog came looking for them at mealtimes. They saw little need for reminders.</p><small><a href="https://pets.stackexchange.com/a/39627" rel="noreferrer">Read reply</a> · 2026-02-16 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a></small></div><h3>Two product ideas</h3><p><b>Physical</b> · A breakfast and dinner slider by the bowl<br><b>Digital</b> · A shared feeding log for the household</p><div class="supplier"><h3>Sourcing keywords</h3>
-<p>pet feeding reminder slider</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%B3%E8%CE%EF%CE%B9%CA%B3%CC%E1%D0%D1%C5%C6" target="_blank" rel="noreferrer">
-<span lang="zh-CN">宠物喂食提醒牌</span> &middot; Search 1688 &#8599;</a></div><aside class="more-needs"><h3>Related ideas</h3><a href="#need-pets-39774"><small>Coordinating meals across a household</small>Blocking only the cats that steal food &rarr;</a><a href="#need-growingfruit-83566"><small>Keeping a visible record without a phone</small>Plant labels that fade or snap in sunlight &rarr;</a></aside>
+&middot; Excerpt with highlights added</small><h3>Community replies · summarized</h3><p><b>Suggestion</b> · Put a checklist on the fridge, with dates across the top and one row for each task.</p><small><a href="https://pets.stackexchange.com/a/39628" rel="noreferrer">Read reply</a> · 2026-02-16 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a></small><p><b>Experience</b> · In another household, one person usually handled care and the dog came looking for them at mealtimes. They saw little need for reminders.</p><small><a href="https://pets.stackexchange.com/a/39627" rel="noreferrer">Read reply</a> · 2026-02-16 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>pet feeding reminder slider</p><div class="supplier-row"><span lang="zh-CN">宠物喂食提醒牌</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%B3%E8%CE%EF%CE%B9%CA%B3%CC%E1%D0%D1%C5%C6" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div><h3>Two product ideas</h3><p><b>Physical</b> · A breakfast and dinner slider by the bowl<br><b>Digital</b> · A shared feeding log for the household</p><aside class="more-needs"><h3>Related ideas</h3><a href="#need-pets-39774"><small>Coordinating meals across a household</small>Blocking only the cats that steal food &rarr;</a><a href="#need-growingfruit-83566"><small>Keeping a visible record without a phone</small>Plant labels that fade or snap in sunlight &rarr;</a></aside>
 <a class="permalink" href="#need-pets-39626">Link to this need</a></div></details>
 <details id="need-growingfruit-83566" data-topic="O" data-formats="physical digital" data-item="{&quot;id&quot;: &quot;growingfruit:83566&quot;, &quot;site&quot;: &quot;growingfruit&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;scene&quot;: 2, &quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;growingfruit:83566&quot;, &quot;related&quot;: []}], &quot;choices&quot;: [&quot;Weatherproof plant labels&quot;, &quot;A photo log for plant identification&quot;]}">
 <summary><span class="kicker">Travel &amp; outdoors</span><strong>Plant labels that fade or snap in sunlight</strong></summary>
 <div class="evidence"><div class="post"><small>growingfruit.org</small><p class="original" lang="en">Plastic <mark style="background:#d7eaff">plant tag</mark> and <mark style="background:#ffe4cb">ink fade</mark> test report</p>
-<small><a data-original href="https://growingfruit.org/t/plastic-plant-tag-and-ink-fade-test-report/83566" rel="noreferrer">Original title (English)</a> &middot; <time>2026-11-18</time></small></div><h3>Two product ideas</h3><p><b>Physical</b> · Weatherproof plant labels<br><b>Digital</b> · A photo log for plant identification</p><div class="supplier"><h3>Sourcing keywords</h3>
-<p>metal plant markers</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%BD%F0%CA%F4%D6%B2%CE%EF%B1%EA%C7%A9" target="_blank" rel="noreferrer">
-<span lang="zh-CN">金属植物标签</span> &middot; Search 1688 &#8599;</a></div><aside class="more-needs"><h3>Related ideas</h3><a href="#need-pets-39626"><small>Keeping a visible record without a phone</small>Has anyone fed the pets yet? &rarr;</a><a href="#need-travel-80050"><small>Making identification marks last</small>Spotting a black suitcase on a crowded carousel &rarr;</a></aside>
+<small><a data-original href="https://growingfruit.org/t/plastic-plant-tag-and-ink-fade-test-report/83566" rel="noreferrer">Original title (English)</a> &middot; <time>2026-11-18</time></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>metal plant markers</p><div class="supplier-row"><span lang="zh-CN">金属植物标签</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%BD%F0%CA%F4%D6%B2%CE%EF%B1%EA%C7%A9" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div><h3>Two product ideas</h3><p><b>Physical</b> · Weatherproof plant labels<br><b>Digital</b> · A photo log for plant identification</p><aside class="more-needs"><h3>Related ideas</h3><a href="#need-pets-39626"><small>Keeping a visible record without a phone</small>Has anyone fed the pets yet? &rarr;</a><a href="#need-travel-80050"><small>Making identification marks last</small>Spotting a black suitcase on a crowded carousel &rarr;</a></aside>
 <a class="permalink" href="#need-growingfruit-83566">Link to this need</a></div></details>
 <details id="need-pixls-62119" data-topic="C" data-formats="physical" data-item="{&quot;id&quot;: &quot;pixls:62119&quot;, &quot;site&quot;: &quot;pixls&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;scene&quot;: 4, &quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;pixls:62119&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Hobbies &amp; gear</span><strong>Previewing 35 mm negatives without paying for full scans</strong></summary>
 <div class="evidence"><div class="post"><small>discuss.pixls.us</small><p class="original" lang="en">Scanning <mark style="background:#d7eaff">35mm negatives</mark> - suggestions?</p>
-<small><a data-original href="https://discuss.pixls.us/t/scanning-35mm-negatives-suggestions/62119" rel="noreferrer">Original title (English)</a> &middot; <time>2026-11-07</time></small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>35 mm negative viewer</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=135%B5%D7%C6%AC%BF%B4%C6%AC%C6%F7" target="_blank" rel="noreferrer">
-<span lang="zh-CN">135底片看片器</span> &middot; Search 1688 &#8599;</a></div><aside class="more-needs"><h3>Related ideas</h3><a href="#need-photo-137160"><small>Getting more from older photo equipment and negatives</small>Finding a quick release plate for an old tripod &rarr;</a><a href="#need-coffee-6007"><small>Using a simple check before a bigger purchase</small>Getting a tamper that fits the basket &rarr;</a></aside>
+<small><a data-original href="https://discuss.pixls.us/t/scanning-35mm-negatives-suggestions/62119" rel="noreferrer">Original title (English)</a> &middot; <time>2026-11-07</time></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>35 mm negative viewer</p><div class="supplier-row"><span lang="zh-CN">135底片看片器</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=135%B5%D7%C6%AC%BF%B4%C6%AC%C6%F7" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div><aside class="more-needs"><h3>Related ideas</h3><a href="#need-photo-137160"><small>Getting more from older photo equipment and negatives</small>Finding a quick release plate for an old tripod &rarr;</a><a href="#need-coffee-6007"><small>Using a simple check before a bigger purchase</small>Getting a tamper that fits the basket &rarr;</a></aside>
 <a class="permalink" href="#need-pixls-62119">Link to this need</a></div></details>
 <details id="need-communityshopifycom-743949" data-topic="A" data-formats="digital" data-item="{&quot;id&quot;: &quot;communityshopifycom:743949&quot;, &quot;site&quot;: &quot;communityshopifycom&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: false}, &quot;threads&quot;: [{&quot;id&quot;: &quot;communityshopifycom:743949&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">AI &amp; automation</span><strong>Customers shop by area but orders ship in full boxes</strong></summary>
@@ -608,9 +662,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <details id="need-knittinghelp-173492" data-topic="M" data-formats="physical digital" data-item="{&quot;id&quot;: &quot;knittinghelp:173492&quot;, &quot;site&quot;: &quot;knittinghelp&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;knittinghelp:173492&quot;, &quot;related&quot;: []}], &quot;choices&quot;: [&quot;Yarn swatch kits&quot;, &quot;A substitute yarn finder by weight and gauge&quot;]}">
 <summary><span class="kicker">Making &amp; repair</span><strong>Finding a substitute for discontinued yarn</strong></summary>
 <div class="evidence"><div class="post"><small>forum.knittinghelp.com</small><p class="original" lang="en"><mark style="background:#d7eaff">Yarn</mark> for blanket throw</p>
-<small><a data-original href="https://forum.knittinghelp.com/t/yarn-for-blanket-throw/173492" rel="noreferrer">Original title (English)</a> &middot; <time>2026-11-05</time></small></div><h3>Two product ideas</h3><p><b>Physical</b> · Yarn swatch kits<br><b>Digital</b> · A substitute yarn finder by weight and gauge</p><div class="supplier"><h3>Sourcing keywords</h3>
-<p>bulky yarn swatch kit</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%B4%D6%C3%AB%CF%DF%CA%D4%D6%AF%D0%A1%D1%F9%CC%D7%D7%B0" target="_blank" rel="noreferrer">
-<span lang="zh-CN">粗毛线试织小样套装</span> &middot; Search 1688 &#8599;</a></div>
+<small><a data-original href="https://forum.knittinghelp.com/t/yarn-for-blanket-throw/173492" rel="noreferrer">Original title (English)</a> &middot; <time>2026-11-05</time></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>bulky yarn swatch kit</p><div class="supplier-row"><span lang="zh-CN">粗毛线试织小样套装</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%B4%D6%C3%AB%CF%DF%CA%D4%D6%AF%D0%A1%D1%F9%CC%D7%D7%B0" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div><h3>Two product ideas</h3><p><b>Physical</b> · Yarn swatch kits<br><b>Digital</b> · A substitute yarn finder by weight and gauge</p>
 <a class="permalink" href="#need-knittinghelp-173492">Link to this need</a></div></details>
 <details id="need-coffee-6454" data-topic="H" data-formats="physical" data-item="{&quot;id&quot;: &quot;coffee:6454&quot;, &quot;site&quot;: &quot;coffee&quot;, &quot;old&quot;: true, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;coffee:6454&quot;, &quot;related&quot;: []}, {&quot;id&quot;: &quot;coffee:6221&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Home &amp; pets</span><strong>When espresso sprays outside the cup</strong></summary>
@@ -622,16 +677,18 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <small><a data-original href="https://coffee.stackexchange.com/q/6221" rel="noreferrer">Original post</a> &middot; <a href="https://coffee.stackexchange.com/users/12595" rel="noreferrer">Stacey </a> &middot;
 <time>2023-07-26</time> &middot;
 <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>
-&middot; Excerpt with highlights added</small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>angled espresso group head brush</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%BF%A7%B7%C8%BB%FA%B3%E5%D6%F3%CD%B7%CD%E4%B1%FA%C7%E5%BD%E0%CB%A2" target="_blank" rel="noreferrer">
-<span lang="zh-CN">咖啡机冲煮头弯柄清洁刷</span> &middot; Search 1688 &#8599;</a></div>
+&middot; Excerpt with highlights added</small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>angled espresso group head brush</p><div class="supplier-row"><span lang="zh-CN">咖啡机冲煮头弯柄清洁刷</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%BF%A7%B7%C8%BB%FA%B3%E5%D6%F3%CD%B7%CD%E4%B1%FA%C7%E5%BD%E0%CB%A2" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div>
 <a class="permalink" href="#need-coffee-6454">Link to this need</a></div></details>
 <details id="need-growingfruit-83952" data-topic="O" data-formats="physical" data-item="{&quot;id&quot;: &quot;growingfruit:83952&quot;, &quot;site&quot;: &quot;growingfruit&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;growingfruit:83952&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Travel &amp; outdoors</span><strong>Keeping pruning shears secure but easy to reach</strong></summary>
 <div class="evidence"><div class="post"><small>growingfruit.org</small><p class="original" lang="en"><mark style="background:#d7eaff">Pruner holster</mark></p>
-<small><a data-original href="https://growingfruit.org/t/pruner-holster/83952" rel="noreferrer">Original title (English)</a> &middot; <time>2026-11-27</time></small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>pruning shear holster</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%D4%B0%D2%D5%BC%F4%D1%FC%B9%D2%CC%D7" target="_blank" rel="noreferrer">
-<span lang="zh-CN">园艺剪腰挂套</span> &middot; Search 1688 &#8599;</a></div>
+<small><a data-original href="https://growingfruit.org/t/pruner-holster/83952" rel="noreferrer">Original title (English)</a> &middot; <time>2026-11-27</time></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>pruning shear holster</p><div class="supplier-row"><span lang="zh-CN">园艺剪腰挂套</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%D4%B0%D2%D5%BC%F4%D1%FC%B9%D2%CC%D7" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div>
 <a class="permalink" href="#need-growingfruit-83952">Link to this need</a></div></details>
 <details id="need-boardgames-55080" data-topic="C" data-formats="physical digital" data-item="{&quot;id&quot;: &quot;boardgames:55080&quot;, &quot;site&quot;: &quot;boardgames&quot;, &quot;old&quot;: true, &quot;archived&quot;: false, &quot;study&quot;: {&quot;scene&quot;: 7, &quot;quote&quot;: true, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;boardgames:55080&quot;, &quot;related&quot;: []}], &quot;choices&quot;: [&quot;Wider deck boxes&quot;, &quot;A capacity calculator for double-sleeved cards&quot;]}">
 <summary><span class="kicker">Hobbies &amp; gear</span><strong>Will a double-sleeved deck fit the box?</strong></summary>
@@ -639,9 +696,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <small><a data-original href="https://boardgames.stackexchange.com/q/55080" rel="noreferrer">Original post</a> &middot; <a href="https://boardgames.stackexchange.com/users/35601" rel="noreferrer">Kyle Pollard</a> &middot;
 <time>2021-07-21</time> &middot;
 <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>
-&middot; Excerpt with highlights added</small></div><h3>Two product ideas</h3><p><b>Physical</b> · Wider deck boxes<br><b>Digital</b> · A capacity calculator for double-sleeved cards</p><div class="supplier"><h3>Sourcing keywords</h3>
-<p>trading card deck box</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%BC%AF%BB%BB%BF%A8%C5%C6%CA%D5%C4%C9%BA%D0" target="_blank" rel="noreferrer">
-<span lang="zh-CN">集换卡牌收纳盒</span> &middot; Search 1688 &#8599;</a></div><aside class="more-needs"><h3>Related ideas</h3><a href="#need-cooking-137412"><small>Will new packaging fit the space you have?</small>Is it worth replacing every kitchen canister with glass? &rarr;</a><a href="#need-coffee-6007"><small>Small tolerances can make or break the fit</small>Getting a tamper that fits the basket &rarr;</a></aside>
+&middot; Excerpt with highlights added</small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>trading card deck box</p><div class="supplier-row"><span lang="zh-CN">集换卡牌收纳盒</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%BC%AF%BB%BB%BF%A8%C5%C6%CA%D5%C4%C9%BA%D0" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div><h3>Two product ideas</h3><p><b>Physical</b> · Wider deck boxes<br><b>Digital</b> · A capacity calculator for double-sleeved cards</p><aside class="more-needs"><h3>Related ideas</h3><a href="#need-cooking-137412"><small>Will new packaging fit the space you have?</small>Is it worth replacing every kitchen canister with glass? &rarr;</a><a href="#need-coffee-6007"><small>Small tolerances can make or break the fit</small>Getting a tamper that fits the basket &rarr;</a></aside>
 <a class="permalink" href="#need-boardgames-55080">Link to this need</a></div></details>
 <details id="need-carbide-110329" data-topic="M" data-formats="physical digital" data-item="{&quot;id&quot;: &quot;carbide:110329&quot;, &quot;site&quot;: &quot;carbide&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;carbide:110329&quot;, &quot;related&quot;: []}, {&quot;id&quot;: &quot;woodworking:15576&quot;, &quot;related&quot;: []}, {&quot;id&quot;: &quot;woodworking:13053&quot;, &quot;related&quot;: []}], &quot;choices&quot;: [&quot;Flexible hose adapters&quot;, &quot;A hose diameter matching tool&quot;]}">
 <summary><span class="kicker">Making &amp; repair</span><strong>Which adapter fits the dust collection hose?</strong></summary>
@@ -654,9 +712,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <small><a data-original href="https://woodworking.stackexchange.com/q/13053" rel="noreferrer">Original post</a> &middot; <a href="https://woodworking.stackexchange.com/users/5473" rel="noreferrer">Corey Burnett</a> &middot;
 <time>2021-08-25</time> &middot;
 <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>
-&middot; Excerpt with highlights added</small></div><h3>Two product ideas</h3><p><b>Physical</b> · Flexible hose adapters<br><b>Digital</b> · A hose diameter matching tool</p><div class="supplier"><h3>Sourcing keywords</h3>
-<p>dust collection hose reducer</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%CE%FC%B3%BE%B9%DC%B1%E4%BE%B6%BD%D3%CD%B7" target="_blank" rel="noreferrer">
-<span lang="zh-CN">吸尘管变径接头</span> &middot; Search 1688 &#8599;</a></div>
+&middot; Excerpt with highlights added</small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>dust collection hose reducer</p><div class="supplier-row"><span lang="zh-CN">吸尘管变径接头</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%CE%FC%B3%BE%B9%DC%B1%E4%BE%B6%BD%D3%CD%B7" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div><h3>Two product ideas</h3><p><b>Physical</b> · Flexible hose adapters<br><b>Digital</b> · A hose diameter matching tool</p>
 <a class="permalink" href="#need-carbide-110329">Link to this need</a></div></details>
 <details id="need-forumgofastcamperscom-38396" data-topic="O" data-formats="physical digital" data-item="{&quot;id&quot;: &quot;forumgofastcamperscom:38396&quot;, &quot;site&quot;: &quot;forumgofastcamperscom&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: null, &quot;threads&quot;: [{&quot;id&quot;: &quot;forumgofastcamperscom:38396&quot;, &quot;related&quot;: []}], &quot;choices&quot;: [&quot;Shower enclosure brackets&quot;, &quot;A mount finder by camper model&quot;]}">
 <summary><span class="kicker">Travel &amp; outdoors</span><strong>Finding a camper mount for a shower enclosure</strong></summary>
@@ -666,9 +725,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <details id="need-hungryonion-50433" data-topic="H" data-formats="physical" data-item="{&quot;id&quot;: &quot;hungryonion:50433&quot;, &quot;site&quot;: &quot;hungryonion&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;scene&quot;: 6, &quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;hungryonion:50433&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Home &amp; pets</span><strong>A stand mixer too heavy to take out of the cabinet</strong></summary>
 <div class="evidence"><div class="post"><small>www.hungryonion.org</small><p class="original" lang="en"><mark style="background:#d7eaff">Stand Mixers</mark> -- Why, What and How?</p>
-<small><a data-original href="https://www.hungryonion.org/t/stand-mixers-why-what-and-how/50433" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-14</time></small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>appliance sliding tray</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%B3%F8%B7%BF%B5%E7%C6%F7%D2%C6%B6%AF%CD%D0%C5%CC" target="_blank" rel="noreferrer">
-<span lang="zh-CN">厨房电器移动托盘</span> &middot; Search 1688 &#8599;</a></div><aside class="more-needs"><h3>Related ideas</h3><a href="#need-cooking-128644"><small>Taking the effort out of kitchen prep</small>Straining thick sauces without constant stirring &rarr;</a><a href="#need-travel-78924"><small>Moving heavy items without lifting</small>Keeping one hand free with two suitcases &rarr;</a></aside>
+<small><a data-original href="https://www.hungryonion.org/t/stand-mixers-why-what-and-how/50433" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-14</time></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>appliance sliding tray</p><div class="supplier-row"><span lang="zh-CN">厨房电器移动托盘</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%B3%F8%B7%BF%B5%E7%C6%F7%D2%C6%B6%AF%CD%D0%C5%CC" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div><aside class="more-needs"><h3>Related ideas</h3><a href="#need-cooking-128644"><small>Taking the effort out of kitchen prep</small>Straining thick sauces without constant stirring &rarr;</a><a href="#need-travel-78924"><small>Moving heavy items without lifting</small>Keeping one hand free with two suitcases &rarr;</a></aside>
 <a class="permalink" href="#need-hungryonion-50433">Link to this need</a></div></details>
 <details id="need-crafts-12059" data-topic="M" data-formats="physical" data-item="{&quot;id&quot;: &quot;crafts:12059&quot;, &quot;site&quot;: &quot;crafts&quot;, &quot;old&quot;: true, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: false}, &quot;threads&quot;: [{&quot;id&quot;: &quot;crafts:12059&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Making &amp; repair</span><strong>A sewing machine that starts too fast</strong></summary>
@@ -684,9 +744,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <small><a data-original href="https://diy.stackexchange.com/q/332144" rel="noreferrer">Original post</a> &middot; <a href="https://diy.stackexchange.com/users/63512" rel="noreferrer">souser</a> &middot;
 <time>2026-09-22</time> &middot;
 <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>
-&middot; Excerpt with highlights added</small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>shower door bottom seal</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%C3%C5%B5%D7%C3%DC%B7%E2%CC%F5" target="_blank" rel="noreferrer">
-<span lang="zh-CN">门底密封条</span> &middot; Search 1688 &#8599;</a></div>
+&middot; Excerpt with highlights added</small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>shower door bottom seal</p><div class="supplier-row"><span lang="zh-CN">门底密封条</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%C3%C5%B5%D7%C3%DC%B7%E2%CC%F5" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div>
 <a class="permalink" href="#need-diy-332144">Link to this need</a></div></details>
 <details id="need-diy-329872" data-topic="H" data-formats="physical" data-item="{&quot;id&quot;: &quot;diy:329872&quot;, &quot;site&quot;: &quot;diy&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: true, &quot;sourcing&quot;: false, &quot;hasReplies&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;diy:329872&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Home &amp; pets</span><strong>Matching a shower door guide with no brand name</strong></summary>
@@ -718,9 +779,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <small><a data-original href="https://photo.stackexchange.com/q/110534" rel="noreferrer">Original post</a> &middot; <a href="https://photo.stackexchange.com/users/86540" rel="noreferrer">Bort</a> &middot;
 <time>2019-08-23</time> &middot;
 <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>
-&middot; Excerpt with highlights added</small></div><h3>Two product ideas</h3><p><b>Physical</b> · Quick-release adapters<br><b>Digital</b> · A tripod plate fit guide</p><div class="supplier"><h3>Sourcing keywords</h3>
-<p>tripod quick release plate</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%C8%FD%BD%C5%BC%DC%BF%EC%D7%B0%B0%E5" target="_blank" rel="noreferrer">
-<span lang="zh-CN">三脚架快装板</span> &middot; Search 1688 &#8599;</a></div><aside class="more-needs"><h3>Related ideas</h3><a href="#need-coffee-6007"><small>Checking fit before buying a part</small>Getting a tamper that fits the basket &rarr;</a><a href="#need-outdoors-29841"><small>Finding compatible parts for older gear</small>Matching a replacement tent pole &rarr;</a><a href="#need-pixls-62119"><small>Getting more from older photo equipment and negatives</small>Previewing 35 mm negatives without paying for full scans &rarr;</a></aside>
+&middot; Excerpt with highlights added</small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>tripod quick release plate</p><div class="supplier-row"><span lang="zh-CN">三脚架快装板</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%C8%FD%BD%C5%BC%DC%BF%EC%D7%B0%B0%E5" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div><h3>Two product ideas</h3><p><b>Physical</b> · Quick-release adapters<br><b>Digital</b> · A tripod plate fit guide</p><aside class="more-needs"><h3>Related ideas</h3><a href="#need-coffee-6007"><small>Checking fit before buying a part</small>Getting a tamper that fits the basket &rarr;</a><a href="#need-outdoors-29841"><small>Finding compatible parts for older gear</small>Matching a replacement tent pole &rarr;</a><a href="#need-pixls-62119"><small>Getting more from older photo equipment and negatives</small>Previewing 35 mm negatives without paying for full scans &rarr;</a></aside>
 <a class="permalink" href="#need-photo-137160">Link to this need</a></div></details>
 <details id="need-photo-132340" data-topic="C" data-formats="physical" data-item="{&quot;id&quot;: &quot;photo:132340&quot;, &quot;site&quot;: &quot;photo&quot;, &quot;old&quot;: true, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: true, &quot;sourcing&quot;: false}, &quot;threads&quot;: [{&quot;id&quot;: &quot;photo:132340&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Hobbies &amp; gear</span><strong>Switching between a backpack clip and a tripod</strong></summary>
@@ -752,9 +814,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <small><a data-original href="https://boardgames.stackexchange.com/q/41888" rel="noreferrer">Original post</a> &middot; <a href="https://boardgames.stackexchange.com/users/23417" rel="noreferrer">Arowaaron</a> &middot;
 <time>2018-04-10</time> &middot;
 <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noreferrer">CC BY-SA 3.0</a>
-&middot; Excerpt with highlights added</small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>card sleeve flattening press</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%BF%A8%C5%C6%B1%A3%BB%A4%CC%D7%C6%BD%D1%B9%CA%D5%C4%C9%BC%D0" target="_blank" rel="noreferrer">
-<span lang="zh-CN">卡牌保护套平压收纳夹</span> &middot; Search 1688 &#8599;</a></div>
+&middot; Excerpt with highlights added</small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>card sleeve flattening press</p><div class="supplier-row"><span lang="zh-CN">卡牌保护套平压收纳夹</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%BF%A8%C5%C6%B1%A3%BB%A4%CC%D7%C6%BD%D1%B9%CA%D5%C4%C9%BC%D0" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div>
 <a class="permalink" href="#need-boardgames-41888">Link to this need</a></div></details>
 <details id="need-boardgames-41724" data-topic="C" data-formats="physical" data-item="{&quot;id&quot;: &quot;boardgames:41724&quot;, &quot;site&quot;: &quot;boardgames&quot;, &quot;old&quot;: true, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: false}, &quot;threads&quot;: [{&quot;id&quot;: &quot;boardgames:41724&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Hobbies &amp; gear</span><strong>Old card sleeves that stick together</strong></summary>
@@ -770,9 +833,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <small><a data-original href="https://outdoors.stackexchange.com/q/30339" rel="noreferrer">Original post</a> &middot; <a href="https://outdoors.stackexchange.com/users/19697" rel="noreferrer">H. Pauwelyn</a> &middot;
 <time>2025-10-22</time> &middot;
 <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>
-&middot; Excerpt with highlights added</small><h3>Community replies · summarized</h3><p><b>Suggestion</b> · One reply suggested condensation inside the tent. Drips alone did not establish that the fly leaked.</p><small><a href="https://outdoors.stackexchange.com/a/30345" rel="noreferrer">Read reply</a> · 2025-10-23 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a></small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>flexible tent vent support</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%D5%CA%C5%F1%CD%A8%B7%E7%BF%DA%C8%ED%B1%DF%D6%A7%B3%C5%CC%F5" target="_blank" rel="noreferrer">
-<span lang="zh-CN">帐篷通风口软边支撑条</span> &middot; Search 1688 &#8599;</a></div>
+&middot; Excerpt with highlights added</small><h3>Community replies · summarized</h3><p><b>Suggestion</b> · One reply suggested condensation inside the tent. Drips alone did not establish that the fly leaked.</p><small><a href="https://outdoors.stackexchange.com/a/30345" rel="noreferrer">Read reply</a> · 2025-10-23 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>flexible tent vent support</p><div class="supplier-row"><span lang="zh-CN">帐篷通风口软边支撑条</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%D5%CA%C5%F1%CD%A8%B7%E7%BF%DA%C8%ED%B1%DF%D6%A7%B3%C5%CC%F5" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div>
 <a class="permalink" href="#need-outdoors-30339">Link to this need</a></div></details>
 <details id="need-outdoors-29841" data-topic="O" data-formats="physical digital" data-item="{&quot;id&quot;: &quot;outdoors:29841&quot;, &quot;site&quot;: &quot;outdoors&quot;, &quot;old&quot;: true, &quot;archived&quot;: false, &quot;study&quot;: {&quot;scene&quot;: 5, &quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;outdoors:29841&quot;, &quot;related&quot;: []}, {&quot;id&quot;: &quot;outdoors:29678&quot;, &quot;related&quot;: []}, {&quot;id&quot;: &quot;outdoors:29615&quot;, &quot;related&quot;: []}], &quot;choices&quot;: [&quot;Replacement pole segments&quot;, &quot;A pole finder by length and diameter&quot;]}">
 <summary><span class="kicker">Travel &amp; outdoors</span><strong>Matching a replacement tent pole</strong></summary>
@@ -788,9 +852,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <small><a data-original href="https://outdoors.stackexchange.com/q/29615" rel="noreferrer">Original post</a> &middot; <a href="https://outdoors.stackexchange.com/users/27459" rel="noreferrer">Luis Magdaleno</a> &middot;
 <time>2024-04-03</time> &middot;
 <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>
-&middot; Excerpt with highlights added</small></div><h3>Two product ideas</h3><p><b>Physical</b> · Replacement pole segments<br><b>Digital</b> · A pole finder by length and diameter</p><div class="supplier"><h3>Sourcing keywords</h3>
-<p>replacement tent pole</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%D5%CA%C5%F1%CE%AC%D0%DE%B8%CB" target="_blank" rel="noreferrer">
-<span lang="zh-CN">帐篷维修杆</span> &middot; Search 1688 &#8599;</a></div><aside class="more-needs"><h3>Related ideas</h3><a href="#need-photo-137160"><small>Finding compatible parts for older gear</small>Finding a quick release plate for an old tripod &rarr;</a></aside>
+&middot; Excerpt with highlights added</small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>replacement tent pole</p><div class="supplier-row"><span lang="zh-CN">帐篷维修杆</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%D5%CA%C5%F1%CE%AC%D0%DE%B8%CB" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div><h3>Two product ideas</h3><p><b>Physical</b> · Replacement pole segments<br><b>Digital</b> · A pole finder by length and diameter</p><aside class="more-needs"><h3>Related ideas</h3><a href="#need-photo-137160"><small>Finding compatible parts for older gear</small>Finding a quick release plate for an old tripod &rarr;</a></aside>
 <a class="permalink" href="#need-outdoors-29841">Link to this need</a></div></details>
 <details id="need-cooking-129255" data-topic="H" data-formats="physical" data-item="{&quot;id&quot;: &quot;cooking:129255&quot;, &quot;site&quot;: &quot;cooking&quot;, &quot;old&quot;: true, &quot;archived&quot;: false, &quot;study&quot;: null, &quot;threads&quot;: [{&quot;id&quot;: &quot;cooking:129255&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Home &amp; pets</span><strong>Pitting on the bottom of a cast iron pan</strong></summary>
@@ -806,9 +871,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <small><a data-original href="https://cooking.stackexchange.com/q/128332" rel="noreferrer">Original post</a> &middot; <a href="https://cooking.stackexchange.com/users/110273" rel="noreferrer">Joshua JJ S</a> &middot;
 <time>2024-05-13</time> &middot;
 <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>
-&middot; Excerpt with highlights added</small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>curved cast iron pan brush</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%D6%FD%CC%FA%BC%E5%B9%F8%BB%A1%D0%CE%C7%E5%CF%B4%CB%A2" target="_blank" rel="noreferrer">
-<span lang="zh-CN">铸铁煎锅弧形清洗刷</span> &middot; Search 1688 &#8599;</a></div>
+&middot; Excerpt with highlights added</small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>curved cast iron pan brush</p><div class="supplier-row"><span lang="zh-CN">铸铁煎锅弧形清洗刷</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%D6%FD%CC%FA%BC%E5%B9%F8%BB%A1%D0%CE%C7%E5%CF%B4%CB%A2" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div>
 <a class="permalink" href="#need-cooking-128332">Link to this need</a></div></details>
 <details id="need-crafts-13394" data-topic="M" data-formats="physical" data-item="{&quot;id&quot;: &quot;crafts:13394&quot;, &quot;site&quot;: &quot;crafts&quot;, &quot;old&quot;: true, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;crafts:13394&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Making &amp; repair</span><strong>Is the sewing machine tension disc worn?</strong></summary>
@@ -816,9 +882,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <small><a data-original href="https://crafts.stackexchange.com/q/13394" rel="noreferrer">Original post</a> &middot; <a href="https://crafts.stackexchange.com/users/8130" rel="noreferrer">Criggie</a> &middot;
 <time>2025-01-14</time> &middot;
 <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>
-&middot; Excerpt with highlights added</small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>vintage sewing machine tension assembly</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%C0%CF%CA%BD%B7%EC%C8%D2%BB%FA%C9%CF%CF%DF%BC%D0%CF%DF%C6%F7%D7%DC%B3%C9" target="_blank" rel="noreferrer">
-<span lang="zh-CN">老式缝纫机上线夹线器总成</span> &middot; Search 1688 &#8599;</a></div>
+&middot; Excerpt with highlights added</small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>vintage sewing machine tension assembly</p><div class="supplier-row"><span lang="zh-CN">老式缝纫机上线夹线器总成</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%C0%CF%CA%BD%B7%EC%C8%D2%BB%FA%C9%CF%CF%DF%BC%D0%CF%DF%C6%F7%D7%DC%B3%C9" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div>
 <a class="permalink" href="#need-crafts-13394">Link to this need</a></div></details>
 <details id="need-growingfruit-84471" data-topic="O" data-formats="physical" data-item="{&quot;id&quot;: &quot;growingfruit:84471&quot;, &quot;site&quot;: &quot;growingfruit&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: false}, &quot;threads&quot;: [{&quot;id&quot;: &quot;growingfruit:84471&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Travel &amp; outdoors</span><strong>Sizing a potting bench for root pruning</strong></summary>
@@ -874,9 +941,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <details id="need-roast-21960" data-topic="H" data-formats="physical" data-item="{&quot;id&quot;: &quot;roast:21960&quot;, &quot;site&quot;: &quot;roast&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;roast:21960&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Home &amp; pets</span><strong>Reading bean color inside a coffee roaster</strong></summary>
 <div class="evidence"><div class="post"><small>community.roast.world</small><p class="original" lang="en">Better <mark style="background:#d7eaff">light</mark> for my R2?</p>
-<small><a data-original href="https://community.roast.world/t/better-light-for-my-r2/21960" rel="noreferrer">Original title (English)</a> &middot; <time>2026-11-21</time></small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>high CRI inspection lamp</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%D7%C0%C3%E6%B8%DF%CF%D4%C9%AB%BF%B4%D1%F9%B5%C6" target="_blank" rel="noreferrer">
-<span lang="zh-CN">桌面高显色看样灯</span> &middot; Search 1688 &#8599;</a></div>
+<small><a data-original href="https://community.roast.world/t/better-light-for-my-r2/21960" rel="noreferrer">Original title (English)</a> &middot; <time>2026-11-21</time></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>high CRI inspection lamp</p><div class="supplier-row"><span lang="zh-CN">桌面高显色看样灯</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%D7%C0%C3%E6%B8%DF%CF%D4%C9%AB%BF%B4%D1%F9%B5%C6" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div>
 <a class="permalink" href="#need-roast-21960">Link to this need</a></div></details>
 <details id="need-zwift-675353" data-topic="C" data-formats="physical digital" data-item="{&quot;id&quot;: &quot;zwift:675353&quot;, &quot;site&quot;: &quot;zwift&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: null, &quot;threads&quot;: [{&quot;id&quot;: &quot;zwift:675353&quot;, &quot;related&quot;: []}], &quot;choices&quot;: [&quot;Trainer axle adapters&quot;, &quot;A frame and trainer fit checklist&quot;]}">
 <summary><span class="kicker">Hobbies &amp; gear</span><strong>Does the bike frame need a trainer adapter?</strong></summary>
@@ -891,16 +959,18 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <details id="need-lightburn-194867" data-topic="M" data-formats="physical" data-item="{&quot;id&quot;: &quot;lightburn:194867&quot;, &quot;site&quot;: &quot;lightburn&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;lightburn:194867&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Making &amp; repair</span><strong>When the laser preview misses the actual cut</strong></summary>
 <div class="evidence"><div class="post"><small>forum.lightburnsoftware.com</small><p class="original" lang="en"><mark style="background:#d7eaff">Camera Alignment</mark> / Frame Positioning Issue – ACMER P2 33W + ACMER A500 (LightBurn</p>
-<small><a data-original href="https://forum.lightburnsoftware.com/t/camera-alignment-frame-positioning-issue-acmer-p2-33w-acmer-a500-lightburn/194867" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-22</time></small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>laser camera alignment grid</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%B5%F1%BF%CC%BB%FA%CF%E0%BB%FA%B6%A8%CE%BB%CD%F8%B8%F1%B0%E5" target="_blank" rel="noreferrer">
-<span lang="zh-CN">雕刻机相机定位网格板</span> &middot; Search 1688 &#8599;</a></div>
+<small><a data-original href="https://forum.lightburnsoftware.com/t/camera-alignment-frame-positioning-issue-acmer-p2-33w-acmer-a500-lightburn/194867" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-22</time></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>laser camera alignment grid</p><div class="supplier-row"><span lang="zh-CN">雕刻机相机定位网格板</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%B5%F1%BF%CC%BB%FA%CF%E0%BB%FA%B6%A8%CE%BB%CD%F8%B8%F1%B0%E5" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div>
 <a class="permalink" href="#need-lightburn-194867">Link to this need</a></div></details>
 <details id="need-glowforge-144693" data-topic="M" data-formats="physical" data-item="{&quot;id&quot;: &quot;glowforge:144693&quot;, &quot;site&quot;: &quot;glowforge&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;glowforge:144693&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Making &amp; repair</span><strong>Fitting a large stencil through a laser cutter</strong></summary>
 <div class="evidence"><div class="post"><small>community.glowforge.com</small><p class="original" lang="en">Need advice for making <mark style="background:#d7eaff">large stencil</mark> using passthrough</p>
-<small><a data-original href="https://community.glowforge.com/t/need-advice-for-making-large-stencil-using-passthrough/144693" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-19</time></small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>sectional lettering stencils</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%B4%F3%D7%D6%C5%E7%BB%E6%B7%D6%C6%AC%EF%CE%BF%D5%C4%A3%B0%E5" target="_blank" rel="noreferrer">
-<span lang="zh-CN">大字喷绘分片镂空模板</span> &middot; Search 1688 &#8599;</a></div>
+<small><a data-original href="https://community.glowforge.com/t/need-advice-for-making-large-stencil-using-passthrough/144693" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-19</time></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>sectional lettering stencils</p><div class="supplier-row"><span lang="zh-CN">大字喷绘分片镂空模板</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%B4%F3%D7%D6%C5%E7%BB%E6%B7%D6%C6%AC%EF%CE%BF%D5%C4%A3%B0%E5" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div>
 <a class="permalink" href="#need-glowforge-144693">Link to this need</a></div></details>
 <details id="need-glowforge-144617" data-topic="M" data-formats="digital" data-item="{&quot;id&quot;: &quot;glowforge:144617&quot;, &quot;site&quot;: &quot;glowforge&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: false}, &quot;threads&quot;: [{&quot;id&quot;: &quot;glowforge:144617&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Making &amp; repair</span><strong>Showing a customer the full engraving proof</strong></summary>
@@ -933,9 +1003,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <small><a data-original href="https://lifehacks.stackexchange.com/q/28297" rel="noreferrer">Original post</a> &middot; <a href="https://lifehacks.stackexchange.com/users/22541" rel="noreferrer">juhist</a> &middot;
 <time>2026-06-25</time> &middot;
 <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>
-&middot; Excerpt with highlights added</small><h3>Community replies · summarized</h3><p><b>Experience</b> · One respondent found dish detergent ineffective on an old stove and still needed several passes with a cooktop cleaner.</p><small><a href="https://lifehacks.stackexchange.com/a/28300" rel="noreferrer">Read reply</a> · 2026-06-26 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a></small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>kitchen crevice brush</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%B3%F8%B7%BF%B7%EC%CF%B6%C7%E5%BD%E0%CB%A2" target="_blank" rel="noreferrer">
-<span lang="zh-CN">厨房缝隙清洁刷</span> &middot; Search 1688 &#8599;</a></div><aside class="more-needs"><h3>Related ideas</h3><a href="#need-cooking-130267"><small>Hard-to-clean gaps around knobs</small>Dirty water trapped under a pot lid knob &rarr;</a><a href="#need-cooking-128644"><small>Fitting a tool to a curved surface</small>Straining thick sauces without constant stirring &rarr;</a></aside>
+&middot; Excerpt with highlights added</small><h3>Community replies · summarized</h3><p><b>Experience</b> · One respondent found dish detergent ineffective on an old stove and still needed several passes with a cooktop cleaner.</p><small><a href="https://lifehacks.stackexchange.com/a/28300" rel="noreferrer">Read reply</a> · 2026-06-26 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>kitchen crevice brush</p><div class="supplier-row"><span lang="zh-CN">厨房缝隙清洁刷</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%B3%F8%B7%BF%B7%EC%CF%B6%C7%E5%BD%E0%CB%A2" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div><aside class="more-needs"><h3>Related ideas</h3><a href="#need-cooking-130267"><small>Hard-to-clean gaps around knobs</small>Dirty water trapped under a pot lid knob &rarr;</a><a href="#need-cooking-128644"><small>Fitting a tool to a curved surface</small>Straining thick sauces without constant stirring &rarr;</a></aside>
 <a class="permalink" href="#need-lifehacks-28297">Link to this need</a></div></details>
 <details id="need-lifehacks-28236" data-topic="H" data-formats="physical" data-item="{&quot;id&quot;: &quot;lifehacks:28236&quot;, &quot;site&quot;: &quot;lifehacks&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: true, &quot;sourcing&quot;: true, &quot;hasReplies&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;lifehacks:28236&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Home &amp; pets</span><strong>Getting hay out of a carpet</strong></summary>
@@ -943,9 +1014,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <small><a data-original href="https://lifehacks.stackexchange.com/q/28236" rel="noreferrer">Original post</a> &middot; <a href="https://lifehacks.stackexchange.com/users/10639" rel="noreferrer">HungryWolf</a> &middot;
 <time>2026-03-12</time> &middot;
 <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>
-&middot; Excerpt with highlights added</small><h3>Community replies · summarized</h3><p><b>Suggestion</b> · One suggestion was to catch loose hay on a smooth mat under the cage before it worked into the carpet.</p><small><a href="https://lifehacks.stackexchange.com/a/28247" rel="noreferrer">Read reply</a> · 2026-03-24 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a></small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>hay catch mat for pet cages</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%B3%E8%CE%EF%C1%FD%B7%C0%C8%F6%CE%A7%B5%E6" target="_blank" rel="noreferrer">
-<span lang="zh-CN">宠物笼防撒围垫</span> &middot; Search 1688 &#8599;</a></div>
+&middot; Excerpt with highlights added</small><h3>Community replies · summarized</h3><p><b>Suggestion</b> · One suggestion was to catch loose hay on a smooth mat under the cage before it worked into the carpet.</p><small><a href="https://lifehacks.stackexchange.com/a/28247" rel="noreferrer">Read reply</a> · 2026-03-24 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>hay catch mat for pet cages</p><div class="supplier-row"><span lang="zh-CN">宠物笼防撒围垫</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%B3%E8%CE%EF%C1%FD%B7%C0%C8%F6%CE%A7%B5%E6" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div>
 <a class="permalink" href="#need-lifehacks-28236">Link to this need</a></div></details>
 <details id="need-lifehacks-28170" data-topic="H" data-formats="physical" data-item="{&quot;id&quot;: &quot;lifehacks:28170&quot;, &quot;site&quot;: &quot;lifehacks&quot;, &quot;old&quot;: true, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;lifehacks:28170&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Home &amp; pets</span><strong>A new travel mug lid that still smells after washing</strong></summary>
@@ -953,9 +1025,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <small><a data-original href="https://lifehacks.stackexchange.com/q/28170" rel="noreferrer">Original post</a> &middot; <a href="https://lifehacks.stackexchange.com/users/53426" rel="noreferrer">Joy Jin</a> &middot;
 <time>2025-11-01</time> &middot;
 <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>
-&middot; Excerpt with highlights added</small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>angled lid drying rack</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%B1%A3%CE%C2%B1%AD%B8%C7%D0%B1%D6%C3%C1%A4%CB%AE%BC%DC" target="_blank" rel="noreferrer">
-<span lang="zh-CN">保温杯盖斜置沥水架</span> &middot; Search 1688 &#8599;</a></div>
+&middot; Excerpt with highlights added</small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>angled lid drying rack</p><div class="supplier-row"><span lang="zh-CN">保温杯盖斜置沥水架</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%B1%A3%CE%C2%B1%AD%B8%C7%D0%B1%D6%C3%C1%A4%CB%AE%BC%DC" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div>
 <a class="permalink" href="#need-lifehacks-28170">Link to this need</a></div></details>
 <details id="need-travel-203746" data-topic="O" data-formats="physical" data-item="{&quot;id&quot;: &quot;travel:203746&quot;, &quot;site&quot;: &quot;travel&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;scene&quot;: 1, &quot;quote&quot;: true, &quot;sourcing&quot;: true, &quot;hasReplies&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;travel:203746&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Travel &amp; outdoors</span><strong>Taking the wrong carry-on after airport security</strong></summary>
@@ -963,9 +1036,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <small><a data-original href="https://travel.stackexchange.com/q/203746" rel="noreferrer">Original post</a> &middot; <a href="https://travel.stackexchange.com/users/248787" rel="noreferrer">Boson</a> &middot;
 <time>2026-05-16</time> &middot;
 <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>
-&middot; Excerpt with highlights added</small><h3>Community replies · summarized</h3><p><b>Experience</b> · The poster recovered the bag and confirmed it had been taken by mistake.</p><small><a href="https://travel.stackexchange.com/a/203751" rel="noreferrer">Read reply</a> · 2026-05-18 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a></small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>luggage identification strap</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%D0%D0%C0%EE%CF%E4%CA%B6%B1%F0%B0%F3%B4%F8" target="_blank" rel="noreferrer">
-<span lang="zh-CN">行李箱识别绑带</span> &middot; Search 1688 &#8599;</a></div><aside class="more-needs"><h3>Related ideas</h3><a href="#need-travel-80050"><small>Telling similar bags apart in a crowd</small>Spotting a black suitcase on a crowded carousel &rarr;</a><a href="#need-cooking-13611"><small>Spotting the right item among lookalikes</small>Finding the right spice without replacing fifty jars &rarr;</a></aside>
+&middot; Excerpt with highlights added</small><h3>Community replies · summarized</h3><p><b>Experience</b> · The poster recovered the bag and confirmed it had been taken by mistake.</p><small><a href="https://travel.stackexchange.com/a/203751" rel="noreferrer">Read reply</a> · 2026-05-18 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>luggage identification strap</p><div class="supplier-row"><span lang="zh-CN">行李箱识别绑带</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%D0%D0%C0%EE%CF%E4%CA%B6%B1%F0%B0%F3%B4%F8" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div><aside class="more-needs"><h3>Related ideas</h3><a href="#need-travel-80050"><small>Telling similar bags apart in a crowd</small>Spotting a black suitcase on a crowded carousel &rarr;</a><a href="#need-cooking-13611"><small>Spotting the right item among lookalikes</small>Finding the right spice without replacing fifty jars &rarr;</a></aside>
 <a class="permalink" href="#need-travel-203746">Link to this need</a></div></details>
 <details id="need-music-144124" data-topic="C" data-formats="physical" data-item="{&quot;id&quot;: &quot;music:144124&quot;, &quot;site&quot;: &quot;music&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;music:144124&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Hobbies &amp; gear</span><strong>Connecting physical effects pedals to a phone</strong></summary>
@@ -973,9 +1047,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <small><a data-original href="https://music.stackexchange.com/q/144124" rel="noreferrer">Original post</a> &middot; user144734 &middot;
 <time>2026-08-11</time> &middot;
 <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>
-&middot; Excerpt with highlights added</small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>mobile audio interface with direct monitoring</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%CA%D6%BB%FA%C2%BC%D2%F4%D6%B1%CD%A8%BC%E0%CC%FD%D2%F4%C6%B5%BD%D3%BF%DA" target="_blank" rel="noreferrer">
-<span lang="zh-CN">手机录音直通监听音频接口</span> &middot; Search 1688 &#8599;</a></div>
+&middot; Excerpt with highlights added</small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>mobile audio interface with direct monitoring</p><div class="supplier-row"><span lang="zh-CN">手机录音直通监听音频接口</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%CA%D6%BB%FA%C2%BC%D2%F4%D6%B1%CD%A8%BC%E0%CC%FD%D2%F4%C6%B5%BD%D3%BF%DA" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div>
 <a class="permalink" href="#need-music-144124">Link to this need</a></div></details>
 <details id="need-music-143550" data-topic="C" data-formats="physical" data-item="{&quot;id&quot;: &quot;music:143550&quot;, &quot;site&quot;: &quot;music&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;music:143550&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Hobbies &amp; gear</span><strong>Switching snare wires without a free hand</strong></summary>
@@ -983,9 +1058,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <small><a data-original href="https://music.stackexchange.com/q/143550" rel="noreferrer">Original post</a> &middot; <a href="https://music.stackexchange.com/users/9426" rel="noreferrer">Brian THOMAS</a> &middot;
 <time>2026-04-23</time> &middot;
 <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>
-&middot; Excerpt with highlights added</small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>snare drum throw-off</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%BE%FC%B9%C4%CF%EC%CF%D2%B5%F7%BD%DA%C6%F7%D7%DC%B3%C9" target="_blank" rel="noreferrer">
-<span lang="zh-CN">军鼓响弦调节器总成</span> &middot; Search 1688 &#8599;</a></div>
+&middot; Excerpt with highlights added</small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>snare drum throw-off</p><div class="supplier-row"><span lang="zh-CN">军鼓响弦调节器总成</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%BE%FC%B9%C4%CF%EC%CF%D2%B5%F7%BD%DA%C6%F7%D7%DC%B3%C9" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div>
 <a class="permalink" href="#need-music-143550">Link to this need</a></div></details>
 <details id="need-music-143172" data-topic="C" data-formats="physical digital" data-item="{&quot;id&quot;: &quot;music:143172&quot;, &quot;site&quot;: &quot;music&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;music:143172&quot;, &quot;related&quot;: []}], &quot;choices&quot;: [&quot;Full-size pedal cutouts&quot;, &quot;A pedalboard layout and cabling planner&quot;]}">
 <summary><span class="kicker">Hobbies &amp; gear</span><strong>Planning a pedalboard before buying every pedal</strong></summary>
@@ -993,9 +1069,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <small><a data-original href="https://music.stackexchange.com/q/143172" rel="noreferrer">Original post</a> &middot; <a href="https://music.stackexchange.com/users/140050" rel="noreferrer">lycheejelly</a> &middot;
 <time>2026-02-03</time> &middot;
 <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>
-&middot; Excerpt with highlights added</small></div><h3>Two product ideas</h3><p><b>Physical</b> · Full-size pedal cutouts<br><b>Digital</b> · A pedalboard layout and cabling planner</p><div class="supplier"><h3>Sourcing keywords</h3>
-<p>pedalboard layout templates</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%BC%AA%CB%FB%D0%A7%B9%FB%C6%F7%C5%C5%B2%BC%D5%BC%CE%BB%C4%A3%D0%CD" target="_blank" rel="noreferrer">
-<span lang="zh-CN">吉他效果器排布占位模型</span> &middot; Search 1688 &#8599;</a></div>
+&middot; Excerpt with highlights added</small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>pedalboard layout templates</p><div class="supplier-row"><span lang="zh-CN">吉他效果器排布占位模型</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%BC%AA%CB%FB%D0%A7%B9%FB%C6%F7%C5%C5%B2%BC%D5%BC%CE%BB%C4%A3%D0%CD" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div><h3>Two product ideas</h3><p><b>Physical</b> · Full-size pedal cutouts<br><b>Digital</b> · A pedalboard layout and cabling planner</p>
 <a class="permalink" href="#need-music-143172">Link to this need</a></div></details>
 <details id="need-video-40387" data-topic="C" data-formats="physical digital" data-item="{&quot;id&quot;: &quot;video:40387&quot;, &quot;site&quot;: &quot;video&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: null, &quot;threads&quot;: [{&quot;id&quot;: &quot;video:40387&quot;, &quot;related&quot;: []}], &quot;choices&quot;: [&quot;Microphone isolation kits&quot;, &quot;An audio accessory compatibility checker&quot;]}">
 <summary><span class="kicker">Hobbies &amp; gear</span><strong>A microphone goes silent after adding an isolator</strong></summary>
@@ -1329,23 +1406,26 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <details id="need-forummakerforumsinfo-95978" data-topic="M" data-formats="physical digital" data-item="{&quot;id&quot;: &quot;forummakerforumsinfo:95978&quot;, &quot;site&quot;: &quot;forummakerforumsinfo&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;forummakerforumsinfo:95978&quot;, &quot;related&quot;: []}], &quot;choices&quot;: [&quot;A clock face alignment board&quot;, &quot;Full-scale assembly plans&quot;]}">
 <summary><span class="kicker">Making &amp; repair</span><strong>Aligning panels for a clock with multiple faces</strong></summary>
 <div class="evidence"><div class="post"><small>forum.makerforums.info</small><p class="original" lang="en">Advice on how to fix <mark style="background:#d7eaff">panels</mark> with precision</p>
-<small><a data-original href="https://forum.makerforums.info/t/advice-on-how-to-fix-panels-with-precision/95978" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-04</time></small></div><h3>Two product ideas</h3><p><b>Physical</b> · A clock face alignment board<br><b>Digital</b> · Full-scale assembly plans</p><div class="supplier"><h3>Sourcing keywords</h3>
-<p>multi-dial clock alignment jig</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%B6%E0%B1%ED%C5%CC%D6%D3%B6%A8%CE%BB%C4%A3%B0%E5" target="_blank" rel="noreferrer">
-<span lang="zh-CN">多表盘钟定位模板</span> &middot; Search 1688 &#8599;</a></div>
+<small><a data-original href="https://forum.makerforums.info/t/advice-on-how-to-fix-panels-with-precision/95978" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-04</time></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>multi-dial clock alignment jig</p><div class="supplier-row"><span lang="zh-CN">多表盘钟定位模板</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%B6%E0%B1%ED%C5%CC%D6%D3%B6%A8%CE%BB%C4%A3%B0%E5" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div><h3>Two product ideas</h3><p><b>Physical</b> · A clock face alignment board<br><b>Digital</b> · Full-scale assembly plans</p>
 <a class="permalink" href="#need-forummakerforumsinfo-95978">Link to this need</a></div></details>
 <details id="need-forummakerforumsinfo-95980" data-topic="M" data-formats="physical" data-item="{&quot;id&quot;: &quot;forummakerforumsinfo:95980&quot;, &quot;site&quot;: &quot;forummakerforumsinfo&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;forummakerforumsinfo:95980&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Making &amp; repair</span><strong>A tape measure clip fits too loosely on a thin apron</strong></summary>
 <div class="evidence"><div class="post"><small>forum.makerforums.info</small><p class="original" lang="en">Metal <mark style="background:#d7eaff">Tape Measure Clip</mark> for Shop Apron</p>
-<small><a data-original href="https://forum.makerforums.info/t/metal-tape-measure-clip-for-shop-apron/95980" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-05</time></small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>apron tape measure clip</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%B9%A4%D7%B0%CE%A7%C8%B9%BE%ED%B3%DF%BC%D0" target="_blank" rel="noreferrer">
-<span lang="zh-CN">工装围裙卷尺夹</span> &middot; Search 1688 &#8599;</a></div>
+<small><a data-original href="https://forum.makerforums.info/t/metal-tape-measure-clip-for-shop-apron/95980" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-05</time></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>apron tape measure clip</p><div class="supplier-row"><span lang="zh-CN">工装围裙卷尺夹</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%B9%A4%D7%B0%CE%A7%C8%B9%BE%ED%B3%DF%BC%D0" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div>
 <a class="permalink" href="#need-forummakerforumsinfo-95980">Link to this need</a></div></details>
 <details id="need-forummakerforumsinfo-96016" data-topic="M" data-formats="physical" data-item="{&quot;id&quot;: &quot;forummakerforumsinfo:96016&quot;, &quot;site&quot;: &quot;forummakerforumsinfo&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;forummakerforumsinfo:96016&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Making &amp; repair</span><strong>Carbon fiber tubes that are always a little too tight or loose</strong></summary>
 <div class="evidence"><div class="post"><small>forum.makerforums.info</small><p class="original" lang="en">Sourcing compatible <mark style="background:#d7eaff">carbon fibre poles</mark></p>
-<small><a data-original href="https://forum.makerforums.info/t/sourcing-compatible-carbon-fibre-poles/96016" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-11</time></small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>telescoping carbon tube samples</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%CC%BC%CF%CB%CE%AC%C9%EC%CB%F5%B9%DC%C5%E4%B6%D4%D1%F9%C6%B7" target="_blank" rel="noreferrer">
-<span lang="zh-CN">碳纤维伸缩管配对样品</span> &middot; Search 1688 &#8599;</a></div>
+<small><a data-original href="https://forum.makerforums.info/t/sourcing-compatible-carbon-fibre-poles/96016" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-11</time></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>telescoping carbon tube samples</p><div class="supplier-row"><span lang="zh-CN">碳纤维伸缩管配对样品</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%CC%BC%CF%CB%CE%AC%C9%EC%CB%F5%B9%DC%C5%E4%B6%D4%D1%F9%C6%B7" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div>
 <a class="permalink" href="#need-forummakerforumsinfo-96016">Link to this need</a></div></details>
 <details id="need-forummakerforumsinfo-96033" data-topic="M" data-formats="digital" data-item="{&quot;id&quot;: &quot;forummakerforumsinfo:96033&quot;, &quot;site&quot;: &quot;forummakerforumsinfo&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: null, &quot;threads&quot;: [{&quot;id&quot;: &quot;forummakerforumsinfo:96033&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Making &amp; repair</span><strong>Renting a whole workshop for a tiny electronics project</strong></summary>
@@ -1370,9 +1450,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <details id="need-forumv1ecom-55445" data-topic="M" data-formats="physical" data-item="{&quot;id&quot;: &quot;forumv1ecom:55445&quot;, &quot;site&quot;: &quot;forumv1ecom&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;forumv1ecom:55445&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Making &amp; repair</span><strong>Testing large magnetic sign cuts before buying a machine</strong></summary>
 <div class="evidence"><div class="post"><small>forum.v1e.com</small><p class="original" lang="en">LowRider 4 as a dedicated <mark style="background:#d7eaff">drag knife cutter</mark> for magnetic vehicle signage?</p>
-<small><a data-original href="https://forum.v1e.com/t/lowrider-4-as-a-dedicated-drag-knife-cutter-for-magnetic-vehicle-signage/55445" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-21</time></small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>custom laminated magnetic car signs</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%B8%B2%C4%A4%C8%ED%B4%C5%B3%B5%CC%F9%B6%A8%D6%C6" target="_blank" rel="noreferrer">
-<span lang="zh-CN">覆膜软磁车贴定制</span> &middot; Search 1688 &#8599;</a></div>
+<small><a data-original href="https://forum.v1e.com/t/lowrider-4-as-a-dedicated-drag-knife-cutter-for-magnetic-vehicle-signage/55445" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-21</time></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>custom laminated magnetic car signs</p><div class="supplier-row"><span lang="zh-CN">覆膜软磁车贴定制</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%B8%B2%C4%A4%C8%ED%B4%C5%B3%B5%CC%F9%B6%A8%D6%C6" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div>
 <a class="permalink" href="#need-forumv1ecom-55445">Link to this need</a></div></details>
 <details id="need-communitysparkfuncom-70369" data-topic="M" data-formats="digital" data-item="{&quot;id&quot;: &quot;communitysparkfuncom:70369&quot;, &quot;site&quot;: &quot;communitysparkfuncom&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: null, &quot;threads&quot;: [{&quot;id&quot;: &quot;communitysparkfuncom:70369&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Making &amp; repair</span><strong>Finding the blocks editor after a robotics platform redesign</strong></summary>
@@ -1397,9 +1478,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <details id="need-forumpololucom-29545" data-topic="M" data-formats="physical digital" data-item="{&quot;id&quot;: &quot;forumpololucom:29545&quot;, &quot;site&quot;: &quot;forumpololucom&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;forumpololucom:29545&quot;, &quot;related&quot;: []}], &quot;choices&quot;: [&quot;Quiet gearmotor samples&quot;, &quot;A motor sound library by load&quot;]}">
 <summary><span class="kicker">Making &amp; repair</span><strong>A quiet low-power motor for a moving picture frame</strong></summary>
 <div class="evidence"><div class="post"><small>forum.pololu.com</small><p class="original" lang="en">Assistance with choosing a <mark style="background:#d7eaff">silent motor</mark></p>
-<small><a data-original href="https://forum.pololu.com/t/assistance-with-choosing-a-silent-motor/29545" rel="noreferrer">Original title (English)</a> &middot; <time>2026-11-16</time></small></div><h3>Two product ideas</h3><p><b>Physical</b> · Quiet gearmotor samples<br><b>Digital</b> · A motor sound library by load</p><div class="supplier"><h3>Sourcing keywords</h3>
-<p>low speed display motor</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%B5%CD%CB%D9%D0%FD%D7%AA%D7%B0%CA%CE%D5%B9%CA%BE%BB%FA%D0%BE" target="_blank" rel="noreferrer">
-<span lang="zh-CN">低速旋转装饰展示机芯</span> &middot; Search 1688 &#8599;</a></div>
+<small><a data-original href="https://forum.pololu.com/t/assistance-with-choosing-a-silent-motor/29545" rel="noreferrer">Original title (English)</a> &middot; <time>2026-11-16</time></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>low speed display motor</p><div class="supplier-row"><span lang="zh-CN">低速旋转装饰展示机芯</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%B5%CD%CB%D9%D0%FD%D7%AA%D7%B0%CA%CE%D5%B9%CA%BE%BB%FA%D0%BE" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div><h3>Two product ideas</h3><p><b>Physical</b> · Quiet gearmotor samples<br><b>Digital</b> · A motor sound library by load</p>
 <a class="permalink" href="#need-forumpololucom-29545">Link to this need</a></div></details>
 <details id="need-forumpololucom-29559" data-topic="M" data-formats="physical digital" data-item="{&quot;id&quot;: &quot;forumpololucom:29559&quot;, &quot;site&quot;: &quot;forumpololucom&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: null, &quot;threads&quot;: [{&quot;id&quot;: &quot;forumpololucom:29559&quot;, &quot;related&quot;: []}], &quot;choices&quot;: [&quot;Replacement gearmotors&quot;, &quot;An identification guide to old motor markings&quot;]}">
 <summary><span class="kicker">Making &amp; repair</span><strong>Identifying a tiny motor from partial markings</strong></summary>
@@ -1419,9 +1501,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <details id="need-forumfreecadorg-110278" data-topic="C" data-formats="physical digital" data-item="{&quot;id&quot;: &quot;forumfreecadorg:110278&quot;, &quot;site&quot;: &quot;forumfreecadorg&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;forumfreecadorg:110278&quot;, &quot;related&quot;: []}], &quot;choices&quot;: [&quot;Pre-cut display panels&quot;, &quot;A parametric cutout template&quot;]}">
 <summary><span class="kicker">Hobbies &amp; gear</span><strong>Cutting a matching panel for a digital display</strong></summary>
 <div class="evidence"><div class="post"><small>forum.freecad.org</small><p class="original" lang="fr">Echec d&#x27;opération booléenne sur un <mark style="background:#d7eaff">STL</mark> importé</p>
-<small><a data-original href="https://forum.freecad.org/t/echec-doperation-booleenne-sur-un-stl-importe/110278" rel="noreferrer">Original title (French)</a> &middot; <time>2026-12-20</time></small></div><h3>Two product ideas</h3><p><b>Physical</b> · Pre-cut display panels<br><b>Digital</b> · A parametric cutout template</p><div class="supplier"><h3>Sourcing keywords</h3>
-<p>seven segment display bezel</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%C6%DF%B6%CE%CA%FD%C2%EB%B9%DC%BF%AA%B4%B0%C3%E6%B0%E5" target="_blank" rel="noreferrer">
-<span lang="zh-CN">七段数码管开窗面板</span> &middot; Search 1688 &#8599;</a></div>
+<small><a data-original href="https://forum.freecad.org/t/echec-doperation-booleenne-sur-un-stl-importe/110278" rel="noreferrer">Original title (French)</a> &middot; <time>2026-12-20</time></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>seven segment display bezel</p><div class="supplier-row"><span lang="zh-CN">七段数码管开窗面板</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%C6%DF%B6%CE%CA%FD%C2%EB%B9%DC%BF%AA%B4%B0%C3%E6%B0%E5" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div><h3>Two product ideas</h3><p><b>Physical</b> · Pre-cut display panels<br><b>Digital</b> · A parametric cutout template</p>
 <a class="permalink" href="#need-forumfreecadorg-110278">Link to this need</a></div></details>
 <details id="need-forumfreecadorg-110290" data-topic="C" data-formats="digital" data-item="{&quot;id&quot;: &quot;forumfreecadorg:110290&quot;, &quot;site&quot;: &quot;forumfreecadorg&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: null, &quot;threads&quot;: [{&quot;id&quot;: &quot;forumfreecadorg:110290&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Hobbies &amp; gear</span><strong>Top and side views disagree even after calibration</strong></summary>
@@ -1451,9 +1534,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <details id="need-forumsiencicom-27913" data-topic="M" data-formats="physical" data-item="{&quot;id&quot;: &quot;forumsiencicom:27913&quot;, &quot;site&quot;: &quot;forumsiencicom&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;forumsiencicom:27913&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Making &amp; repair</span><strong>Will paint hide the texture of a carved relief?</strong></summary>
 <div class="evidence"><div class="post"><small>forum.sienci.com</small><p class="original" lang="en">Staining/Finishing a <mark style="background:#d7eaff">carving</mark></p>
-<small><a data-original href="https://forum.sienci.com/t/staining-finishing-a-carving/27913" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-20</time></small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>wood finish sample book</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%C4%BE%B5%F1%CD%BF%D7%B0%D0%A7%B9%FB%D1%F9%B0%E5%B2%E1" target="_blank" rel="noreferrer">
-<span lang="zh-CN">木雕涂装效果样板册</span> &middot; Search 1688 &#8599;</a></div>
+<small><a data-original href="https://forum.sienci.com/t/staining-finishing-a-carving/27913" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-20</time></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>wood finish sample book</p><div class="supplier-row"><span lang="zh-CN">木雕涂装效果样板册</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%C4%BE%B5%F1%CD%BF%D7%B0%D0%A7%B9%FB%D1%F9%B0%E5%B2%E1" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div>
 <a class="permalink" href="#need-forumsiencicom-27913">Link to this need</a></div></details>
 <details id="need-forumsiencicom-27914" data-topic="M" data-formats="digital" data-item="{&quot;id&quot;: &quot;forumsiencicom:27914&quot;, &quot;site&quot;: &quot;forumsiencicom&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: null, &quot;threads&quot;: [{&quot;id&quot;: &quot;forumsiencicom:27914&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Making &amp; repair</span><strong>Incomplete corner relief in a box joint</strong></summary>
@@ -1529,9 +1613,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <small><a data-original href="https://robotics.stackexchange.com/q/118032" rel="noreferrer">Original post</a> &middot; <a href="https://robotics.stackexchange.com/users/55248" rel="noreferrer">NiklasNesseler</a> &middot;
 <time>2026-01-20</time> &middot;
 <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>
-&middot; Excerpt with highlights added</small></div><h3>Two product ideas</h3><p><b>Physical</b> · A two-link arm teaching kit<br><b>Digital</b> · An interactive joint angle simulator</p><div class="supplier"><h3>Sourcing keywords</h3>
-<p>two-link arm teaching model</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%CB%AB%C1%AC%B8%CB%BD%C7%B6%C8%D1%DD%CA%BE%BD%CC%BE%DF" target="_blank" rel="noreferrer">
-<span lang="zh-CN">双连杆角度演示教具</span> &middot; Search 1688 &#8599;</a></div>
+&middot; Excerpt with highlights added</small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>two-link arm teaching model</p><div class="supplier-row"><span lang="zh-CN">双连杆角度演示教具</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%CB%AB%C1%AC%B8%CB%BD%C7%B6%C8%D1%DD%CA%BE%BD%CC%BE%DF" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div><h3>Two product ideas</h3><p><b>Physical</b> · A two-link arm teaching kit<br><b>Digital</b> · An interactive joint angle simulator</p>
 <a class="permalink" href="#need-robotics-118032">Link to this need</a></div></details>
 <details id="need-robotics-118092" data-topic="A" data-formats="digital" data-item="{&quot;id&quot;: &quot;robotics:118092&quot;, &quot;site&quot;: &quot;robotics&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: null, &quot;threads&quot;: [{&quot;id&quot;: &quot;robotics:118092&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">AI &amp; automation</span><strong>Choosing a simulator for a robot tightening bolts</strong></summary>
@@ -1682,9 +1767,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <details id="need-forumtouringplanscom-109329" data-topic="O" data-formats="physical" data-item="{&quot;id&quot;: &quot;forumtouringplanscom:109329&quot;, &quot;site&quot;: &quot;forumtouringplanscom&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;forumtouringplanscom:109329&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Travel &amp; outdoors</span><strong>Shortening a sequined dress for a theme park event</strong></summary>
 <div class="evidence"><div class="post"><small>forum.touringplans.com</small><p class="original" lang="en">URGENT <mark style="background:#d7eaff">Fashion Advice</mark>! LMBO</p>
-<small><a data-original href="https://forum.touringplans.com/t/urgent-fashion-advice-lmbo/109329" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-10</time></small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>tie-on sequin overskirt</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%CF%B5%B4%F8%C1%C1%C6%AC%B0%EB%C9%ED%D5%D6%C8%B9" target="_blank" rel="noreferrer">
-<span lang="zh-CN">系带亮片半身罩裙</span> &middot; Search 1688 &#8599;</a></div>
+<small><a data-original href="https://forum.touringplans.com/t/urgent-fashion-advice-lmbo/109329" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-10</time></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>tie-on sequin overskirt</p><div class="supplier-row"><span lang="zh-CN">系带亮片半身罩裙</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%CF%B5%B4%F8%C1%C1%C6%AC%B0%EB%C9%ED%D5%D6%C8%B9" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div>
 <a class="permalink" href="#need-forumtouringplanscom-109329">Link to this need</a></div></details>
 <details id="need-forumtouringplanscom-109330" data-topic="O" data-formats="digital" data-item="{&quot;id&quot;: &quot;forumtouringplanscom:109330&quot;, &quot;site&quot;: &quot;forumtouringplanscom&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: null, &quot;threads&quot;: [{&quot;id&quot;: &quot;forumtouringplanscom:109330&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Travel &amp; outdoors</span><strong>Can indoor diners see the fireworks?</strong></summary>
@@ -1714,9 +1800,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <details id="need-unicyclistcom-295316" data-topic="O" data-formats="physical" data-item="{&quot;id&quot;: &quot;unicyclistcom:295316&quot;, &quot;site&quot;: &quot;unicyclistcom&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;unicyclistcom:295316&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Travel &amp; outdoors</span><strong>Fitting more tools under a handle saddle</strong></summary>
 <div class="evidence"><div class="post"><small>unicyclist.com</small><p class="original" lang="en">Handle Saddle <mark style="background:#d7eaff">pocket</mark></p>
-<small><a data-original href="https://unicyclist.com/t/handle-saddle-pocket/295316" rel="noreferrer">Original title (English)</a> &middot; <time>2026-10-16</time></small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>unicycle saddle tool pouch</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%B6%C0%C2%D6%B3%B5%B0%B0%D7%F9%B9%A4%BE%DF%CC%D7" target="_blank" rel="noreferrer">
-<span lang="zh-CN">独轮车鞍座工具套</span> &middot; Search 1688 &#8599;</a></div>
+<small><a data-original href="https://unicyclist.com/t/handle-saddle-pocket/295316" rel="noreferrer">Original title (English)</a> &middot; <time>2026-10-16</time></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>unicycle saddle tool pouch</p><div class="supplier-row"><span lang="zh-CN">独轮车鞍座工具套</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%B6%C0%C2%D6%B3%B5%B0%B0%D7%F9%B9%A4%BE%DF%CC%D7" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div>
 <a class="permalink" href="#need-unicyclistcom-295316">Link to this need</a></div></details>
 <details id="need-unicyclistcom-295462" data-topic="O" data-formats="physical" data-item="{&quot;id&quot;: &quot;unicyclistcom:295462&quot;, &quot;site&quot;: &quot;unicyclistcom&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: null, &quot;threads&quot;: [{&quot;id&quot;: &quot;unicyclistcom:295462&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Travel &amp; outdoors</span><strong>Checking tire clearance before changing frames</strong></summary>
@@ -1731,16 +1818,18 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <details id="need-unicyclistcom-295622" data-topic="O" data-formats="physical" data-item="{&quot;id&quot;: &quot;unicyclistcom:295622&quot;, &quot;site&quot;: &quot;unicyclistcom&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;unicyclistcom:295622&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Travel &amp; outdoors</span><strong>Bright pedals that show dirt after one ride</strong></summary>
 <div class="evidence"><div class="post"><small>unicyclist.com</small><p class="original" lang="en">Green Chester <mark style="background:#d7eaff">pedals</mark></p>
-<small><a data-original href="https://unicyclist.com/t/green-chester-pedals/295622" rel="noreferrer">Original title (English)</a> &middot; <time>2026-11-16</time></small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>bike pedal detail brush</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%D7%D4%D0%D0%B3%B5%C6%BD%CC%A4%B7%EC%CF%B6%C7%E5%BD%E0%CB%A2" target="_blank" rel="noreferrer">
-<span lang="zh-CN">自行车平踏缝隙清洁刷</span> &middot; Search 1688 &#8599;</a></div>
+<small><a data-original href="https://unicyclist.com/t/green-chester-pedals/295622" rel="noreferrer">Original title (English)</a> &middot; <time>2026-11-16</time></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>bike pedal detail brush</p><div class="supplier-row"><span lang="zh-CN">自行车平踏缝隙清洁刷</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%D7%D4%D0%D0%B3%B5%C6%BD%CC%A4%B7%EC%CF%B6%C7%E5%BD%E0%CB%A2" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div>
 <a class="permalink" href="#need-unicyclistcom-295622">Link to this need</a></div></details>
 <details id="need-forumcamptocamporg-357007" data-topic="O" data-formats="physical" data-item="{&quot;id&quot;: &quot;forumcamptocamporg:357007&quot;, &quot;site&quot;: &quot;forumcamptocamporg&quot;, &quot;old&quot;: true, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;forumcamptocamporg:357007&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Travel &amp; outdoors</span><strong>A synthetic sleeping bag fills too much of the pack</strong></summary>
 <div class="evidence"><div class="post"><small>forum.camptocamp.org &middot; Archive</small><p class="original" lang="fr"><mark style="background:#d7eaff">Compression</mark> duvet</p>
-<small><a data-original href="https://forum.camptocamp.org/t/compression-duvet/357007" rel="noreferrer">Original title (French)</a> &middot; <time>2025-12-07</time></small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>cylindrical sleeping bag compression sack</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%D4%B2%CD%B2%CB%AF%B4%FC%D1%B9%CB%F5%CA%D5%C4%C9%B4%FC" target="_blank" rel="noreferrer">
-<span lang="zh-CN">圆筒睡袋压缩收纳袋</span> &middot; Search 1688 &#8599;</a></div>
+<small><a data-original href="https://forum.camptocamp.org/t/compression-duvet/357007" rel="noreferrer">Original title (French)</a> &middot; <time>2025-12-07</time></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>cylindrical sleeping bag compression sack</p><div class="supplier-row"><span lang="zh-CN">圆筒睡袋压缩收纳袋</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%D4%B2%CD%B2%CB%AF%B4%FC%D1%B9%CB%F5%CA%D5%C4%C9%B4%FC" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div>
 <a class="permalink" href="#need-forumcamptocamporg-357007">Link to this need</a></div></details>
 <details id="need-forumcamptocamporg-357217" data-topic="O" data-formats="physical" data-item="{&quot;id&quot;: &quot;forumcamptocamporg:357217&quot;, &quot;site&quot;: &quot;forumcamptocamporg&quot;, &quot;old&quot;: true, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: false}, &quot;threads&quot;: [{&quot;id&quot;: &quot;forumcamptocamporg:357217&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Travel &amp; outdoors</span><strong>Finding a slow leak in a self-inflating sleeping mat</strong></summary>
@@ -1760,16 +1849,18 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <details id="need-forumcamptocamporg-372162" data-topic="O" data-formats="physical" data-item="{&quot;id&quot;: &quot;forumcamptocamporg:372162&quot;, &quot;site&quot;: &quot;forumcamptocamporg&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;forumcamptocamporg:372162&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Travel &amp; outdoors</span><strong>Comparing the lifespan of original and replacement watch straps</strong></summary>
 <div class="evidence"><div class="post"><small>forum.camptocamp.org</small><p class="original" lang="fr"><mark style="background:#d7eaff">Bracelet Garmin</mark> d’origine ou compatible, vos avis ?</p>
-<small><a data-original href="https://forum.camptocamp.org/t/bracelet-garmin-d-origine-ou-compatible-vos-avis/372162" rel="noreferrer">Original title (French)</a> &middot; <time>2026-12-14</time></small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>replacement sports watch band</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%D4%CB%B6%AF%CA%D6%B1%ED%BC%E6%C8%DD%CC%E6%BB%BB%B1%ED%B4%F8" target="_blank" rel="noreferrer">
-<span lang="zh-CN">运动手表兼容替换表带</span> &middot; Search 1688 &#8599;</a></div>
+<small><a data-original href="https://forum.camptocamp.org/t/bracelet-garmin-d-origine-ou-compatible-vos-avis/372162" rel="noreferrer">Original title (French)</a> &middot; <time>2026-12-14</time></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>replacement sports watch band</p><div class="supplier-row"><span lang="zh-CN">运动手表兼容替换表带</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%D4%CB%B6%AF%CA%D6%B1%ED%BC%E6%C8%DD%CC%E6%BB%BB%B1%ED%B4%F8" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div>
 <a class="permalink" href="#need-forumcamptocamporg-372162">Link to this need</a></div></details>
 <details id="need-communitycartalkcom-205896" data-topic="O" data-formats="physical" data-item="{&quot;id&quot;: &quot;communitycartalkcom:205896&quot;, &quot;site&quot;: &quot;communitycartalkcom&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;communitycartalkcom:205896&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Travel &amp; outdoors</span><strong>Will the instrument and amp fit in the car?</strong></summary>
 <div class="evidence"><div class="post"><small>community.cartalk.com</small><p class="original" lang="en">Help widowed “Soccer Grandma” <mark style="background:#d7eaff">choose a car</mark></p>
-<small><a data-original href="https://community.cartalk.com/t/help-widowed-soccer-grandma-choose-a-car/205896" rel="noreferrer">Original title (English)</a> &middot; <time>2026-06-24</time></small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>foldable luggage sizing mockup</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%D5%DB%B5%FE%CA%BD%D0%D0%C0%EE%CA%D4%D7%B0%C4%A3%D0%CD" target="_blank" rel="noreferrer">
-<span lang="zh-CN">折叠式行李试装模型</span> &middot; Search 1688 &#8599;</a></div>
+<small><a data-original href="https://community.cartalk.com/t/help-widowed-soccer-grandma-choose-a-car/205896" rel="noreferrer">Original title (English)</a> &middot; <time>2026-06-24</time></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>foldable luggage sizing mockup</p><div class="supplier-row"><span lang="zh-CN">折叠式行李试装模型</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%D5%DB%B5%FE%CA%BD%D0%D0%C0%EE%CA%D4%D7%B0%C4%A3%D0%CD" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div>
 <a class="permalink" href="#need-communitycartalkcom-205896">Link to this need</a></div></details>
 <details id="need-communitycartalkcom-200609" data-topic="O" data-formats="digital" data-item="{&quot;id&quot;: &quot;communitycartalkcom:200609&quot;, &quot;site&quot;: &quot;communitycartalkcom&quot;, &quot;old&quot;: true, &quot;archived&quot;: false, &quot;study&quot;: null, &quot;threads&quot;: [{&quot;id&quot;: &quot;communitycartalkcom:200609&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Travel &amp; outdoors</span><strong>Comparing used cars for routine maintenance access</strong></summary>
@@ -1784,9 +1875,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <details id="need-forumslowtwitchcom-1299064" data-topic="O" data-formats="physical" data-item="{&quot;id&quot;: &quot;forumslowtwitchcom:1299064&quot;, &quot;site&quot;: &quot;forumslowtwitchcom&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;forumslowtwitchcom:1299064&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Travel &amp; outdoors</span><strong>Are premium cycling bibs worth it in summer?</strong></summary>
 <div class="evidence"><div class="post"><small>forum.slowtwitch.com</small><p class="original" lang="en">I&#x27;m finding there&#x27;s almost no reason to spend $$$ on <mark style="background:#d7eaff">bike bibs</mark> (warm weather riding)</p>
-<small><a data-original href="https://forum.slowtwitch.com/t/im-finding-theres-almost-no-reason-to-spend-on-bike-bibs-warm-weather-riding/1299064" rel="noreferrer">Original title (English)</a> &middot; <time>2026-07-10</time></small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>summer cycling bib shorts</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%CF%C4%BC%BE%B1%B3%B4%F8%C6%EF%D0%D0%B6%CC%BF%E3%D1%F9%D2%C2" target="_blank" rel="noreferrer">
-<span lang="zh-CN">夏季背带骑行短裤样衣</span> &middot; Search 1688 &#8599;</a></div>
+<small><a data-original href="https://forum.slowtwitch.com/t/im-finding-theres-almost-no-reason-to-spend-on-bike-bibs-warm-weather-riding/1299064" rel="noreferrer">Original title (English)</a> &middot; <time>2026-07-10</time></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>summer cycling bib shorts</p><div class="supplier-row"><span lang="zh-CN">夏季背带骑行短裤样衣</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%CF%C4%BC%BE%B1%B3%B4%F8%C6%EF%D0%D0%B6%CC%BF%E3%D1%F9%D2%C2" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div>
 <a class="permalink" href="#need-forumslowtwitchcom-1299064">Link to this need</a></div></details>
 <details id="need-forumslowtwitchcom-1299499" data-topic="O" data-formats="physical" data-item="{&quot;id&quot;: &quot;forumslowtwitchcom:1299499&quot;, &quot;site&quot;: &quot;forumslowtwitchcom&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: false}, &quot;threads&quot;: [{&quot;id&quot;: &quot;forumslowtwitchcom:1299499&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Travel &amp; outdoors</span><strong>Aero armrests leave little room for a bottle mount</strong></summary>
@@ -1801,9 +1893,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <details id="need-wahooxforumwahoofitnesscom-31875" data-topic="C" data-formats="physical" data-item="{&quot;id&quot;: &quot;wahooxforumwahoofitnesscom:31875&quot;, &quot;site&quot;: &quot;wahooxforumwahoofitnesscom&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;wahooxforumwahoofitnesscom:31875&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Hobbies &amp; gear</span><strong>A physical resistance dial for a shared bike trainer</strong></summary>
 <div class="evidence"><div class="post"><small>wahoox.forum.wahoofitness.com</small><p class="original" lang="en">Kickr Core 2 <mark style="background:#d7eaff">resistance controller</mark></p>
-<small><a data-original href="https://wahoox.forum.wahoofitness.com/t/kickr-core-2-resistance-controller/31875" rel="noreferrer">Original title (English)</a> &middot; <time>2026-10-29</time></small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>programmable Bluetooth dial</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%C0%B6%D1%C0%D7%D4%B6%A8%D2%E5%BF%EC%BD%DD%BC%FC%D0%FD%C5%A5" target="_blank" rel="noreferrer">
-<span lang="zh-CN">蓝牙自定义快捷键旋钮</span> &middot; Search 1688 &#8599;</a></div>
+<small><a data-original href="https://wahoox.forum.wahoofitness.com/t/kickr-core-2-resistance-controller/31875" rel="noreferrer">Original title (English)</a> &middot; <time>2026-10-29</time></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>programmable Bluetooth dial</p><div class="supplier-row"><span lang="zh-CN">蓝牙自定义快捷键旋钮</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%C0%B6%D1%C0%D7%D4%B6%A8%D2%E5%BF%EC%BD%DD%BC%FC%D0%FD%C5%A5" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div>
 <a class="permalink" href="#need-wahooxforumwahoofitnesscom-31875">Link to this need</a></div></details>
 <details id="need-wahooxforumwahoofitnesscom-32421" data-topic="C" data-formats="digital" data-item="{&quot;id&quot;: &quot;wahooxforumwahoofitnesscom:32421&quot;, &quot;site&quot;: &quot;wahooxforumwahoofitnesscom&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: null, &quot;threads&quot;: [{&quot;id&quot;: &quot;wahooxforumwahoofitnesscom:32421&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Hobbies &amp; gear</span><strong>Is the external power meter actually connected?</strong></summary>
@@ -1813,9 +1906,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <details id="need-wahooxforumwahoofitnesscom-32468" data-topic="C" data-formats="physical" data-item="{&quot;id&quot;: &quot;wahooxforumwahoofitnesscom:32468&quot;, &quot;site&quot;: &quot;wahooxforumwahoofitnesscom&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;wahooxforumwahoofitnesscom:32468&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Hobbies &amp; gear</span><strong>Trainer cadence readings do not match the ride</strong></summary>
 <div class="evidence"><div class="post"><small>wahoox.forum.wahoofitness.com</small><p class="original" lang="en"><mark style="background:#d7eaff">Cadence sensor</mark> - what&#x27;s the point?</p>
-<small><a data-original href="https://wahoox.forum.wahoofitness.com/t/cadence-sensor-whats-the-point/32468" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-19</time></small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>wireless crank cadence sensor</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%C7%FA%B1%FA%CA%BD%CE%DE%CF%DF%CC%A4%C6%B5%B4%AB%B8%D0%C6%F7" target="_blank" rel="noreferrer">
-<span lang="zh-CN">曲柄式无线踏频传感器</span> &middot; Search 1688 &#8599;</a></div>
+<small><a data-original href="https://wahoox.forum.wahoofitness.com/t/cadence-sensor-whats-the-point/32468" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-19</time></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>wireless crank cadence sensor</p><div class="supplier-row"><span lang="zh-CN">曲柄式无线踏频传感器</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%C7%FA%B1%FA%CA%BD%CE%DE%CF%DF%CC%A4%C6%B5%B4%AB%B8%D0%C6%F7" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div>
 <a class="permalink" href="#need-wahooxforumwahoofitnesscom-32468">Link to this need</a></div></details>
 <details id="need-forumstrainerdaycom-72759" data-topic="C" data-formats="physical digital" data-item="{&quot;id&quot;: &quot;forumstrainerdaycom:72759&quot;, &quot;site&quot;: &quot;forumstrainerdaycom&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: null, &quot;threads&quot;: [{&quot;id&quot;: &quot;forumstrainerdaycom:72759&quot;, &quot;related&quot;: []}], &quot;choices&quot;: [&quot;Fine adjustment buttons&quot;, &quot;A trainer control panel with adjustable increments&quot;]}">
 <summary><span class="kicker">Hobbies &amp; gear</span><strong>Ten-watt jumps are too large for fine adjustments</strong></summary>
@@ -1920,9 +2014,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <details id="need-communitybrewpicom-5744" data-topic="H" data-formats="physical" data-item="{&quot;id&quot;: &quot;communitybrewpicom:5744&quot;, &quot;site&quot;: &quot;communitybrewpicom&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;communitybrewpicom:5744&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Home &amp; pets</span><strong>Physical controls for a fermentation fridge</strong></summary>
 <div class="evidence"><div class="post"><small>community.brewpi.com</small><p class="original" lang="en">Physical controls for a <mark style="background:#d7eaff">fermentation fridge</mark> with Spark 3?</p>
-<small><a data-original href="https://community.brewpi.com/t/physical-controls-for-a-fermentation-fridge-with-spark-3/5744" rel="noreferrer">Original title (English)</a> &middot; <time>2026-06-13</time></small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>desktop push button demo panel</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%D7%C0%C3%E6%B0%B4%BC%FC%D1%DD%CA%BE%C3%E6%B0%E5" target="_blank" rel="noreferrer">
-<span lang="zh-CN">桌面按键演示面板</span> &middot; Search 1688 &#8599;</a></div>
+<small><a data-original href="https://community.brewpi.com/t/physical-controls-for-a-fermentation-fridge-with-spark-3/5744" rel="noreferrer">Original title (English)</a> &middot; <time>2026-06-13</time></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>desktop push button demo panel</p><div class="supplier-row"><span lang="zh-CN">桌面按键演示面板</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%D7%C0%C3%E6%B0%B4%BC%FC%D1%DD%CA%BE%C3%E6%B0%E5" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div>
 <a class="permalink" href="#need-communitybrewpicom-5744">Link to this need</a></div></details>
 <details id="need-communitybrewpicom-5713" data-topic="H" data-formats="digital" data-item="{&quot;id&quot;: &quot;communitybrewpicom:5713&quot;, &quot;site&quot;: &quot;communitybrewpicom&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: null, &quot;threads&quot;: [{&quot;id&quot;: &quot;communitybrewpicom:5713&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Home &amp; pets</span><strong>Seeing step durations while editing a fermentation schedule</strong></summary>
@@ -1932,16 +2027,18 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <details id="need-communitybrewwcom-7586" data-topic="A" data-formats="physical digital" data-item="{&quot;id&quot;: &quot;communitybrewwcom:7586&quot;, &quot;site&quot;: &quot;communitybrewwcom&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;communitybrewwcom:7586&quot;, &quot;related&quot;: []}], &quot;choices&quot;: [&quot;Reusable pallet tags&quot;, &quot;A loading checklist for drivers&quot;]}">
 <summary><span class="kicker">AI &amp; automation</span><strong>Pallet assignments missing from driver paperwork</strong></summary>
 <div class="evidence"><div class="post"><small>community.breww.com</small><p class="original" lang="en">Collection / delivery manifests should show <mark style="background:#d7eaff">pallets</mark></p>
-<small><a data-original href="https://community.breww.com/t/collection-delivery-manifests-should-show-pallets/7586" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-09</time></small></div><h3>Two product ideas</h3><p><b>Physical</b> · Reusable pallet tags<br><b>Digital</b> · A loading checklist for drivers</p><div class="supplier"><h3>Sourcing keywords</h3>
-<p>double-sided pallet sign holder</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%CD%D0%C5%CC%CB%AB%C3%E6%B2%E5%BF%A8%B1%EA%C5%C6" target="_blank" rel="noreferrer">
-<span lang="zh-CN">托盘双面插卡标牌</span> &middot; Search 1688 &#8599;</a></div>
+<small><a data-original href="https://community.breww.com/t/collection-delivery-manifests-should-show-pallets/7586" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-09</time></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>double-sided pallet sign holder</p><div class="supplier-row"><span lang="zh-CN">托盘双面插卡标牌</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%CD%D0%C5%CC%CB%AB%C3%E6%B2%E5%BF%A8%B1%EA%C5%C6" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div><h3>Two product ideas</h3><p><b>Physical</b> · Reusable pallet tags<br><b>Digital</b> · A loading checklist for drivers</p>
 <a class="permalink" href="#need-communitybrewwcom-7586">Link to this need</a></div></details>
 <details id="need-communitybrewwcom-7590" data-topic="A" data-formats="physical digital" data-item="{&quot;id&quot;: &quot;communitybrewwcom:7590&quot;, &quot;site&quot;: &quot;communitybrewwcom&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;communitybrewwcom:7590&quot;, &quot;related&quot;: []}], &quot;choices&quot;: [&quot;Washable QR handover cards&quot;, &quot;A shared cleaning log&quot;]}">
 <summary><span class="kicker">AI &amp; automation</span><strong>Who finished cleaning the kegs on the last shift?</strong></summary>
 <div class="evidence"><div class="post"><small>community.breww.com</small><p class="original" lang="en">Log and show the person scanning in a <mark style="background:#d7eaff">returned container</mark> or have extra scan for &quot;cleaned&quot;</p>
-<small><a data-original href="https://community.breww.com/t/log-and-show-the-person-scanning-in-a-returned-container-or-have-extra-scan-for-cleaned/7590" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-10</time></small></div><h3>Two product ideas</h3><p><b>Physical</b> · Washable QR handover cards<br><b>Digital</b> · A shared cleaning log</p><div class="supplier"><h3>Sourcing keywords</h3>
-<p>numbered keg tags</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%BE%C6%CD%B0%CD%E2%D6%C3%B1%E0%BA%C5%B5%F5%C5%C6" target="_blank" rel="noreferrer">
-<span lang="zh-CN">酒桶外置编号吊牌</span> &middot; Search 1688 &#8599;</a></div>
+<small><a data-original href="https://community.breww.com/t/log-and-show-the-person-scanning-in-a-returned-container-or-have-extra-scan-for-cleaned/7590" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-10</time></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>numbered keg tags</p><div class="supplier-row"><span lang="zh-CN">酒桶外置编号吊牌</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%BE%C6%CD%B0%CD%E2%D6%C3%B1%E0%BA%C5%B5%F5%C5%C6" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div><h3>Two product ideas</h3><p><b>Physical</b> · Washable QR handover cards<br><b>Digital</b> · A shared cleaning log</p>
 <a class="permalink" href="#need-communitybrewwcom-7590">Link to this need</a></div></details>
 <details id="need-communitybrewwcom-7592" data-topic="A" data-formats="digital" data-item="{&quot;id&quot;: &quot;communitybrewwcom:7592&quot;, &quot;site&quot;: &quot;communitybrewwcom&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: null, &quot;threads&quot;: [{&quot;id&quot;: &quot;communitybrewwcom:7592&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">AI &amp; automation</span><strong>Refreshing a sales page to spot wholesale orders</strong></summary>
@@ -1971,9 +2068,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <details id="need-communityrachiocom-42817" data-topic="O" data-formats="digital" data-item="{&quot;id&quot;: &quot;communityrachiocom:42817&quot;, &quot;site&quot;: &quot;communityrachiocom&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;communityrachiocom:42817&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Travel &amp; outdoors</span><strong>Correcting an inaccurate soil moisture estimate</strong></summary>
 <div class="evidence"><div class="post"><small>community.rachio.com</small><p class="original" lang="en">Why can&#x27;t we set <mark style="background:#d7eaff">soil moisture</mark> manually?</p>
-<small><a data-original href="https://community.rachio.com/t/why-cant-we-set-soil-moisture-manually/42817" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-08</time></small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>portable soil moisture meter</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%B1%E3%D0%AF%CD%C1%C8%C0%CB%AE%B7%D6%B2%E2%C1%BF%D2%C7" target="_blank" rel="noreferrer">
-<span lang="zh-CN">便携土壤水分测量仪</span> &middot; Search 1688 &#8599;</a></div>
+<small><a data-original href="https://community.rachio.com/t/why-cant-we-set-soil-moisture-manually/42817" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-08</time></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>portable soil moisture meter</p><div class="supplier-row"><span lang="zh-CN">便携土壤水分测量仪</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%B1%E3%D0%AF%CD%C1%C8%C0%CB%AE%B7%D6%B2%E2%C1%BF%D2%C7" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div>
 <a class="permalink" href="#need-communityrachiocom-42817">Link to this need</a></div></details>
 <details id="need-communityrachiocom-42724" data-topic="O" data-formats="digital" data-item="{&quot;id&quot;: &quot;communityrachiocom:42724&quot;, &quot;site&quot;: &quot;communityrachiocom&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: null, &quot;threads&quot;: [{&quot;id&quot;: &quot;communityrachiocom:42724&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Travel &amp; outdoors</span><strong>Checking watering forecasts outside the original app</strong></summary>
@@ -2013,9 +2111,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <details id="need-forummanagerio-70818" data-topic="A" data-formats="digital" data-item="{&quot;id&quot;: &quot;forummanagerio:70818&quot;, &quot;site&quot;: &quot;forummanagerio&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;forummanagerio:70818&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">AI &amp; automation</span><strong>Buying cable by the reel and selling it by the meter</strong></summary>
 <div class="evidence"><div class="post"><small>forum.manager.io</small><p class="original" lang="en">Conversion of <mark style="background:#d7eaff">UOM</mark></p>
-<small><a data-original href="https://forum.manager.io/t/conversion-of-uom/70818" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-20</time></small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>cable length measuring wheel</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%CF%DF%B2%C4%B9%F6%C2%D6%CA%BD%BC%C6%C3%D7%C6%F7" target="_blank" rel="noreferrer">
-<span lang="zh-CN">线材滚轮式计米器</span> &middot; Search 1688 &#8599;</a></div>
+<small><a data-original href="https://forum.manager.io/t/conversion-of-uom/70818" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-20</time></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>cable length measuring wheel</p><div class="supplier-row"><span lang="zh-CN">线材滚轮式计米器</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%CF%DF%B2%C4%B9%F6%C2%D6%CA%BD%BC%C6%C3%D7%C6%F7" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div>
 <a class="permalink" href="#need-forummanagerio-70818">Link to this need</a></div></details>
 <details id="need-forummanagerio-70835" data-topic="A" data-formats="digital" data-item="{&quot;id&quot;: &quot;forummanagerio:70835&quot;, &quot;site&quot;: &quot;forummanagerio&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: null, &quot;threads&quot;: [{&quot;id&quot;: &quot;forummanagerio:70835&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">AI &amp; automation</span><strong>Large uploads fail without a size warning</strong></summary>
@@ -2140,9 +2239,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <details id="need-communityalgoriddimcom-44915" data-topic="C" data-formats="physical digital" data-item="{&quot;id&quot;: &quot;communityalgoriddimcom:44915&quot;, &quot;site&quot;: &quot;communityalgoriddimcom&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;communityalgoriddimcom:44915&quot;, &quot;related&quot;: []}], &quot;choices&quot;: [&quot;Color-coded pad stickers&quot;, &quot;A pad mapping preview&quot;]}">
 <summary><span class="kicker">Hobbies &amp; gear</span><strong>Remembering controller pad mappings during a set</strong></summary>
 <div class="evidence"><div class="post"><small>community.algoriddim.com</small><p class="original" lang="en">Djay MIDI Pad Bank UI + <mark style="background:#d7eaff">Naming Pads</mark></p>
-<small><a data-original href="https://community.algoriddim.com/t/djay-midi-pad-bank-ui-naming-pads/44915" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-21</time></small></div><h3>Two product ideas</h3><p><b>Physical</b> · Color-coded pad stickers<br><b>Digital</b> · A pad mapping preview</p><div class="supplier"><h3>Sourcing keywords</h3>
-<p>replaceable controller pad legends</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%BF%D8%D6%C6%C6%F7%BF%C9%BB%BB%BC%FC%CE%BB%CC%E1%CA%BE%BF%A8" target="_blank" rel="noreferrer">
-<span lang="zh-CN">控制器可换键位提示卡</span> &middot; Search 1688 &#8599;</a></div>
+<small><a data-original href="https://community.algoriddim.com/t/djay-midi-pad-bank-ui-naming-pads/44915" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-21</time></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>replaceable controller pad legends</p><div class="supplier-row"><span lang="zh-CN">控制器可换键位提示卡</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%BF%D8%D6%C6%C6%F7%BF%C9%BB%BB%BC%FC%CE%BB%CC%E1%CA%BE%BF%A8" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div><h3>Two product ideas</h3><p><b>Physical</b> · Color-coded pad stickers<br><b>Digital</b> · A pad mapping preview</p>
 <a class="permalink" href="#need-communityalgoriddimcom-44915">Link to this need</a></div></details>
 <details id="need-communityalgoriddimcom-44931" data-topic="C" data-formats="physical" data-item="{&quot;id&quot;: &quot;communityalgoriddimcom:44931&quot;, &quot;site&quot;: &quot;communityalgoriddimcom&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: null, &quot;threads&quot;: [{&quot;id&quot;: &quot;communityalgoriddimcom:44931&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Hobbies &amp; gear</span><strong>Matching song sections without looking back at a laptop</strong></summary>
@@ -2195,9 +2295,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <small><a data-original href="https://sound.stackexchange.com/q/54358" rel="noreferrer">Original post</a> &middot; <a href="https://sound.stackexchange.com/users/54173" rel="noreferrer">Alan Morton</a> &middot;
 <time>2026-12-11</time> &middot;
 <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>
-&middot; Excerpt with highlights added</small></div><h3>Two product ideas</h3><p><b>Physical</b> · A portable acoustic screen<br><b>Digital</b> · A voiceover placement sample library</p><div class="supplier"><h3>Sourcing keywords</h3>
-<p>portable recording blanket</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%C2%BC%D2%F4%D3%C3%BF%C9%D2%C6%B6%AF%BA%F1%CC%BA" target="_blank" rel="noreferrer">
-<span lang="zh-CN">录音用可移动厚毯</span> &middot; Search 1688 &#8599;</a></div>
+&middot; Excerpt with highlights added</small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>portable recording blanket</p><div class="supplier-row"><span lang="zh-CN">录音用可移动厚毯</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%C2%BC%D2%F4%D3%C3%BF%C9%D2%C6%B6%AF%BA%F1%CC%BA" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div><h3>Two product ideas</h3><p><b>Physical</b> · A portable acoustic screen<br><b>Digital</b> · A voiceover placement sample library</p>
 <a class="permalink" href="#need-sound-54358">Link to this need</a></div></details>
 <details id="need-sound-53232" data-topic="C" data-formats="physical digital" data-item="{&quot;id&quot;: &quot;sound:53232&quot;, &quot;site&quot;: &quot;sound&quot;, &quot;old&quot;: true, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;sound:53232&quot;, &quot;related&quot;: []}], &quot;choices&quot;: [&quot;Phone microphone kits&quot;, &quot;A speech and music sample library&quot;]}">
 <summary><span class="kicker">Hobbies &amp; gear</span><strong>Capturing speech and music on a distant phone</strong></summary>
@@ -2205,9 +2306,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <small><a data-original href="https://sound.stackexchange.com/q/53232" rel="noreferrer">Original post</a> &middot; <a href="https://sound.stackexchange.com/users/50252" rel="noreferrer">Lars Peter Schultz</a> &middot;
 <time>2025-11-11</time> &middot;
 <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>
-&middot; Excerpt with highlights added</small></div><h3>Two product ideas</h3><p><b>Physical</b> · Phone microphone kits<br><b>Digital</b> · A speech and music sample library</p><div class="supplier"><h3>Sourcing keywords</h3>
-<p>wired microphone for smartphones</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%CA%D6%BB%FA%CD%E2%BD%D3%D3%D0%CF%DF%C2%BC%D2%F4%C2%F3%BF%CB%B7%E7" target="_blank" rel="noreferrer">
-<span lang="zh-CN">手机外接有线录音麦克风</span> &middot; Search 1688 &#8599;</a></div>
+&middot; Excerpt with highlights added</small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>wired microphone for smartphones</p><div class="supplier-row"><span lang="zh-CN">手机外接有线录音麦克风</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%CA%D6%BB%FA%CD%E2%BD%D3%D3%D0%CF%DF%C2%BC%D2%F4%C2%F3%BF%CB%B7%E7" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div><h3>Two product ideas</h3><p><b>Physical</b> · Phone microphone kits<br><b>Digital</b> · A speech and music sample library</p>
 <a class="permalink" href="#need-sound-53232">Link to this need</a></div></details>
 <details id="need-sound-52758" data-topic="C" data-formats="physical digital" data-item="{&quot;id&quot;: &quot;sound:52758&quot;, &quot;site&quot;: &quot;sound&quot;, &quot;old&quot;: true, &quot;archived&quot;: false, &quot;study&quot;: null, &quot;threads&quot;: [{&quot;id&quot;: &quot;sound:52758&quot;, &quot;related&quot;: []}], &quot;choices&quot;: [&quot;Headphone distribution units&quot;, &quot;A monitoring layout planner&quot;]}">
 <summary><span class="kicker">Hobbies &amp; gear</span><strong>Individual monitor mixes for a school recording studio</strong></summary>
@@ -2245,9 +2347,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <details id="need-communitynaimaudiocom-46686" data-topic="C" data-formats="physical" data-item="{&quot;id&quot;: &quot;communitynaimaudiocom:46686&quot;, &quot;site&quot;: &quot;communitynaimaudiocom&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;communitynaimaudiocom:46686&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Hobbies &amp; gear</span><strong>A soundbar arrives warped and rattling</strong></summary>
 <div class="evidence"><div class="post"><small>community.naimaudio.com</small><p class="original" lang="en">Saving speakers from <mark style="background:#ffe4cb">delivery damage</mark></p>
-<small><a data-original href="https://community.naimaudio.com/t/saving-speakers-from-delivery-damage/46686" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-21</time></small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>speaker packaging end caps</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%C2%E4%B5%D8%D2%F4%CF%E4%C9%CF%CF%C2%B6%CB%CD%D0%B0%FC%D7%B0%CC%D7%D7%B0" target="_blank" rel="noreferrer">
-<span lang="zh-CN">落地音箱上下端托包装套装</span> &middot; Search 1688 &#8599;</a></div>
+<small><a data-original href="https://community.naimaudio.com/t/saving-speakers-from-delivery-damage/46686" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-21</time></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>speaker packaging end caps</p><div class="supplier-row"><span lang="zh-CN">落地音箱上下端托包装套装</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%C2%E4%B5%D8%D2%F4%CF%E4%C9%CF%CF%C2%B6%CB%CD%D0%B0%FC%D7%B0%CC%D7%D7%B0" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div>
 <a class="permalink" href="#need-communitynaimaudiocom-46686">Link to this need</a></div></details>
 <details id="need-forumsplextv-947634" data-topic="C" data-formats="digital" data-item="{&quot;id&quot;: &quot;forumsplextv:947634&quot;, &quot;site&quot;: &quot;forumsplextv&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: null, &quot;threads&quot;: [{&quot;id&quot;: &quot;forumsplextv:947634&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Hobbies &amp; gear</span><strong>Helping listeners find more tracks in a collection</strong></summary>
@@ -2450,9 +2553,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <small><a data-original href="https://graphicdesign.stackexchange.com/q/171241" rel="noreferrer">Original post</a> &middot; <a href="https://graphicdesign.stackexchange.com/users/24553" rel="noreferrer">Janus Bahs Jacquet</a> &middot;
 <time>2026-09-17</time> &middot;
 <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>
-&middot; Excerpt with highlights added</small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>book cover lamination swatches</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%CA%E9%BC%AE%B7%E2%C3%E6%B8%B2%C4%A4%C9%AB%D1%F9%BF%A8" target="_blank" rel="noreferrer">
-<span lang="zh-CN">书籍封面覆膜色样卡</span> &middot; Search 1688 &#8599;</a></div>
+&middot; Excerpt with highlights added</small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>book cover lamination swatches</p><div class="supplier-row"><span lang="zh-CN">书籍封面覆膜色样卡</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%CA%E9%BC%AE%B7%E2%C3%E6%B8%B2%C4%A4%C9%AB%D1%F9%BF%A8" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div>
 <a class="permalink" href="#need-graphicdesign-171241">Link to this need</a></div></details>
 <details id="need-graphicdesign-170961" data-topic="C" data-formats="digital" data-item="{&quot;id&quot;: &quot;graphicdesign:170961&quot;, &quot;site&quot;: &quot;graphicdesign&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: null, &quot;threads&quot;: [{&quot;id&quot;: &quot;graphicdesign:170961&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Hobbies &amp; gear</span><strong>Display type loses stroke detail at small sizes</strong></summary>
@@ -2468,9 +2572,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <small><a data-original href="https://graphicdesign.stackexchange.com/q/170954" rel="noreferrer">Original post</a> &middot; <a href="https://graphicdesign.stackexchange.com/users/251522" rel="noreferrer">user1816847</a> &middot;
 <time>2026-04-02</time> &middot;
 <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer">CC BY-SA 4.0</a>
-&middot; Excerpt with highlights added</small></div><h3>Two product ideas</h3><p><b>Physical</b> · Engraved type samples<br><b>Digital</b> · A single-line font preview tool</p><div class="supplier"><h3>Sourcing keywords</h3>
-<p>micro engraving sample plate</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%CE%A2%D0%CD%BF%CC%D7%D6%B6%D4%B1%C8%D1%F9%B0%E5" target="_blank" rel="noreferrer">
-<span lang="zh-CN">微型刻字对比样板</span> &middot; Search 1688 &#8599;</a></div>
+&middot; Excerpt with highlights added</small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>micro engraving sample plate</p><div class="supplier-row"><span lang="zh-CN">微型刻字对比样板</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%CE%A2%D0%CD%BF%CC%D7%D6%B6%D4%B1%C8%D1%F9%B0%E5" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div><h3>Two product ideas</h3><p><b>Physical</b> · Engraved type samples<br><b>Digital</b> · A single-line font preview tool</p>
 <a class="permalink" href="#need-graphicdesign-170954">Link to this need</a></div></details>
 <details id="need-graphicdesign-170824" data-topic="C" data-formats="digital" data-item="{&quot;id&quot;: &quot;graphicdesign:170824&quot;, &quot;site&quot;: &quot;graphicdesign&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: null, &quot;threads&quot;: [{&quot;id&quot;: &quot;graphicdesign:170824&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Hobbies &amp; gear</span><strong>Printing a complete character set for a font</strong></summary>
@@ -2726,9 +2831,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <details id="need-forumtypstapp-10391" data-topic="A" data-formats="digital" data-item="{&quot;id&quot;: &quot;forumtypstapp:10391&quot;, &quot;site&quot;: &quot;forumtypstapp&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;forumtypstapp:10391&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">AI &amp; automation</span><strong>Removing print bleed resizes the entire background</strong></summary>
 <div class="evidence"><div class="post"><small>forum.typst.app</small><p class="original" lang="en"><mark style="background:#d7eaff">Bleed</mark> for documents that have print and digital versions</p>
-<small><a data-original href="https://forum.typst.app/t/bleed-for-documents-that-have-print-and-digital-versions/10391" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-21</time></small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>transparent print registration ruler</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%D3%A1%CB%A2%B2%C3%C7%D0%CC%D7%D7%BC%CD%B8%C3%F7%B9%E6" target="_blank" rel="noreferrer">
-<span lang="zh-CN">印刷裁切套准透明规</span> &middot; Search 1688 &#8599;</a></div>
+<small><a data-original href="https://forum.typst.app/t/bleed-for-documents-that-have-print-and-digital-versions/10391" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-21</time></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>transparent print registration ruler</p><div class="supplier-row"><span lang="zh-CN">印刷裁切套准透明规</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%D3%A1%CB%A2%B2%C3%C7%D0%CC%D7%D7%BC%CD%B8%C3%F7%B9%E6" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div>
 <a class="permalink" href="#need-forumtypstapp-10391">Link to this need</a></div></details>
 <details id="need-forumtypstapp-10379" data-topic="A" data-formats="digital" data-item="{&quot;id&quot;: &quot;forumtypstapp:10379&quot;, &quot;site&quot;: &quot;forumtypstapp&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: null, &quot;threads&quot;: [{&quot;id&quot;: &quot;forumtypstapp:10379&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">AI &amp; automation</span><strong>Delivering a chapter-based manuscript as one editable file</strong></summary>
@@ -2788,9 +2894,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <details id="need-bambu-264913" data-topic="M" data-formats="physical digital" data-item="{&quot;id&quot;: &quot;bambu:264913&quot;, &quot;site&quot;: &quot;bambu&quot;, &quot;old&quot;: false, &quot;archived&quot;: true, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;bambu:264913&quot;, &quot;related&quot;: []}], &quot;choices&quot;: [&quot;A hotend alignment jig&quot;, &quot;Model-specific reassembly diagrams&quot;]}">
 <summary><span class="kicker">Making &amp; repair</span><strong>A printer hot end will not fit after repair</strong></summary>
 <div class="evidence"><div class="post"><small>forum.bambulab.com &middot; Archive</small><p class="original" lang="en">X2D cannot fit right <mark style="background:#d7eaff">hotend</mark> after extruder repair</p>
-<small><a data-original href="https://forum.bambulab.com/t/x2d-cannot-fit-right-hotend-after-extruder-repair/264913" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-22</time></small></div><h3>Two product ideas</h3><p><b>Physical</b> · A hotend alignment jig<br><b>Digital</b> · Model-specific reassembly diagrams</p><div class="supplier"><h3>Sourcing keywords</h3>
-<p>compartment screw tray</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%CE%AC%D0%DE%C2%DD%CB%BF%B7%D6%B8%F1%CA%D5%C4%C9%C5%CC" target="_blank" rel="noreferrer">
-<span lang="zh-CN">维修螺丝分格收纳盘</span> &middot; Search 1688 &#8599;</a></div>
+<small><a data-original href="https://forum.bambulab.com/t/x2d-cannot-fit-right-hotend-after-extruder-repair/264913" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-22</time></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>compartment screw tray</p><div class="supplier-row"><span lang="zh-CN">维修螺丝分格收纳盘</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%CE%AC%D0%DE%C2%DD%CB%BF%B7%D6%B8%F1%CA%D5%C4%C9%C5%CC" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div><h3>Two product ideas</h3><p><b>Physical</b> · A hotend alignment jig<br><b>Digital</b> · Model-specific reassembly diagrams</p>
 <a class="permalink" href="#need-bambu-264913">Link to this need</a></div></details>
 <details id="need-n8n-339369" data-topic="A" data-formats="digital" data-item="{&quot;id&quot;: &quot;n8n:339369&quot;, &quot;site&quot;: &quot;n8n&quot;, &quot;old&quot;: false, &quot;archived&quot;: true, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: false}, &quot;threads&quot;: [{&quot;id&quot;: &quot;n8n:339369&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">AI &amp; automation</span><strong>Duplicate inquiries lead to missed sales follow-ups</strong></summary>
@@ -2825,9 +2932,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <details id="need-lightburn-194810" data-topic="M" data-formats="digital" data-item="{&quot;id&quot;: &quot;lightburn:194810&quot;, &quot;site&quot;: &quot;lightburn&quot;, &quot;old&quot;: false, &quot;archived&quot;: true, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;lightburn:194810&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Making &amp; repair</span><strong>Laser camera calibration settings will not stick</strong></summary>
 <div class="evidence"><div class="post"><small>forum.lightburnsoftware.com &middot; Archive</small><p class="original" lang="en"><mark style="background:#d7eaff">Camera calibration</mark> is not working with new update</p>
-<small><a data-original href="https://forum.lightburnsoftware.com/t/camera-calibration-is-not-working-with-new-update/194810" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-20</time></small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>camera calibration grid</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%CF%E0%BB%FA%CA%D3%D2%B0%B6%A8%CE%BB%CD%F8%B8%F1%B0%E5" target="_blank" rel="noreferrer">
-<span lang="zh-CN">相机视野定位网格板</span> &middot; Search 1688 &#8599;</a></div>
+<small><a data-original href="https://forum.lightburnsoftware.com/t/camera-calibration-is-not-working-with-new-update/194810" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-20</time></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>camera calibration grid</p><div class="supplier-row"><span lang="zh-CN">相机视野定位网格板</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%CF%E0%BB%FA%CA%D3%D2%B0%B6%A8%CE%BB%CD%F8%B8%F1%B0%E5" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div>
 <a class="permalink" href="#need-lightburn-194810">Link to this need</a></div></details>
 <details id="need-openai-1445360" data-topic="A" data-formats="digital" data-item="{&quot;id&quot;: &quot;openai:1445360&quot;, &quot;site&quot;: &quot;openai&quot;, &quot;old&quot;: false, &quot;archived&quot;: true, &quot;study&quot;: null, &quot;threads&quot;: [{&quot;id&quot;: &quot;openai:1445360&quot;, &quot;related&quot;: []}], &quot;ai&quot;: true}">
 <summary><span class="kicker">AI &amp; automation</span><strong>Scheduled AI briefings fail to retrieve information</strong></summary>
@@ -2852,9 +2960,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <details id="need-homeassistant-1039436" data-topic="H" data-formats="physical" data-item="{&quot;id&quot;: &quot;homeassistant:1039436&quot;, &quot;site&quot;: &quot;homeassistant&quot;, &quot;old&quot;: false, &quot;archived&quot;: true, &quot;study&quot;: {&quot;quote&quot;: false, &quot;sourcing&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;homeassistant:1039436&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Home &amp; pets</span><strong>Choosing an indoor light sensor</strong></summary>
 <div class="evidence"><div class="post"><small>community.home-assistant.io &middot; Archive</small><p class="original" lang="en">Looking for a high quality <mark style="background:#d7eaff">illumination sensor</mark>, that reports frequently</p>
-<small><a data-original href="https://community.home-assistant.io/t/looking-for-a-high-quality-illumination-sensor-that-reports-frequently/1039436" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-13</time></small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>wireless indoor light sensor</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%CA%D2%C4%DA%CE%DE%CF%DF%D5%D5%B6%C8%B4%AB%B8%D0%C6%F7" target="_blank" rel="noreferrer">
-<span lang="zh-CN">室内无线照度传感器</span> &middot; Search 1688 &#8599;</a></div>
+<small><a data-original href="https://community.home-assistant.io/t/looking-for-a-high-quality-illumination-sensor-that-reports-frequently/1039436" rel="noreferrer">Original title (English)</a> &middot; <time>2026-12-13</time></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>wireless indoor light sensor</p><div class="supplier-row"><span lang="zh-CN">室内无线照度传感器</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%CA%D2%C4%DA%CE%DE%CF%DF%D5%D5%B6%C8%B4%AB%B8%D0%C6%F7" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div>
 <a class="permalink" href="#need-homeassistant-1039436">Link to this need</a></div></details>
 <details id="need-pets-39774" data-topic="H" data-formats="physical" data-item="{&quot;id&quot;: &quot;pets:39774&quot;, &quot;site&quot;: &quot;pets&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;plate&quot;: 0, &quot;compare&quot;: [&quot;pets:39626&quot;], &quot;quote&quot;: true, &quot;sourcing&quot;: false}, &quot;threads&quot;: [{&quot;id&quot;: &quot;pets:39774&quot;, &quot;related&quot;: [&quot;pets:39626&quot;]}, {&quot;id&quot;: &quot;pets:39594&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Home &amp; pets</span><strong>Blocking only the cats that steal food</strong></summary>
@@ -2878,9 +2987,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <small><a data-original href="https://pets.stackexchange.com/q/251" rel="noreferrer">Original post</a> &middot; <a href="https://pets.stackexchange.com/users/110" rel="noreferrer">Athari</a> &middot;
 <time>2013-10-09</time> &middot;
 <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noreferrer">CC BY-SA 3.0</a>
-&middot; Excerpt with highlights added</small></div><a class="read" href="#carrier">Read the full case &rarr;</a><div class="supplier"><h3>Sourcing keywords</h3>
-<p>top-loading cat carrier</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%B6%A5%BF%AA%C3%A8%B0%FC" target="_blank" rel="noreferrer">
-<span lang="zh-CN">顶开猫包</span> &middot; Search 1688 &#8599;</a></div><aside class="more-needs"><h3>Related ideas</h3><a href="#need-travel-166737"><small>Carrier fit and access</small>Measuring a soft pet carrier for a flight &rarr;</a><a href="#need-pets-39774"><small>When a moving closure startles a pet</small>Blocking only the cats that steal food &rarr;</a><a href="#need-pets-1185"><small>How an opening changes the way a pet uses a product</small>A deeper tray still leaves litter everywhere &rarr;</a></aside>
+&middot; Excerpt with highlights added</small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>top-loading cat carrier</p><div class="supplier-row"><span lang="zh-CN">顶开猫包</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%B6%A5%BF%AA%C3%A8%B0%FC" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div><a class="read" href="#carrier">Read the full case &rarr;</a><aside class="more-needs"><h3>Related ideas</h3><a href="#need-travel-166737"><small>Carrier fit and access</small>Measuring a soft pet carrier for a flight &rarr;</a><a href="#need-pets-39774"><small>When a moving closure startles a pet</small>Blocking only the cats that steal food &rarr;</a><a href="#need-pets-1185"><small>How an opening changes the way a pet uses a product</small>A deeper tray still leaves litter everywhere &rarr;</a></aside>
 <a class="permalink" href="#need-pets-35610">Link to this need</a></div></details>
 <details id="need-pets-1185" data-topic="H" data-formats="physical" data-item="{&quot;id&quot;: &quot;pets:1185&quot;, &quot;site&quot;: &quot;pets&quot;, &quot;old&quot;: true, &quot;archived&quot;: false, &quot;study&quot;: {&quot;plate&quot;: 2, &quot;compare&quot;: [], &quot;quote&quot;: true, &quot;sourcing&quot;: false, &quot;hasReplies&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;pets:1185&quot;, &quot;related&quot;: []}, {&quot;id&quot;: &quot;pets:288&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Home &amp; pets</span><strong>A deeper tray still leaves litter everywhere</strong></summary>
@@ -2908,9 +3018,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <small><a data-original href="https://travel.stackexchange.com/q/78924" rel="noreferrer">Original post</a> &middot; user13759 &middot;
 <time>2016-09-17</time> &middot;
 <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noreferrer">CC BY-SA 3.0</a>
-&middot; Excerpt with highlights added</small><h3>Community replies · summarized</h3><p><b>Experience</b> · A traveler loops a nylon compression strap through the smaller bag’s handle and over the large suitcase handle. Retracting the latter releases the bags.</p><small><a href="https://travel.stackexchange.com/a/78925" rel="noreferrer">Read reply</a> · 2016-09-17 · <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noreferrer">CC BY-SA 3.0</a></small></div><div class="supplier"><h3>Sourcing keywords</h3>
-<p>luggage connector strap</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%D0%D0%C0%EE%CF%E4%C1%AC%BD%D3%B4%F8" target="_blank" rel="noreferrer">
-<span lang="zh-CN">行李箱连接带</span> &middot; Search 1688 &#8599;</a></div><aside class="more-needs"><h3>Related ideas</h3><a href="#need-hungryonion-50433"><small>Moving heavy items without lifting</small>A stand mixer too heavy to take out of the cabinet &rarr;</a><a href="#need-travel-42005"><small>Securing luggage without slowing down unpacking</small>Preventing loose backpack straps from breaking in transit &rarr;</a></aside>
+&middot; Excerpt with highlights added</small><h3>Community replies · summarized</h3><p><b>Experience</b> · A traveler loops a nylon compression strap through the smaller bag’s handle and over the large suitcase handle. Retracting the latter releases the bags.</p><small><a href="https://travel.stackexchange.com/a/78925" rel="noreferrer">Read reply</a> · 2016-09-17 · <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noreferrer">CC BY-SA 3.0</a></small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>luggage connector strap</p><div class="supplier-row"><span lang="zh-CN">行李箱连接带</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%D0%D0%C0%EE%CF%E4%C1%AC%BD%D3%B4%F8" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div><aside class="more-needs"><h3>Related ideas</h3><a href="#need-hungryonion-50433"><small>Moving heavy items without lifting</small>A stand mixer too heavy to take out of the cabinet &rarr;</a><a href="#need-travel-42005"><small>Securing luggage without slowing down unpacking</small>Preventing loose backpack straps from breaking in transit &rarr;</a></aside>
 <a class="permalink" href="#need-travel-78924">Link to this need</a></div></details>
 <details id="need-travel-42005" data-topic="O" data-formats="physical" data-item="{&quot;id&quot;: &quot;travel:42005&quot;, &quot;site&quot;: &quot;travel&quot;, &quot;old&quot;: true, &quot;archived&quot;: false, &quot;study&quot;: {&quot;plate&quot;: 5, &quot;compare&quot;: [], &quot;quote&quot;: true, &quot;sourcing&quot;: false, &quot;hasReplies&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;travel:42005&quot;, &quot;related&quot;: []}, {&quot;id&quot;: &quot;travel:143745&quot;, &quot;related&quot;: []}]}">
 <summary><span class="kicker">Travel &amp; outdoors</span><strong>Preventing loose backpack straps from breaking in transit</strong></summary>
@@ -2950,9 +3061,10 @@ What <mark style="background:#c8f4e2">reliable methods</mark> are commonly used 
 <small><a data-original href="https://cooking.stackexchange.com/q/68" rel="noreferrer">Original post</a> &middot; <a href="https://cooking.stackexchange.com/users/66" rel="noreferrer">Herb Caudill</a> &middot;
 <time>2010-07-09</time> &middot;
 <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noreferrer">CC BY-SA 3.0</a>
-&middot; Excerpt with highlights added</small></div><h3>Two product ideas</h3><p><b>Physical</b> · Spice lid labels<br><b>Digital</b> · Editable label templates</p><a class="read" href="#spices">Read the full case &rarr;</a><div class="supplier"><h3>Sourcing keywords</h3>
-<p>spice rack</p><a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%CF%E3%C1%CF%CA%D5%C4%C9%BC%DC" target="_blank" rel="noreferrer">
-<span lang="zh-CN">香料收纳架</span> &middot; Search 1688 &#8599;</a></div><aside class="more-needs"><h3>Related ideas</h3><a href="#need-travel-203746"><small>Spotting the right item among lookalikes</small>Taking the wrong carry-on after airport security &rarr;</a><a href="#need-cooking-137412"><small>Choosing storage that works in a busy kitchen</small>Is it worth replacing every kitchen canister with glass? &rarr;</a></aside>
+&middot; Excerpt with highlights added</small></div><div class="supplier"><h3>Sourcing keyword</h3>
+<p>spice rack</p><div class="supplier-row"><span lang="zh-CN">香料收纳架</span>
+<a href="https://s.1688.com/selloffer/offer_search.htm?keywords=%CF%E3%C1%CF%CA%D5%C4%C9%BC%DC" target="_blank" rel="noreferrer">Search 1688 &#8599;</a></div>
+<small>Search suggestion only. Suppliers and prices are unverified.</small></div><h3>Two product ideas</h3><p><b>Physical</b> · Spice lid labels<br><b>Digital</b> · Editable label templates</p><a class="read" href="#spices">Read the full case &rarr;</a><aside class="more-needs"><h3>Related ideas</h3><a href="#need-travel-203746"><small>Spotting the right item among lookalikes</small>Taking the wrong carry-on after airport security &rarr;</a><a href="#need-cooking-137412"><small>Choosing storage that works in a busy kitchen</small>Is it worth replacing every kitchen canister with glass? &rarr;</a></aside>
 <a class="permalink" href="#need-cooking-13611">Link to this need</a></div></details>
 <details id="need-cooking-137412" data-topic="H" data-formats="physical" data-item="{&quot;id&quot;: &quot;cooking:137412&quot;, &quot;site&quot;: &quot;cooking&quot;, &quot;old&quot;: false, &quot;archived&quot;: false, &quot;study&quot;: {&quot;plate&quot;: 9, &quot;compare&quot;: [&quot;cooking:13611&quot;], &quot;quote&quot;: true, &quot;sourcing&quot;: false, &quot;hasReplies&quot;: true}, &quot;threads&quot;: [{&quot;id&quot;: &quot;cooking:137412&quot;, &quot;related&quot;: [&quot;cooking:13611&quot;]}]}">
 <summary><span class="kicker">Home &amp; pets</span><strong>Is it worth replacing every kitchen canister with glass?</strong></summary>
@@ -3911,7 +4023,8 @@ const pinned=item=>state && Object.hasOwn(state.saved,item.key);
 // expansion when the visitor used a summary, never on history restoration.
 if(stats){
   for(const item of items){
-    item.card.querySelector('summary').addEventListener('click',()=>{
+    item.card.querySelector('summary').addEventListener('click',event=>{
+      if(event.target.closest('[data-save]'))return;
       const opening=!item.card.open;
       setTimeout(()=>{
         if(item.card.open===opening && !item.card.hidden && !$('#reader').hidden){
@@ -3953,10 +4066,37 @@ function picture(item){
 }
 const saveButton=item=>`<button class="pin" data-save="${esc(item.key)}">${icon('Bookmark')}<span>Save</span></button>`;
 for(const item of items){
-  const info=item.card.querySelector('.evidence');
-  if(item.row.choices)item.card.querySelector('summary').insertAdjacentHTML('beforeend','<small class="concept-line"></small>');
-  info.insertAdjacentHTML('afterbegin',picture(item));
-  info.insertAdjacentHTML('beforeend',saveButton(item));
+  const summary=item.card.querySelector('summary');
+  const label=summary.querySelector('.kicker');
+  const posts=item.row.threads.length;
+  label.append(' · '+posts+(posts===1?' post':' posts'));
+  summary.append(label);
+  const photo=picture(item);
+  if(!photo)summary.querySelector('strong').dataset.hue=item.channel;
+  summary.insertAdjacentHTML('afterbegin',photo+saveButton(item));
+  if(item.row.choices)summary.insertAdjacentHTML('beforeend','<small class="concept-line"></small>');
+  summary.addEventListener('click',event=>{
+    if(event.target.closest('[data-save]')){event.preventDefault();return}
+    requestAnimationFrame(()=>summary.scrollIntoView({block:item.card.open?'start':'nearest'}));
+  });
+  const supplier=item.card.querySelector('.supplier');
+  if(!supplier)continue;
+  const replies=item.card.querySelector('.post h3');
+  if(posts===1&&replies)replies.before(supplier);
+  const term=supplier.querySelector('[lang=zh-CN]');
+  const copy=document.createElement('button');
+  copy.className='copy-term';
+  copy.title='Copy Chinese keyword';
+  copy.append(term);
+  copy.insertAdjacentHTML('beforeend',icon('Copy'));
+  supplier.querySelector('.supplier-row').prepend(copy);
+  copy.onclick=async()=>{
+    try{
+      await navigator.clipboard.writeText(term.textContent);
+      copy.querySelector('use').setAttribute('href','#Check');
+      setTimeout(()=>copy.querySelector('use').setAttribute('href','#Copy'),1600);
+    }catch{window.prompt('Copy Chinese keyword',term.textContent)}
+  };
 }
 for(const story of document.querySelectorAll('article[data-post]')){
   const item=byId.get(story.dataset.post);
@@ -3978,10 +4118,10 @@ function drawAtlas(pool){
   const group=selected?results:pool;
   const posts=group.reduce((n,p)=>n+p.row.threads.length,0);
   const label=topic&&!selected&&pool.length?' in other topics':'';
-  $('#atlas-count').textContent=group.length+(group.length===1?' need':' needs')+label+
-    ' from '+posts+(posts===1?' post':' posts');
+  $('#atlas-count').textContent=posts+(posts===1?' community post':' community posts')+label;
+  filters.hidden=!$('#chart').hidden && !query.value.trim();
   $('#chart').innerHTML=atlasChart({names,count:group.length,items:pool,cat:selected,esc,
-    topics:Object.keys(channels),labels:channels,caption:channels[selected]||'All topics',
+    topics:Object.keys(channels),labels:channels,caption:channels[selected]||'Needs',
     aria:'Community needs by topic',reset:'Show all topics'});
   mineMotion.atlas($('#chart .astrolabe'));
 }
@@ -3989,7 +4129,22 @@ $('#chart').onclick=event=>{
   const dot=event.target.closest('circle');
   if(dot){location.hash=lookup.get(dot.dataset.key).hash;return}
   const button=event.target.closest('button');
-  if(button){topic=button.dataset.name;limit=batch;render()}
+  if(button){
+    topic=button.dataset.name;limit=batch;render();
+    $('#chart button[data-name="'+topic+'"]')?.focus({preventScroll:true});
+  }
+};
+const foldButton=$('#fold-atlas');
+function foldMap(folded){
+  $('#chart').hidden=folded;
+  foldButton.setAttribute('aria-expanded',String(!folded));
+  foldButton.textContent=folded?'Show map':'Hide map';
+  filters.hidden=!folded&&!query.value.trim();
+}
+try{foldMap(localStorage.getItem('mine-atlas-folded')==='yes')}catch{}
+foldButton.onclick=()=>{
+  foldMap(!$('#chart').hidden);
+  try{localStorage.setItem('mine-atlas-folded',$('#chart').hidden?'yes':'no')}catch{}
 };
 $('.atlas').hidden=false;
 
@@ -4289,6 +4444,7 @@ function visit(){
   const index=cards.indexOf(target);
   const current=index>=0?items[index]:byId.get(target?.dataset.post);
   const exploring=filtered||index>=0||['#results','#explore'].includes(location.hash);
+  if(exploring&&!current&&!restore)for(const card of cards)card.open=false;
   if(mine)stats?.page(null);
   else if(current)stats?.page('idea/'+current.row.id,current.title);
   else stats?.page(exploring?'explore':'home',document.title);

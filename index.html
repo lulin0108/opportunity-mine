@@ -826,6 +826,16 @@ dialog:has(.work-scroll,.choose-work) h3{margin:0;font-size:19px}
 
 /* The two editions share the same cover photograph, frame and gesture cues. */
 :root{--page-ease:cubic-bezier(.2,.75,.28,1);--forest:#004936;--folio-paper:#fffef8}
+.astrolabe .atlas-total b {font-variant-numeric:tabular-nums lining-nums}
+.astrolabe .atlas-total b.mine-count {color:transparent}
+.mine-digits {position:absolute;display:flex;left:50%;transform:translateX(-50%);pointer-events:none;font-variant-numeric:tabular-nums lining-nums}
+.mine-digits i {position:relative;overflow:hidden;height:1em;width:1ch;font-style:normal}
+.mine-digits em {position:absolute;inset:0;text-align:center;font-style:normal}
+.mine-confirmed {color:#00634b!important;background-color:#ddf5e5!important}
+@media(prefers-reduced-motion:reduce){
+  .mine-digits{display:none}
+  .astrolabe .atlas-total b.mine-count{color:inherit}
+}
 header a.brand{display:flex;align-items:center;gap:10px}
 header a.brand .icon{width:36px;height:36px;background:var(--forest);color:#dfff86;border-radius:9px;padding:5px}
 .hero .kicker{display:flex;gap:10px;align-items:center}
@@ -1760,7 +1770,100 @@ const mineMotion=(()=>{
     });
     chart.addEventListener('focusout',()=>preview(null));
   }
-  return {enter,saved,atlas};
+
+  // Only animate the rendered readout, not the value exposed to screen readers.
+  const ease = 'cubic-bezier(.2,.75,.28,1)';
+  const count = () => document.querySelector('.astrolabe .atlas-total b');
+  const timers = new WeakMap();
+
+  function roll(previous, el) {
+    const value = el?.textContent;
+    if (!previous || !value || previous === value || !canMove()) return;
+    const direction = Number(value) > Number(previous) ? 1 : -1;
+    const cells = Math.max(previous.length, value.length);
+    const digits = document.createElement('span');
+    digits.className = 'mine-digits';
+    digits.setAttribute('aria-hidden','true');
+    const type = getComputedStyle(el);
+    digits.style.cssText = 'top:' + el.offsetTop + 'px;font:' + type.fontSize + '/1 ' + type.fontFamily + ';color:' + type.color;
+    el.after(digits);
+    el.classList.add('mine-count');
+    const done = [];
+    for (let i = 0; i < cells; i++) {
+      const cell = document.createElement('i');
+      digits.append(cell);
+      const from = previous.padStart(cells)[i], to = value.padStart(cells)[i];
+      const timing = {duration:310, delay:24*i, easing:ease, fill:'both'};
+      if (from === to) {cell.textContent = to; continue}
+      const old = document.createElement('em'), next = document.createElement('em');
+      old.textContent = from;
+      next.textContent = to;
+      cell.append(old,next);
+      const slide = n => 'translateY(' + n*direction*105 + '%)';
+      old.animate([{transform:'none'},{transform:slide(-1)}],timing);
+      done.push(next.animate([{transform:slide(1)},{transform:'none'}],timing).finished);
+      if (to === ' ' || from === ' ') {
+        const widths = ['1ch','0ch'];
+        cell.animate({width:to === ' ' ? widths : widths.reverse()},timing);
+      }
+    }
+    Promise.allSettled(done).then(() => {digits.remove();el.classList.remove('mine-count')});
+  }
+
+  function visibleCards() {
+    const cards = new Map();
+    const nodes = document.querySelectorAll('.wall .tile, .library details:not([hidden])');
+    for (let i = 0; i < Math.min(16,nodes.length); i++) {
+      const node = nodes[i];
+      const r = node.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight) cards.set(node.dataset.key || node.id, {node, r});
+    }
+    return cards;
+  }
+
+  let last = 0;
+  document.addEventListener('click', event => {
+    const trigger = event.target.closest?.('.kind-tabs button,.formats button,.astrolabe button,.atlas-filters button,.filters button');
+    if (!trigger || !canMove() || trigger.matches('[aria-pressed=true]')) return;
+    const oldCount = count()?.textContent;
+    const before = visibleCards();
+    const seq = ++last;
+    requestAnimationFrame(() => {
+      if (last !== seq || !canMove()) return;
+      roll(oldCount,count());
+      let i = 0;
+      for (const [key, {node,r}] of visibleCards()) {
+        const prior = before.get(key)?.r;
+        const dx = prior ? prior.left - r.left : 0;
+        const dy = prior ? prior.top - r.top : 14;
+        if (prior && Math.abs(dx) < 1 && Math.abs(dy) < 1) continue;
+        // Avoid dragging tiles across unrelated rows after a drastic filter change.
+        const nearby = prior && Math.abs(dx) < 1.5*r.width && Math.abs(dy) < 1.1*r.height;
+        const start = nearby ? {transform:'translate('+dx+'px,'+dy+'px)'} :
+          {opacity:0.15,transform:'translateY(15px) scale(.99)'};
+        node.animate([start,{opacity:1,transform:'none'}],{
+          duration:nearby?330:250, delay:nearby?0:Math.min(i++*24,80), easing:ease, fill:'backwards'
+        });
+      }
+    });
+  },true);
+
+  function copied(button) {
+    const svg = button.querySelector('svg');
+    const use = svg?.querySelector('use');
+    if (!use || (!button.classList.contains('mine-confirmed') && use.getAttribute('href') !== '#Copy')) return;
+    clearTimeout(timers.get(button));
+    use.setAttribute('href','#Check');
+    button.classList.add('mine-confirmed');
+    if (canMove()) svg.animate([
+      {transform:'scale(.72)'},{transform:'scale(1.18)',offset:.55},{transform:'scale(1)'}
+    ],{duration:280,easing:ease});
+    timers.set(button,setTimeout(() => {
+      button.classList.remove('mine-confirmed');
+      use.setAttribute('href','#Copy');
+    },1350));
+  }
+  return {enter,saved,atlas,copied};
 })();
 
 "use strict";
@@ -3331,7 +3434,7 @@ if(a==='poster'){
 if(a==='term'){
  const term=b.dataset.term;
  const label=b.dataset.copy||'英文关键词';
- try{await navigator.clipboard.writeText(term);toast('已复制'+label)}
+ try{await navigator.clipboard.writeText(term);mineMotion.copied(b);toast('已复制'+label)}
  catch{
    modal('复制'+esc(label),'<textarea readonly rows="4" aria-label="'+esc(label)+'"></textarea>');
    const field=dlg.querySelector('textarea');field.value=term;field.select();
